@@ -4,6 +4,8 @@ A learning app for developers, product managers and product engineers. You learn
 
 **Live site:** https://levelup-oc.vercel.app/
 
+**Built by [Osho Chamoli](https://github.com/oshochamoli)**
+
 ## Watch the intro
 
 

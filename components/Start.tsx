@@ -27,9 +27,12 @@ export function Start({ roles }: { roles: Role[] }) {
   return (
     <main className={`start ${role ? "levels" : "goals"}`} data-field>
       <header>
-        <h1 ref={title} tabIndex={-1} key={role ? "l" : "g"}>
-          {role ? "Where do you start?" : "What do you want to become?"}
-        </h1>
+        <div>
+          <h1 ref={title} tabIndex={-1} key={role ? "l" : "g"}>
+            {role ? "Where do you start?" : "What do you want to become?"}
+          </h1>
+          <p className="credit">Field guide, built by Osho Chamoli</p>
+        </div>
         {role && <button className="link" onClick={() => setRole(undefined)}>Back</button>}
       </header>
       <div className="rows" key={role ? "levels" : "goals"}>
