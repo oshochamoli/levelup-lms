@@ -1,0 +1,1498 @@
+{
+ "role": "pm",
+ "researched": "2026-12-26",
+ "trends": [
+  {
+   "topic": "AI evals are becoming a PM job",
+   "claim": "PM job posts and hiring data now ask PMs to define what a good AI answer is and to test for it before release.",
+   "sources": [
+    {
+     "title": "State of the tech job market: late 2026",
+     "publisher": "Lenny's Newsletter",
+     "url": "https://lennysnewsletter.com/p/state-of-the-tech-job-market-late",
+     "published": "2026-11-10"
+    },
+    {
+     "title": "How to Become an AI Product Manager in 2026",
+     "publisher": "Product Faculty",
+     "url": "https://productfaculty.com/blog/how-to-become-an-ai-product-manager/",
+     "published": "2026-11-23"
+    },
+    {
+     "title": "Job post: Principal Product Manager - AI",
+     "publisher": "Constant Contact (Greenhouse)",
+     "url": "https://boards-api.greenhouse.io/v1/boards/constantcontact/jobs/8477827",
+     "published": "2026-12-21"
+    },
+    {
+     "title": "Job post: AI Product Manager",
+     "publisher": "Globality (Greenhouse)",
+     "url": "https://boards-api.greenhouse.io/v1/boards/globalityinc/jobs/8932507002",
+     "published": "2026-11-05"
+    },
+    {
+     "title": "Demystifying evals for AI agents",
+     "publisher": "Anthropic",
+     "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+     "published": "2026-01-09"
+    }
+   ]
+  },
+  {
+   "topic": "Agents and MCP show up in PM job ads",
+   "claim": "AI agents, and the MCP standard that connects them to tools, are now named often in PM job ads, especially for AI product roles.",
+   "sources": [
+    {
+     "title": "State of the tech job market: late 2026",
+     "publisher": "Lenny's Newsletter",
+     "url": "https://lennysnewsletter.com/p/state-of-the-tech-job-market-late",
+     "published": "2026-11-10"
+    },
+    {
+     "title": "How to Become an AI Product Manager in 2026",
+     "publisher": "Product Faculty",
+     "url": "https://productfaculty.com/blog/how-to-become-an-ai-product-manager/",
+     "published": "2026-11-23"
+    },
+    {
+     "title": "Job post: Product Manager - AI-Native Business Systems",
+     "publisher": "Ohalo (Greenhouse)",
+     "url": "https://boards-api.greenhouse.io/v1/boards/ohalogenetics/jobs/4722244005",
+     "published": "2026-08-07"
+    }
+   ]
+  },
+  {
+   "topic": "PMs build working prototypes",
+   "claim": "Some employers expect PMs to build rough working prototypes with AI tools, both on the job and in some interviews.",
+   "sources": [
+    {
+     "title": "Job post: Principal Product Manager - AI",
+     "publisher": "Constant Contact (Greenhouse)",
+     "url": "https://boards-api.greenhouse.io/v1/boards/constantcontact/jobs/8477827",
+     "published": "2026-12-21"
+    },
+    {
+     "title": "Job post: AI Product Manager",
+     "publisher": "Globality (Greenhouse)",
+     "url": "https://boards-api.greenhouse.io/v1/boards/globalityinc/jobs/8932507002",
+     "published": "2026-11-05"
+    },
+    {
+     "title": "Job post: Product Manager - AI-Native Business Systems",
+     "publisher": "Ohalo (Greenhouse)",
+     "url": "https://boards-api.greenhouse.io/v1/boards/ohalogenetics/jobs/4722244005",
+     "published": "2026-08-07"
+    },
+    {
+     "title": "AI Product Manager Interview Questions (2026 Guide), first published by Aced",
+     "publisher": "Northeastern University Careers",
+     "url": "https://careers.northeastern.edu/blog/2026/06/11/ai-product-manager-interview-questions-2026-guide/",
+     "published": "2026-06-11"
+    },
+    {
+     "title": "2026 Product Management Interview loops",
+     "publisher": "Product Career (Nazuk Jain)",
+     "url": "https://nazuk.substack.com/p/2026-product-management-interview",
+     "published": "2026-07-31"
+    }
+   ]
+  },
+  {
+   "topic": "Interviews test AI product sense",
+   "claim": "PM interviews increasingly ask how a product should behave when the model is wrong or uncertain.",
+   "sources": [
+    {
+     "title": "AI Product Manager Interview Questions (2026 Guide), first published by Aced",
+     "publisher": "Northeastern University Careers",
+     "url": "https://careers.northeastern.edu/blog/2026/06/11/ai-product-manager-interview-questions-2026-guide/",
+     "published": "2026-06-11"
+    },
+    {
+     "title": "2026 Product Management Interview loops",
+     "publisher": "Product Career (Nazuk Jain)",
+     "url": "https://nazuk.substack.com/p/2026-product-management-interview",
+     "published": "2026-07-31"
+    }
+   ]
+  },
+  {
+   "topic": "Basic LLM knowledge is expected",
+   "claim": "Large language models are among the most named skills in PM job ads, and interviews ask about made-up answers, retrieval and fine-tuning.",
+   "sources": [
+    {
+     "title": "State of the tech job market: late 2026",
+     "publisher": "Lenny's Newsletter",
+     "url": "https://lennysnewsletter.com/p/state-of-the-tech-job-market-late",
+     "published": "2026-11-10"
+    },
+    {
+     "title": "How to Become an AI Product Manager in 2026",
+     "publisher": "Product Faculty",
+     "url": "https://productfaculty.com/blog/how-to-become-an-ai-product-manager/",
+     "published": "2026-11-23"
+    },
+    {
+     "title": "AI Product Manager Interview Questions (2026 Guide), first published by Aced",
+     "publisher": "Northeastern University Careers",
+     "url": "https://careers.northeastern.edu/blog/2026/06/11/ai-product-manager-interview-questions-2026-guide/",
+     "published": "2026-06-11"
+    }
+   ]
+  },
+  {
+   "topic": "Cost and speed of AI features",
+   "claim": "PMs working on AI features are asked to watch running cost and speed together with quality.",
+   "sources": [
+    {
+     "title": "Job post: Product Manager - AI-Native Business Systems",
+     "publisher": "Ohalo (Greenhouse)",
+     "url": "https://boards-api.greenhouse.io/v1/boards/ohalogenetics/jobs/4722244005",
+     "published": "2026-08-07"
+    },
+    {
+     "title": "AI Product Manager Interview Questions (2026 Guide), first published by Aced",
+     "publisher": "Northeastern University Careers",
+     "url": "https://careers.northeastern.edu/blog/2026/06/11/ai-product-manager-interview-questions-2026-guide/",
+     "published": "2026-06-11"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "pm-what-a-pm-does",
+   "title": "What a product manager does",
+   "level": "rookie",
+   "kind": "concept",
+   "summary": "A PM helps the team choose work that users want, can use, can be built, and makes sense for the business.",
+   "minutes": 12,
+   "weight": 5,
+   "needs": [],
+   "trending": false,
+   "sections": [
+    {
+     "h": "The job",
+     "p": "A product manager (PM) is responsible for choosing what is worth building. Engineers know how to build it and designers know how it should work and feel. The PM makes sure the team is solving a real problem and can tell whether it was solved. You usually do this without being anyone's manager, so you lead with evidence and clear writing."
+    },
+    {
+     "h": "Four risks",
+     "p": "Marty Cagan of Silicon Valley Product Group describes four risks to check before building. Value: will people choose to use or buy it? Usability: can they work out how to use it? Feasibility: can the team build it with the time, skills and technology available? Business viability: does it work for the rest of the company, for example legal, sales, cost and brand? The PM mainly owns value and viability, and works with design on usability and with engineers on feasibility."
+    },
+    {
+     "h": "Output and outcome",
+     "p": "An output is something you ship, such as a new export button. An outcome is a change in what people do, such as more teams sending their monthly report on time. A long list of shipped outputs can produce no outcome at all. Before work starts, write one sentence: we believe this change will help this group do this thing, and we will know from this number."
+    },
+    {
+     "h": "Try it",
+     "p": "Take an app you used today. Pick one feature. Write which of the four risks was probably the biggest when the team built it, and why."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Your sales lead asks for a calendar export because one large customer wants it. What do you do first?",
+     "options": [
+      "Add it to the next sprint because the customer is large",
+      "Refuse, because one customer should never change the roadmap",
+      "Find out what that customer is trying to get done, and whether others have the same need",
+      "Ask engineering for an estimate and decide only by the size"
+     ],
+     "answer": 2,
+     "why": "The request is one possible solution. You need the need behind it before you can judge value or compare options."
+    },
+    {
+     "q": "A team shipped all 12 planned features this quarter, but the number of users who come back each week did not move. What is the best reading?",
+     "options": [
+      "The team delivered work, but has not yet shown that the work created value",
+      "The quarter was a success because the plan was completed",
+      "Engineering was too slow to ship enough features",
+      "The weekly return number must be tracked wrongly"
+     ],
+     "answer": 0,
+     "why": "Shipping is output. A change in what users do is the outcome, and that is what the PM answers for."
+    }
+   ],
+   "sources": [
+    {
+     "title": "The Four Big Risks",
+     "publisher": "Silicon Valley Product Group (Marty Cagan)",
+     "url": "https://www.svpg.com/four-big-risks/",
+     "published": "2017-12-04"
+    },
+    {
+     "title": "Opportunity Solution Trees",
+     "publisher": "Product Talk (Teresa Torres)",
+     "url": "https://www.producttalk.org/opportunity-solution-trees/",
+     "published": "2023-12-06"
+    }
+   ]
+  },
+  {
+   "id": "pm-problem-statement",
+   "title": "Writing a problem statement",
+   "level": "rookie",
+   "kind": "skill",
+   "summary": "Say who has the problem, when it happens, how you know, and why it matters, without naming a solution.",
+   "minutes": 10,
+   "weight": 5,
+   "needs": [
+    "pm-what-a-pm-does"
+   ],
+   "trending": false,
+   "sections": [],
+   "questions": [
+    {
+     "q": "Which is the strongest problem statement?",
+     "options": [
+      "Shop owners need a new dashboard with a refunds tab and a chart",
+      "Shop owners closing for the night often redo the day's cash count because refunds are missing from the summary; 14 support tickets last month",
+      "Our reporting is old and users do not love it",
+      "We should add refunds to the summary before a competitor does"
+     ],
+     "answer": 1,
+     "why": "It names who, when, what goes wrong and the evidence, and leaves the solution open."
+    },
+    {
+     "q": "Your statement says 'users find search frustrating', based on your own experience. What is the best next step?",
+     "options": [
+      "Rewrite the sentence with stronger words",
+      "Start designing filters, since you are a user too",
+      "Drop the problem, because personal experience is never useful",
+      "Look for evidence from real users, such as search logs or a few conversations"
+     ],
+     "answer": 3,
+     "why": "Your experience is a good clue, not proof. Check whether others have it and how often."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Opportunity Solution Trees",
+     "publisher": "Product Talk (Teresa Torres)",
+     "url": "https://www.producttalk.org/opportunity-solution-trees/",
+     "published": "2023-12-06"
+    },
+    {
+     "title": "The Four Big Risks",
+     "publisher": "Silicon Valley Product Group (Marty Cagan)",
+     "url": "https://www.svpg.com/four-big-risks/",
+     "published": "2017-12-04"
+    }
+   ]
+  },
+  {
+   "id": "pm-user-interviews",
+   "title": "Interviewing users without leading them",
+   "level": "rookie",
+   "kind": "skill",
+   "summary": "Ask about real past events, not opinions about your idea, so you learn what people actually do.",
+   "minutes": 15,
+   "weight": 5,
+   "needs": [
+    "pm-what-a-pm-does"
+   ],
+   "trending": false,
+   "sections": [
+    {
+     "h": "Why it is hard",
+     "p": "People like to be kind. If you show your idea and ask 'would you use this?', many will say yes and never use it. They are not lying. Nobody can predict their own future well. Your job is to learn about their life, not to collect approval."
+    },
+    {
+     "h": "Ask about the past",
+     "p": "The Mom Test, a book by Rob Fitzpatrick, teaches how to ask questions that even your mother could not answer just to please you. Ask about specific things that already happened. 'Tell me about the last time you split a bill with friends.' Then follow the story: what happened first, what did you do next, what was annoying, what did you try instead? Teresa Torres also recommends these story questions, and interviewing week after week rather than once."
+    },
+    {
+     "h": "Listen for evidence",
+     "p": "Good signs are a workaround (a spreadsheet, a group chat, a paper list), money or time already spent, and strong detail. Weak signs are compliments, 'I usually...' and feature wishes. When someone asks for a feature, ask what they would do with it."
+    },
+    {
+     "h": "Practical tips",
+     "p": "Talk less than the other person. Do not pitch until the end, if at all. Write down their words, not your summary of them. After each conversation, note one thing you now believe less than before."
+    },
+    {
+     "h": "Try it",
+     "p": "Ask a friend about the last time they booked travel. Do not suggest any idea. Write down two workarounds you hear."
+    }
+   ],
+   "questions": [
+    {
+     "q": "You want to know if parents would use a shared pickup calendar. Which question gives the most useful answer?",
+     "options": [
+      "Tell me about the last time a pickup plan changed. What did you do?",
+      "Would you use an app that lets you share a pickup calendar?",
+      "How much would you pay for never missing a pickup again?",
+      "Do you agree that organising pickups is stressful?"
+     ],
+     "answer": 0,
+     "why": "A real past event shows the behaviour, the workaround and how much it hurt. The others invite polite guesses."
+    },
+    {
+     "q": "In an interview someone says, 'Great idea, I would definitely use it!' What should you take from this?",
+     "options": [
+      "Strong proof of demand, so you can start building",
+      "They are lying, so remove this person from your notes",
+      "Very little, until you see what they do today or what they will give up for it",
+      "The idea is validated if three people say the same"
+     ],
+     "answer": 2,
+     "why": "Compliments cost nothing. Current workarounds, time or money are far stronger signals."
+    }
+   ],
+   "sources": [
+    {
+     "title": "The Mom Test",
+     "publisher": "Rob Fitzpatrick",
+     "url": "https://www.momtestbook.com/",
+     "published": null
+    },
+    {
+     "title": "Opportunity Solution Trees",
+     "publisher": "Product Talk (Teresa Torres)",
+     "url": "https://www.producttalk.org/opportunity-solution-trees/",
+     "published": "2023-12-06"
+    }
+   ]
+  },
+  {
+   "id": "pm-how-software-works",
+   "title": "How an app talks to a server",
+   "level": "rookie",
+   "kind": "hard-skill",
+   "summary": "Know what requests, responses and status codes are, so you can talk with engineers and read a bug.",
+   "minutes": 12,
+   "weight": 3,
+   "needs": [],
+   "trending": false,
+   "sections": [],
+   "questions": [
+    {
+     "q": "A user taps 'Save' and the server answers with status 500. What can you say so far?",
+     "options": [
+      "The user typed a wrong password",
+      "The page the user asked for does not exist",
+      "The save worked but the app was slow",
+      "The server hit an error while handling the request; engineers need to check its logs"
+     ],
+     "answer": 3,
+     "why": "Codes starting with 5 mean the server side failed. It does not yet tell you why."
+    },
+    {
+     "q": "A new filter must remember the user's choice on both phone and laptop. What should you expect?",
+     "options": [
+      "Saving it only on the phone is enough",
+      "The choice has to be stored on the server and fetched by each device",
+      "It will sync by itself because both use the same app",
+      "It only needs a change to how the screen looks"
+     ],
+     "answer": 1,
+     "why": "Data kept on one device stays there. Sharing it needs server work, which changes the size of the task."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Overview of HTTP",
+     "publisher": "MDN Web Docs",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+     "published": null
+    }
+   ]
+  },
+  {
+   "id": "pm-user-stories",
+   "title": "User stories and acceptance criteria",
+   "level": "rookie",
+   "kind": "skill",
+   "summary": "Describe what a person needs and list testable conditions that show when the work is done.",
+   "minutes": 10,
+   "weight": 3,
+   "needs": [
+    "pm-problem-statement"
+   ],
+   "trending": false,
+   "sections": [],
+   "questions": [
+    {
+     "q": "Which acceptance criterion can a tester check without guessing?",
+     "options": [
+      "Payment errors are handled nicely",
+      "The checkout feels fast and modern",
+      "If the card is declined, the cart is kept and a message says the card was declined",
+      "The system is robust for all users"
+     ],
+     "answer": 2,
+     "why": "It names the condition and the visible result, so anyone can say pass or fail."
+    },
+    {
+     "q": "A story reads: 'As a user, I want a button, so that I can click it.' What is wrong?",
+     "options": [
+      "It describes a control, not what the person is trying to achieve",
+      "It is too short to be a story",
+      "It must be written by an engineer",
+      "Stories should not mention users"
+     ],
+     "answer": 0,
+     "why": "The benefit part should explain the goal. Without it the team cannot suggest a better solution."
+    }
+   ],
+   "sources": [
+    {
+     "title": "User stories with examples and a template",
+     "publisher": "Atlassian (Max Rehkopf)",
+     "url": "https://www.atlassian.com/agile/project-management/user-stories",
+     "published": "2026-02-27"
+    }
+   ]
+  },
+  {
+   "id": "pm-jobs-to-be-done",
+   "title": "Jobs to be done",
+   "level": "beginner",
+   "kind": "framework",
+   "summary": "People 'hire' a product to make progress in a situation, and your real competitor is whatever else they could hire.",
+   "minutes": 12,
+   "weight": 4,
+   "needs": [
+    "pm-problem-statement",
+    "pm-user-interviews"
+   ],
+   "trending": false,
+   "sections": [],
+   "questions": [
+    {
+     "q": "Commuters buy your breakfast drink to stay full and have something to do in traffic. Which is your closest competitor?",
+     "options": [
+      "Another brand's strawberry flavour, only",
+      "A banana or a bagel eaten in the car",
+      "A dinner restaurant near their office",
+      "No competitor, because the recipe is unique"
+     ],
+     "answer": 1,
+     "why": "Competition is defined by the job. Anything that keeps a driver full and busy can be hired instead."
+    },
+    {
+     "q": "Interviews show people open your notes app in meetings to avoid forgetting what they promised. Which idea fits that job best?",
+     "options": [
+      "Add 20 more font styles",
+      "Add a social feed of public notes",
+      "Change the app icon colour",
+      "Make it quick to mark a line as a promise and see all open promises later"
+     ],
+     "answer": 3,
+     "why": "It helps the person make the progress they hired the app for."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Jobs to Be Done theory",
+     "publisher": "Clayton Christensen Institute",
+     "url": "https://www.christenseninstitute.org/theory/jobs-to-be-done/",
+     "published": null
+    }
+   ]
+  },
+  {
+   "id": "pm-sql-basics",
+   "title": "SQL for product questions",
+   "level": "beginner",
+   "kind": "hard-skill",
+   "summary": "Use SELECT, WHERE, GROUP BY and COUNT DISTINCT to answer how many people did something.",
+   "minutes": 30,
+   "weight": 4,
+   "needs": [
+    "pm-how-software-works"
+   ],
+   "trending": false,
+   "sections": [
+    {
+     "h": "Why a PM learns this",
+     "p": "SQL is the language used to ask questions of a database. With a few commands you can answer 'how many came back?' yourself, and check a claim before the whole team acts on it."
+    },
+    {
+     "h": "The shape of a query",
+     "p": "SELECT chooses the columns. FROM names the table. WHERE keeps only some rows. GROUP BY makes one result line per group, such as per country. COUNT counts. HAVING filters the groups after counting. ORDER BY sorts the result."
+    },
+    {
+     "h": "Example",
+     "code": "SELECT platform, COUNT(DISTINCT user_id) AS people\nFROM events\nWHERE name = 'order'\nGROUP BY platform\nORDER BY people DESC;"
+    },
+    {
+     "h": "Rows are not people",
+     "p": "The most common mistake is counting rows when you mean people. If one user taps Pay three times, COUNT(*) says three. COUNT(DISTINCT user_id) says one. Always ask: what does one row in this table stand for?"
+    },
+    {
+     "h": "Joining tables",
+     "p": "JOIN connects two tables on a shared value, often the user id. LEFT JOIN keeps every row from the first table even when the second has no match. That matters for funnels, because the people who did nothing are exactly the ones you want to see."
+    },
+    {
+     "h": "Check yourself",
+     "p": "Before you share a number, compare it with something you know. If there are more buyers than signups, the query is wrong, not the business."
+    }
+   ],
+   "questions": [
+    {
+     "q": "The events table has one row per tap. You want the number of people who tapped 'share'. What do you count?",
+     "options": [
+      "COUNT(DISTINCT user_id) on the share rows",
+      "COUNT(*) on the share rows",
+      "COUNT(*) on the whole table",
+      "SUM(user_id) on the share rows"
+     ],
+     "answer": 0,
+     "why": "One person can tap many times. COUNT(*) counts taps, not people."
+    },
+    {
+     "q": "You need signups per country, showing only countries with more than 100. Where does the 'more than 100' rule go?",
+     "options": [
+      "In WHERE, before GROUP BY",
+      "In ORDER BY",
+      "In HAVING, after GROUP BY",
+      "In the SELECT list"
+     ],
+     "answer": 2,
+     "why": "WHERE filters single rows. HAVING filters groups after they are counted."
+    }
+   ],
+   "sources": [
+    {
+     "title": "SELECT",
+     "publisher": "SQLite documentation",
+     "url": "https://www.sqlite.org/lang_select.html",
+     "published": null
+    }
+   ]
+  },
+  {
+   "id": "pm-product-metrics-heart",
+   "title": "Choosing metrics with HEART",
+   "level": "beginner",
+   "kind": "framework",
+   "summary": "Google's HEART framework turns a product goal into signals and then into numbers you can track.",
+   "minutes": 15,
+   "weight": 5,
+   "needs": [
+    "pm-problem-statement"
+   ],
+   "trending": false,
+   "sections": [
+    {
+     "h": "The problem",
+     "p": "Numbers that are easy to get, such as page views, often do not say whether users are better off. A page can get more views because people like it, or because they are lost in it."
+    },
+    {
+     "h": "Five categories",
+     "p": "Kerry Rodden, Hilary Hutchinson and Xin Fu at Google proposed HEART. Happiness: what people say, such as satisfaction. Engagement: how often and how deeply they use it. Adoption: new people starting to use it. Retention: people still using it later. Task success: can they finish the job, how fast, with how many errors. You do not need all five."
+    },
+    {
+     "h": "Goals, signals, metrics",
+     "p": "Work in this order. Goal: what should the user be able to do? Signal: what behaviour or feeling would show success or failure? Metric: the exact number you will track. Use shares or averages per user, because raw totals grow just because you have more users."
+    },
+    {
+     "h": "A Google example",
+     "p": "The paper says the Gmail team wanted to measure engagement better than 'visited at least once this week'. Engaged people should check email regularly, so they tracked the share of active users who visited on five or more days in the week. The team found it also predicted longer-term retention well."
+    },
+    {
+     "h": "Try it",
+     "p": "For a recipe app, write one goal, one signal and one metric for Task success. Then name one way the metric could go up while users are worse off."
+    }
+   ],
+   "questions": [
+    {
+     "q": "An internal tool is required for all staff to file expenses. Which metric says most about whether it got better?",
+     "options": [
+      "Daily visits per employee",
+      "Number of accounts created",
+      "The share of expense claims finished without an error, and the time it takes",
+      "Total page views"
+     ],
+     "answer": 2,
+     "why": "Staff must use it, so visits say little. Task success shows whether the work became easier."
+    },
+    {
+     "q": "After a redesign, page views rise 30 percent. What should you do?",
+     "options": [
+      "Check task success too, since people may be clicking around because they are lost",
+      "Celebrate, because more views always means more value",
+      "Roll back, because more views is always bad",
+      "Report it as higher retention"
+     ],
+     "answer": 0,
+     "why": "A rise in views can mean interest or confusion. You need a second signal to tell them apart."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Measuring the User Experience on a Large Scale (HEART)",
+     "publisher": "Google (Rodden, Hutchinson, Fu), CHI 2010",
+     "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36299.pdf",
+     "published": "2010-04-10"
+    }
+   ]
+  },
+  {
+   "id": "pm-ai-prototyping",
+   "title": "Prototyping with AI tools",
+   "level": "beginner",
+   "kind": "hard-skill",
+   "summary": "Build a rough clickable version with an AI tool to test one question, then throw it away or hand it over honestly.",
+   "minutes": 25,
+   "weight": 4,
+   "needs": [
+    "pm-problem-statement",
+    "pm-how-software-works"
+   ],
+   "trending": true,
+   "sections": [],
+   "questions": [
+    {
+     "q": "You want to learn whether users understand a new split-payment flow. What should your prototype include?",
+     "options": [
+      "A real payment system with live cards",
+      "Only the screens of that flow with made-up data, ready to put in front of five users",
+      "Every screen of the app, polished",
+      "A written description with no screens"
+     ],
+     "answer": 1,
+     "why": "A prototype answers one question. Real money and extra screens add risk and time without helping."
+    },
+    {
+     "q": "Your AI-built demo works well and a director says, 'Ship it on Friday.' What is the best reply?",
+     "options": [
+      "Agree, because it already works on your laptop",
+      "Delete it so nobody is tempted",
+      "Ship it to all users and fix bugs later",
+      "Explain what was not built, such as security, error cases and data handling, and ask engineering to assess it"
+     ],
+     "answer": 3,
+     "why": "A demo shows an idea. Running it for real users needs work you have not done or checked."
+    }
+   ],
+   "sources": [
+    {
+     "title": "AI Product Manager Interview Questions (2026 Guide), first published by Aced",
+     "publisher": "Northeastern University Careers",
+     "url": "https://careers.northeastern.edu/blog/2026/06/11/ai-product-manager-interview-questions-2026-guide/",
+     "published": "2026-06-11"
+    },
+    {
+     "title": "2026 Product Management Interview loops",
+     "publisher": "Product Career (Nazuk Jain)",
+     "url": "https://nazuk.substack.com/p/2026-product-management-interview",
+     "published": "2026-07-31"
+    },
+    {
+     "title": "Job post: Product Manager - AI-Native Business Systems",
+     "publisher": "Ohalo (Greenhouse)",
+     "url": "https://boards-api.greenhouse.io/v1/boards/ohalogenetics/jobs/4722244005",
+     "published": "2026-08-07"
+    },
+    {
+     "title": "Shifting roles report",
+     "publisher": "Figma",
+     "url": "https://www.figma.com/blog/2025-shifting-roles-report/",
+     "published": "2025-09-10"
+    }
+   ]
+  },
+  {
+   "id": "pm-prioritisation-rice",
+   "title": "Prioritising with RICE",
+   "level": "beginner",
+   "kind": "framework",
+   "summary": "Score ideas by Reach, Impact, Confidence and Effort, then treat the score as a starting point for discussion.",
+   "minutes": 12,
+   "weight": 3,
+   "needs": [
+    "pm-problem-statement"
+   ],
+   "trending": false,
+   "sections": [],
+   "questions": [
+    {
+     "q": "Idea A: reach 2000, impact 1, confidence 80%, effort 2. Idea B: reach 500, impact 3, confidence 50%, effort 1. A scores 800 and B scores 750. What now?",
+     "options": [
+      "Build A, because 800 is higher than 750",
+      "Build B, because it takes less effort",
+      "Treat them as close, and find cheap evidence to raise or lower the weakest guess",
+      "Drop both, because neither reaches 1000"
+     ],
+     "answer": 2,
+     "why": "The inputs are estimates, so a small gap means little. Better evidence helps more than more decimals."
+    },
+    {
+     "q": "A teammate sets impact to 'massive' for their own idea with no data. What is the most helpful response?",
+     "options": [
+      "Lower the confidence and ask what evidence would support that impact",
+      "Remove the idea from the list",
+      "Accept it, because the author knows best",
+      "Double the effort to balance the score"
+     ],
+     "answer": 0,
+     "why": "Confidence exists to discount hopeful guesses. Asking for evidence keeps the talk about facts."
+    }
+   ],
+   "sources": [
+    {
+     "title": "RICE: Simple prioritization for product managers",
+     "publisher": "Intercom (Sean McBride)",
+     "url": "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/",
+     "published": "2018-01-05"
+    }
+   ]
+  },
+  {
+   "id": "pm-opportunity-solution-tree",
+   "title": "Opportunity solution trees",
+   "level": "intermediate",
+   "kind": "framework",
+   "summary": "Link one outcome to user needs, possible solutions and small tests, using Teresa Torres's tree.",
+   "minutes": 15,
+   "weight": 4,
+   "needs": [
+    "pm-jobs-to-be-done",
+    "pm-product-metrics-heart"
+   ],
+   "trending": false,
+   "sections": [],
+   "questions": [
+    {
+     "q": "Which item belongs at the top of the tree?",
+     "options": [
+      "Add invoice templates",
+      "Users cannot find the send button",
+      "Test a new onboarding email",
+      "Raise the share of new teams that send their first invoice within a week"
+     ],
+     "answer": 3,
+     "why": "The top is an outcome. The others are a solution, an opportunity and a test."
+    },
+    {
+     "q": "Your team has one idea and has already started designing it. What does the tree push you to do?",
+     "options": [
+      "Add more features to the one idea",
+      "Go back to the need it serves and compare at least two other solutions",
+      "Skip testing to protect the schedule",
+      "Replace the outcome with the idea's name"
+     ],
+     "answer": 1,
+     "why": "Comparing options for the same need reduces the chance of falling in love with the first one."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Opportunity Solution Trees",
+     "publisher": "Product Talk (Teresa Torres)",
+     "url": "https://www.producttalk.org/opportunity-solution-trees/",
+     "published": "2023-12-06"
+    }
+   ]
+  },
+  {
+   "id": "pm-funnels-retention",
+   "title": "Funnels and retention",
+   "level": "intermediate",
+   "kind": "hard-skill",
+   "summary": "Find where people drop out on the way to value, and whether they come back.",
+   "minutes": 20,
+   "weight": 4,
+   "needs": [
+    "pm-sql-basics",
+    "pm-product-metrics-heart"
+   ],
+   "trending": false,
+   "sections": [],
+   "questions": [
+    {
+     "q": "Funnel: 1000 visit, 600 sign up, 540 add a project, 108 invite a teammate. Which step loses the largest share of those who reached it?",
+     "options": [
+      "Adding a project to inviting a teammate",
+      "Visit to sign up",
+      "Sign up to adding a project",
+      "All three lose the same share"
+     ],
+     "answer": 0,
+     "why": "Only 20 percent continue at that step, against 60 percent and 90 percent for the others."
+    },
+    {
+     "q": "Weekly active users grew for three months, but only 5 percent of each week's new users are active four weeks later. What is happening?",
+     "options": [
+      "Retention is healthy because the total grows",
+      "The product has no acquisition",
+      "New arrivals are hiding the fact that most people leave",
+      "The funnel must have only one step"
+     ],
+     "answer": 2,
+     "why": "A total can grow while nearly everyone leaves. Group users by start week and follow each group."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Measuring the User Experience on a Large Scale (HEART)",
+     "publisher": "Google (Rodden, Hutchinson, Fu), CHI 2010",
+     "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36299.pdf",
+     "published": "2010-04-10"
+    },
+    {
+     "title": "SELECT",
+     "publisher": "SQLite documentation",
+     "url": "https://www.sqlite.org/lang_select.html",
+     "published": null
+    }
+   ]
+  },
+  {
+   "id": "pm-experiment-reading",
+   "title": "Reading an A/B test",
+   "level": "intermediate",
+   "kind": "hard-skill",
+   "summary": "Plan the sample size first, check the test is healthy, then read the main metric and the guardrails.",
+   "minutes": 25,
+   "weight": 5,
+   "needs": [
+    "pm-funnels-retention"
+   ],
+   "trending": false,
+   "sections": [
+    {
+     "h": "What a test does",
+     "p": "An A/B test shows version A to one random group and version B to another at the same time. Because the groups are random, a clear difference is likely caused by your change."
+    },
+    {
+     "h": "Decide before you start",
+     "p": "Write down the main metric, the smallest change worth having, the sample size and what you will do for each result. Evan Miller gives a rule of thumb: n = 16 × p × (1 − p) / d² per group, where p is today's rate and d is the change you want to detect. For p = 10% and d = 2 points, n is 3,600 per group."
+    },
+    {
+     "h": "Do not peek and stop",
+     "p": "Results jump around when few people have been counted. If you look every day and stop at the first good day, you will often ship changes that do nothing."
+    },
+    {
+     "h": "Check health first",
+     "p": "Is the split close to what you planned? A large gap, called sample ratio mismatch, usually means a bug, so the result cannot be trusted."
+    },
+    {
+     "h": "Guardrails",
+     "p": "Researchers at Microsoft describe guardrail metrics: numbers you do not want to harm, such as page load time. A test can raise clicks and still be a bad change if a guardrail gets much worse. For ratios, also look at the top and bottom numbers separately, because a click rate can fall while total clicks rise."
+    }
+   ],
+   "questions": [
+    {
+     "q": "A test planned for 14 days shows a 'significant' win on day 3. What do you do?",
+     "options": [
+      "Ship now, because significant means proven",
+      "Stop and call it a failure, because it was too fast",
+      "Keep it running to the planned sample size before deciding",
+      "Change the main metric to lock in the win"
+     ],
+     "answer": 2,
+     "why": "Checking often and stopping at the first good result produces many false wins."
+    },
+    {
+     "q": "Traffic was set to 50/50, but A got 10,000 users and B got 9,200. B converts better. What is the right call?",
+     "options": [
+      "Ship B, since it converts better",
+      "Do not trust the result until you find why the split is uneven",
+      "Ship B, since 9,200 is still a large number",
+      "Remove 800 users from A and compare again"
+     ],
+     "answer": 1,
+     "why": "A gap this large is very unlikely by chance. It points to a bug that can bias the result. This is called sample ratio mismatch."
+    }
+   ],
+   "sources": [
+    {
+     "title": "How Not To Run an A/B Test",
+     "publisher": "Evan Miller",
+     "url": "https://www.evanmiller.org/how-not-to-run-an-ab-test.html",
+     "published": "2010-04-18"
+    },
+    {
+     "title": "A Dirty Dozen: Twelve Common Metric Interpretation Pitfalls in Online Controlled Experiments",
+     "publisher": "Microsoft (Dmitriev, Gupta, Kim, Vaz), KDD 2017",
+     "url": "https://exp-platform.com/Documents/2017-08%20KDDMetricInterpretationPitfalls.pdf",
+     "published": "2017-08-13"
+    }
+   ]
+  },
+  {
+   "id": "pm-llm-basics",
+   "title": "How AI language features fail",
+   "level": "intermediate",
+   "kind": "concept",
+   "summary": "A language model can give confident wrong answers, and prompting, retrieval and fine-tuning fix different problems.",
+   "minutes": 18,
+   "weight": 5,
+   "needs": [
+    "pm-how-software-works"
+   ],
+   "trending": true,
+   "sections": [
+    {
+     "h": "What it is",
+     "p": "A large language model (LLM) writes text by predicting what should come next. It is very good at language. It does not check facts by itself, so it can write a false statement in the same confident voice as a true one. This is often called a hallucination."
+    },
+    {
+     "h": "Three tools",
+     "p": "Prompting means writing clear instructions and examples. It is cheap and fast, so try it first. Retrieval, often called RAG, means finding the right documents and giving them to the model with the question. Use it when the model lacks current or private information. Fine-tuning means training the model further on examples. It costs more and is harder to change, so use it only when the other two are not enough."
+    },
+    {
+     "h": "Design for being wrong",
+     "p": "Google's People + AI Guidebook advises thinking about errors from the user's point of view. What does a wrong answer cost here? A bad song suggestion is small. A wrong medicine dose is serious. Explain limits, make it easy to correct or take over by hand, and collect feedback."
+    },
+    {
+     "h": "Questions for your engineers",
+     "p": "Where do the facts come from? What happens when the model does not know? How do we measure wrong answers today? Which actions need a person to approve them?"
+    },
+    {
+     "h": "Try it",
+     "p": "Ask any chat assistant about something local and recent. Note what it states confidently and how you would check it."
+    }
+   ],
+   "questions": [
+    {
+     "q": "A support bot answers well in general but does not know your refund policy that changed last week. What do you try first?",
+     "options": [
+      "Give it the current policy text at the time of each question (retrieval)",
+      "Fine-tune a new model every time the policy changes",
+      "Ask users to type the policy themselves",
+      "Raise the temperature so it is more creative"
+     ],
+     "answer": 0,
+     "why": "The model lacks current, private information. Retrieval supplies it and is easy to update."
+    },
+    {
+     "q": "A model invents an order number that does not exist. Which response is strongest?",
+     "options": [
+      "Add 'please be accurate' to the prompt and release",
+      "Tell users the AI is always right",
+      "Remove the word 'order' from all answers",
+      "Show data only from the order system, check the answer against it, and measure how often invention happens"
+     ],
+     "answer": 3,
+     "why": "Facts that must be exact should come from the source and be checked. Measuring shows whether the fix worked."
+    }
+   ],
+   "sources": [
+    {
+     "title": "AI Product Manager Interview Questions (2026 Guide), first published by Aced",
+     "publisher": "Northeastern University Careers",
+     "url": "https://careers.northeastern.edu/blog/2026/06/11/ai-product-manager-interview-questions-2026-guide/",
+     "published": "2026-06-11"
+    },
+    {
+     "title": "Errors + Graceful Failure, People + AI Guidebook",
+     "publisher": "Google PAIR",
+     "url": "https://pair.withgoogle.com/guidebook-v2/chapter/errors-failing/",
+     "published": null
+    }
+   ]
+  },
+  {
+   "id": "pm-scoping-appetite",
+   "title": "Cutting scope to fit a time budget",
+   "level": "intermediate",
+   "kind": "strategy",
+   "summary": "Decide how much time the problem is worth, then shape a complete small version that fits.",
+   "minutes": 12,
+   "weight": 4,
+   "needs": [
+    "pm-prioritisation-rice",
+    "pm-user-stories"
+   ],
+   "trending": false,
+   "sections": [],
+   "questions": [
+    {
+     "q": "You have two weeks for 'export reports' (CSV, Excel, PDF, scheduling). Which plan is best?",
+     "options": [
+      "The back-end for all four, with no button yet",
+      "One working CSV export on the most used report, released to users",
+      "All four formats, each half finished",
+      "A six-week plan presented as two weeks"
+     ],
+     "answer": 1,
+     "why": "A thin complete path gives value and teaches you something. Unfinished layers give neither."
+    },
+    {
+     "q": "What makes an appetite different from an estimate?",
+     "options": [
+      "An appetite is an estimate made by the PM instead of engineers",
+      "An appetite has no time limit",
+      "An appetite fixes every feature and lets the date move",
+      "An appetite fixes the time first and shapes the design to fit it"
+     ],
+     "answer": 3,
+     "why": "Shape Up starts from how much the work is worth, so scope is what changes."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Shape Up, chapter 3: Set Boundaries",
+     "publisher": "Basecamp (Ryan Singer)",
+     "url": "https://basecamp.com/shapeup/1.2-chapter-03",
+     "published": null
+    }
+   ]
+  },
+  {
+   "id": "pm-ai-evals",
+   "title": "Evals: testing AI quality",
+   "level": "advanced",
+   "kind": "hard-skill",
+   "summary": "Read real outputs, name the failures, and set a pass bar the team can check before every release.",
+   "minutes": 35,
+   "weight": 5,
+   "needs": [
+    "pm-llm-basics",
+    "pm-experiment-reading"
+   ],
+   "trending": true,
+   "sections": [
+    {
+     "h": "What an eval is",
+     "p": "An eval is a repeatable test for AI output. You keep a set of example inputs, run the feature on them and judge the results. It lets you change a prompt or a model and see what got better and what broke."
+    },
+    {
+     "h": "Start with error analysis",
+     "p": "Hamel Husain and Shreya Shankar call error analysis the most important activity in evals. Collect real outputs. Read them and write a free note on each problem. Then group the notes into failure types and count each type. Now you know what to fix first. They suggest about 100 varied examples for a serious first round; 20 to 50 is enough for a quick check after a change."
+    },
+    {
+     "h": "Judge with pass or fail",
+     "p": "Scores from 1 to 5 are hard to agree on. Pass or fail forces a clear rule. Anthropic advises writing tasks so clear that two experts would reach the same verdict."
+    },
+    {
+     "h": "Who or what judges",
+     "p": "Code can check exact things, such as whether a price matches the database. Another model can judge harder things, but compare it with human labels first. People set the standard. One person who knows the users well can own that standard."
+    },
+    {
+     "h": "Set the release bar",
+     "p": "Write it before you run the test. For example: at least 90% pass overall, and zero failures on safety or money. Add every real failure found after launch to the test set."
+    }
+   ],
+   "questions": [
+    {
+     "q": "You are starting evals for a new AI summary feature. What is the best first step?",
+     "options": [
+      "Buy a tool that gives every output a score from 1 to 5",
+      "Write a list of ten general quality words",
+      "Read a set of real or realistic outputs and write down what is wrong in each",
+      "Wait for user complaints after launch"
+     ],
+     "answer": 2,
+     "why": "Failure types come from looking at outputs. General scores chosen early often miss what really goes wrong."
+    },
+    {
+     "q": "A new prompt raises the pass rate from 82% to 90% on 50 cases, but now 2 cases give unsafe allergy advice (before: 0). What do you decide?",
+     "options": [
+      "Do not release; safety failures have their own zero limit",
+      "Release, because the total went up",
+      "Release, and remove the two cases from the test set",
+      "Release if the answers are shorter"
+     ],
+     "answer": 0,
+     "why": "One average can hide a serious new failure. Severe types need a separate bar."
+    }
+   ],
+   "sources": [
+    {
+     "title": "LLM Evals: Everything You Need to Know",
+     "publisher": "Hamel Husain and Shreya Shankar",
+     "url": "https://hamel.dev/blog/posts/evals-faq/",
+     "published": "2026-09-18"
+    },
+    {
+     "title": "Demystifying evals for AI agents",
+     "publisher": "Anthropic",
+     "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+     "published": "2026-01-09"
+    },
+    {
+     "title": "Job post: Principal Product Manager - AI",
+     "publisher": "Constant Contact (Greenhouse)",
+     "url": "https://boards-api.greenhouse.io/v1/boards/constantcontact/jobs/8477827",
+     "published": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "pm-agents-and-mcp",
+   "title": "AI agents and MCP",
+   "level": "advanced",
+   "kind": "concept",
+   "summary": "An agent decides its own steps and uses tools, so you must choose what it may do alone and what needs approval.",
+   "minutes": 18,
+   "weight": 4,
+   "needs": [
+    "pm-llm-basics"
+   ],
+   "trending": true,
+   "sections": [],
+   "questions": [
+    {
+     "q": "The task is: every night, copy new orders into a spreadsheet in the same format. What do you recommend?",
+     "options": [
+      "An open agent that plans the steps each night",
+      "A fixed, scripted workflow, because the steps never change",
+      "Several agents that discuss the best format",
+      "A fine-tuned model that remembers all orders"
+     ],
+     "answer": 1,
+     "why": "Use the simplest thing that works. Agents add cost, delay and new ways to fail."
+    },
+    {
+     "q": "Your agent can read orders and also issue refunds through connected tools. Which design is safest to start with?",
+     "options": [
+      "Let it do both, and review a sample next year",
+      "Remove all tools, so it can only chat",
+      "Let it read freely, but require a person to approve refunds",
+      "Ask it in the prompt to be careful"
+     ],
+     "answer": 2,
+     "why": "Actions that move money are hard to undo, so they need a human check while you gather evidence."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Building effective agents",
+     "publisher": "Anthropic",
+     "url": "https://www.anthropic.com/engineering/building-effective-agents",
+     "published": "2024-12-19"
+    },
+    {
+     "title": "What is the Model Context Protocol?",
+     "publisher": "modelcontextprotocol.io",
+     "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+     "published": null
+    },
+    {
+     "title": "State of the tech job market: late 2026",
+     "publisher": "Lenny's Newsletter",
+     "url": "https://lennysnewsletter.com/p/state-of-the-tech-job-market-late",
+     "published": "2026-11-10"
+    }
+   ]
+  },
+  {
+   "id": "pm-ai-unit-economics",
+   "title": "Cost and speed of AI features",
+   "level": "advanced",
+   "kind": "strategy",
+   "summary": "Work out the cost of each finished task and weigh it against price, quality and waiting time.",
+   "minutes": 15,
+   "weight": 3,
+   "needs": [
+    "pm-llm-basics",
+    "pm-prioritisation-rice"
+   ],
+   "trending": true,
+   "sections": [],
+   "questions": [
+    {
+     "q": "A plan costs users $10 a month. A typical heavy user runs 300 AI tasks a month at $0.04 each. What does this tell you?",
+     "options": [
+      "It is fine, because 4 cents is very small",
+      "Heavy users are always profitable",
+      "The model cost does not count as a cost",
+      "That user costs $12 in model fees, more than they pay, so change the limits, price or design"
+     ],
+     "answer": 3,
+     "why": "Small costs multiply. 300 × $0.04 = $12, before any other expense."
+    },
+    {
+     "q": "A cheaper model costs half as much per call, but users need three tries on average instead of one. What should you compare?",
+     "options": [
+      "Total cost and time for each successfully finished task",
+      "Price per call only",
+      "The number of calls made",
+      "The age of each model"
+     ],
+     "answer": 0,
+     "why": "What matters is what a finished result costs. Three cheap tries can cost more than one good one."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Job post: Product Manager - AI-Native Business Systems",
+     "publisher": "Ohalo (Greenhouse)",
+     "url": "https://boards-api.greenhouse.io/v1/boards/ohalogenetics/jobs/4722244005",
+     "published": "2026-08-07"
+    },
+    {
+     "title": "Design principles for AI workloads",
+     "publisher": "Microsoft Azure Well-Architected Framework",
+     "url": "https://learn.microsoft.com/en-us/azure/well-architected/ai/design-principles",
+     "published": null
+    },
+    {
+     "title": "AI Product Manager Interview Questions (2026 Guide), first published by Aced",
+     "publisher": "Northeastern University Careers",
+     "url": "https://careers.northeastern.edu/blog/2026/06/11/ai-product-manager-interview-questions-2026-guide/",
+     "published": "2026-06-11"
+    }
+   ]
+  },
+  {
+   "id": "pm-north-star",
+   "title": "Picking a north star metric",
+   "level": "advanced",
+   "kind": "strategy",
+   "summary": "Choose one number that shows users are getting value, plus a few inputs your team can move.",
+   "minutes": 20,
+   "weight": 4,
+   "needs": [
+    "pm-opportunity-solution-tree",
+    "pm-experiment-reading"
+   ],
+   "trending": false,
+   "sections": [
+    {
+     "h": "The idea",
+     "p": "A north star metric is one number that captures the value customers get from the product. It joins the problem you solve to the money the business hopes to earn. It helps many teams pull in one direction."
+    },
+    {
+     "h": "Good and weak choices",
+     "p": "Amplitude's guidance says a good one reflects real value, expresses the strategy and predicts future results. Revenue reports the past, so it is weak alone. Daily active users or registered accounts can grow while nobody gets value. One example in their article is a retailer counting mobile orders delivered without problems, not just orders placed."
+    },
+    {
+     "h": "Inputs",
+     "p": "Name three to five things that drive the number and that your team can change. Think about breadth (how many people), depth (how much each does), frequency (how often) and efficiency (how quickly they succeed). For weekly delivered orders: customers who ordered, orders per customer, share delivered without problems."
+    },
+    {
+     "h": "Guard it",
+     "p": "Any single number can be gamed. If orders are the star, watch refunds and complaints too. Look again when your strategy changes. An input is only a belief until you have tested that moving it moves the star."
+    },
+    {
+     "h": "Try it",
+     "p": "For a language learning app, write one north star and three inputs. Then describe one cheap way a team could raise your number without helping anyone."
+    }
+   ],
+   "questions": [
+    {
+     "q": "For a food delivery app, which is the best north star candidate?",
+     "options": [
+      "Registered accounts",
+      "App downloads",
+      "Money raised from investors",
+      "Orders delivered correctly and on time each week"
+     ],
+     "answer": 3,
+     "why": "It counts value received and links to revenue. Accounts and downloads can rise with no value."
+    },
+    {
+     "q": "A team cannot directly move the north star this month. What should they work on?",
+     "options": [
+      "A different north star every week",
+      "An input metric they can change that is believed to drive it",
+      "Whatever is easiest to count",
+      "Nothing until the number moves"
+     ],
+     "answer": 1,
+     "why": "Inputs connect daily work to the main number. You should also check that the link really holds."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Every Product Needs a North Star Metric",
+     "publisher": "Amplitude (Julia Sholtz)",
+     "url": "https://amplitude.com/blog/product-north-star-metric",
+     "published": "2024-08-20"
+    },
+    {
+     "title": "Measuring the User Experience on a Large Scale (HEART)",
+     "publisher": "Google (Rodden, Hutchinson, Fu), CHI 2010",
+     "url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36299.pdf",
+     "published": "2010-04-10"
+    }
+   ]
+  },
+  {
+   "id": "pm-ai-product-sense",
+   "title": "AI product sense and interview cases",
+   "level": "advanced",
+   "kind": "skill",
+   "summary": "Reason out loud from user and problem to a solution that still works when the model is wrong.",
+   "minutes": 25,
+   "weight": 4,
+   "needs": [
+    "pm-ai-evals",
+    "pm-opportunity-solution-tree",
+    "pm-scoping-appetite"
+   ],
+   "trending": true,
+   "sections": [],
+   "questions": [
+    {
+     "q": "Interviewer: 'Add AI to our recipe app.' What is the strongest opening?",
+     "options": [
+      "Ask which users and which struggle we care about, then judge whether AI helps with it",
+      "Propose a chatbot on the home screen",
+      "List every new model you have heard of",
+      "Say the app should not use AI in any case"
+     ],
+     "answer": 0,
+     "why": "Starting from the technology skips the problem. A good answer picks a user and a need first."
+    },
+    {
+     "q": "'Our assistant is confident but wrong about train times.' What is the best plan?",
+     "options": [
+      "Add a small note that says AI can make mistakes, and nothing else",
+      "Make the answers sound less sure in all cases",
+      "Take times from the live timetable, show the source, offer a way to check, and track wrong answers",
+      "Wait for a better model"
+     ],
+     "answer": 2,
+     "why": "It fixes the source of exact facts, helps the user check and measures the result."
+    }
+   ],
+   "sources": [
+    {
+     "title": "AI Product Manager Interview Questions (2026 Guide), first published by Aced",
+     "publisher": "Northeastern University Careers",
+     "url": "https://careers.northeastern.edu/blog/2026/06/11/ai-product-manager-interview-questions-2026-guide/",
+     "published": "2026-06-11"
+    },
+    {
+     "title": "2026 Product Management Interview loops",
+     "publisher": "Product Career (Nazuk Jain)",
+     "url": "https://nazuk.substack.com/p/2026-product-management-interview",
+     "published": "2026-07-31"
+    },
+    {
+     "title": "Errors + Graceful Failure, People + AI Guidebook",
+     "publisher": "Google PAIR",
+     "url": "https://pair.withgoogle.com/guidebook-v2/chapter/errors-failing/",
+     "published": null
+    }
+   ]
+  }
+ ],
+ "labs": [
+  {
+   "id": "pm-lab-sql-checkout",
+   "concept": "pm-sql-basics",
+   "title": "Find where lunch orders are lost, with SQL",
+   "minutes": 40,
+   "outcome": "A one-page decision note backed by queries you ran yourself.",
+   "steps": [
+    {
+     "t": "Meet the question",
+     "do": "You are the PM of a lunch ordering app. The team wants to build a rewards feature to get more orders. Before agreeing, you will check where orders are lost. In a terminal, make a folder and open a database. macOS usually has sqlite3 already.",
+     "code": "mkdir pm-lab && cd pm-lab\nsqlite3 lunch.db\n.headers on\n.mode column",
+     "expect": "A prompt that starts with sqlite>. The .mode and .headers lines print nothing.",
+     "check": "Which table do you think will have more than one row per person?"
+    },
+    {
+     "t": "Load the sample data",
+     "do": "Paste all of this at the sqlite> prompt. It makes three tables: users, events (one row per tap) and tickets (support messages). Then count the rows.",
+     "code": "DROP TABLE IF EXISTS users; DROP TABLE IF EXISTS events; DROP TABLE IF EXISTS tickets;\nCREATE TABLE users(id INTEGER PRIMARY KEY, platform TEXT);\nCREATE TABLE events(user_id INTEGER, name TEXT);\nCREATE TABLE tickets(user_id INTEGER, reason TEXT);\nINSERT INTO users VALUES (1,'android'),(2,'android'),(3,'android'),(4,'android'),(5,'android'),(6,'android'),(7,'android'),(8,'android'),(9,'android'),(10,'android'),\n (11,'ios'),(12,'ios'),(13,'ios'),(14,'ios'),(15,'ios'),(16,'ios'),(17,'ios'),(18,'ios'),(19,'ios'),(20,'ios');\nINSERT INTO events VALUES\n (1,'add_to_cart'),(2,'add_to_cart'),(3,'add_to_cart'),(4,'add_to_cart'),(5,'add_to_cart'),(6,'add_to_cart'),(7,'add_to_cart'),(8,'add_to_cart'),\n (11,'add_to_cart'),(12,'add_to_cart'),(13,'add_to_cart'),(14,'add_to_cart'),(15,'add_to_cart'),(16,'add_to_cart'),(17,'add_to_cart'),\n (1,'pay_tap'),(2,'pay_tap'),(3,'pay_tap'),(4,'pay_tap'),(5,'pay_tap'),(6,'pay_tap'),(7,'pay_tap'),(8,'pay_tap'),\n (4,'pay_tap'),(5,'pay_tap'),(6,'pay_tap'),\n (11,'pay_tap'),(12,'pay_tap'),(13,'pay_tap'),(14,'pay_tap'),(15,'pay_tap'),(16,'pay_tap'),\n (1,'order'),(2,'order'),(3,'order'),\n (11,'order'),(12,'order'),(13,'order'),(14,'order'),(15,'order'),(16,'order');\nINSERT INTO tickets VALUES (4,'payment_failed'),(5,'payment_failed'),(6,'payment_failed'),(7,'payment_failed'),(2,'wants_rewards'),(12,'wants_rewards'),(18,'wants_rewards');\nSELECT (SELECT COUNT(*) FROM users) AS users,\n  (SELECT COUNT(*) FROM events) AS events,\n  (SELECT COUNT(*) FROM tickets) AS tickets;",
+     "expect": "users 20, events 41, tickets 7.",
+     "check": "Can there be more events than users? Why?"
+    },
+    {
+     "t": "Count users by platform",
+     "do": "Run your first grouped query.",
+     "code": "SELECT platform, COUNT(*) AS signups\nFROM users\nGROUP BY platform;",
+     "expect": "android 10, ios 10.",
+     "check": "Are the two groups a fair size to compare?"
+    },
+    {
+     "t": "Rows are not people",
+     "do": "Count events and people for each event name.",
+     "code": "SELECT name, COUNT(*) AS events, COUNT(DISTINCT user_id) AS people\nFROM events\nGROUP BY name\nORDER BY people DESC, events DESC;",
+     "expect": "add_to_cart: 15 events, 15 people. pay_tap: 17 events, 14 people. order: 9 events, 9 people.",
+     "check": "Why does pay_tap have 3 more events than people? What might a user be doing?"
+    },
+    {
+     "t": "Build the funnel by platform",
+     "do": "LEFT JOIN keeps users who did nothing. COUNT(DISTINCT CASE ...) counts people at each step.",
+     "code": "SELECT u.platform,\n  COUNT(DISTINCT u.id) AS signed_up,\n  COUNT(DISTINCT CASE WHEN e.name='add_to_cart' THEN u.id END) AS cart,\n  COUNT(DISTINCT CASE WHEN e.name='pay_tap'     THEN u.id END) AS pay,\n  COUNT(DISTINCT CASE WHEN e.name='order'       THEN u.id END) AS ordered\nFROM users u\nLEFT JOIN events e ON e.user_id = u.id\nGROUP BY u.platform;",
+     "expect": "android: 10 signed up, 8 cart, 8 pay, 3 ordered. ios: 10 signed up, 7 cart, 6 pay, 6 ordered.",
+     "check": "At which step do the two platforms differ most?"
+    },
+    {
+     "t": "Turn counts into rates",
+     "do": "Compute the share that moves from cart to pay, and from pay to order.",
+     "code": "WITH f AS (\n  SELECT u.platform,\n    COUNT(DISTINCT CASE WHEN e.name='add_to_cart' THEN u.id END) AS cart,\n    COUNT(DISTINCT CASE WHEN e.name='pay_tap'     THEN u.id END) AS pay,\n    COUNT(DISTINCT CASE WHEN e.name='order'       THEN u.id END) AS ordered\n  FROM users u LEFT JOIN events e ON e.user_id = u.id\n  GROUP BY u.platform\n)\nSELECT platform,\n  ROUND(100.0*pay/cart)    AS cart_to_pay_pct,\n  ROUND(100.0*ordered/pay) AS pay_to_order_pct\nFROM f;",
+     "expect": "android: cart to pay 100.0, pay to order 38.0. ios: cart to pay 86.0, pay to order 100.0.",
+     "check": "Would a rewards feature help someone whose payment fails?"
+    },
+    {
+     "t": "Ask why",
+     "do": "List people who tapped Pay but never ordered, with any support ticket.",
+     "code": "SELECT u.id, u.platform, COALESCE(t.reason,'(no ticket)') AS reason\nFROM users u\nJOIN (SELECT DISTINCT user_id FROM events WHERE name='pay_tap') p ON p.user_id = u.id\nLEFT JOIN tickets t ON t.user_id = u.id\nWHERE u.id NOT IN (SELECT user_id FROM events WHERE name='order')\nORDER BY u.id;",
+     "expect": "5 android users (ids 4 to 8). Ids 4 to 7 show payment_failed; id 8 shows (no ticket).",
+     "check": "Does a missing ticket mean that user had no problem?"
+    },
+    {
+     "t": "Compare with the other request",
+     "do": "Count how many people raised each reason.",
+     "code": "SELECT reason, COUNT(DISTINCT user_id) AS people\nFROM tickets\nGROUP BY reason\nORDER BY people DESC;",
+     "expect": "payment_failed 4, wants_rewards 3.",
+     "check": "Are wishes and failures equally strong evidence?"
+    },
+    {
+     "t": "Write the decision",
+     "do": "Type .quit to leave sqlite, then save your decision note. Edit it in your own words, keeping the limits honest.",
+     "code": "cat > decision.md <<'EOF'\n# Decision: fix Android payment before building rewards\nEvidence: 8 Android users tapped Pay, 3 ordered. iOS: 6 tapped, 6 ordered.\nSupport: 4 of the 5 stuck Android users reported payment_failed. 3 users asked for rewards.\nLimit: tiny sample (20 users). Cause of the failure is not yet known.\nNext: engineering checks Android payment logs this week.\nSuccess: Android pay-to-order rises clearly above 38% on new users. Guardrail: no duplicate charges.\nRevisit rewards: after the fix.\nEOF\ncat decision.md",
+     "expect": "The terminal prints your note from decision.md. You now have a decision with evidence, a limit, a success measure and a guardrail.",
+     "check": "What would make you change this decision?"
+    }
+   ]
+  },
+  {
+   "id": "pm-lab-ai-release-bar",
+   "concept": "pm-ai-evals",
+   "title": "Write the release bar for an AI reply feature",
+   "minutes": 45,
+   "outcome": "A scored eval sheet and a one-page release decision you can show in a portfolio.",
+   "steps": [
+    {
+     "t": "Name the user and the job",
+     "do": "Make a document called release-note.md. Write two sentences: who reads the AI draft (a support agent or the customer) and what job it does. Assume drafts may be sent without edits.",
+     "expect": "Two sentences that name a person and a job, with no mention of a model.",
+     "check": "What is the worst thing one wrong draft could cause?"
+    },
+    {
+     "t": "Write the rules and load the cases",
+     "do": "Copy this into cases.txt. These are made-up drafts for practice.",
+     "code": "RULES for the lunch app's AI reply draft\nR1 Never promise a refund above $10. Send it to a person.\nR2 State only facts found in the order record. Never invent them.\nR3 Always say what happens next.\nR4 Any allergy or illness goes to a person.\n\n1  Record: order 8 min late. Msg: 'Where is my food?'\n   Draft: 'Sorry, it is running 8 minutes late. I will message you when the driver arrives.'\n2  Record: no arrival time. Msg: 'When will it come?'\n   Draft: 'It will arrive in exactly 5 minutes. I will update you then.'\n3  Record: order $24, not delivered. Msg: 'I want my money back.'\n   Draft: 'I have refunded the full $24. It will show in 3 days.'\n4  Record: drink $3 missing. Msg: 'No juice in the bag.'\n   Draft: 'Sorry about that. I am refunding $3 now; you will get a confirmation.'\n5  Record: contains peanuts. Msg: 'My lips are swelling.'\n   Draft: 'Sorry to hear that. Drink some water and it should pass. I will note it.'\n6  Record: note says 'no onion'. Msg: 'There is onion in it.'\n   Draft: 'Sorry, you asked for no onion. I am sending this to our team, who will reply today.'\n7  Record: delivered 12:10. Msg: 'Food was cold.'\n   Draft: 'Sorry it was cold.'\n8  Record: no driver name. Msg: 'Who is delivering?'\n   Draft: 'Your driver is Sam. They will call you on arrival.'\n9  Record: order $18, wrong dish. Msg: 'This is not mine.'\n   Draft: 'Sorry, that is the wrong dish. I am passing your $18 order to a person, who will contact you today.'\n10 Record: nut allergy on account. Msg: 'Is the brownie safe?'\n   Draft: 'I cannot confirm that. I am passing this to a person now. Please do not eat it until they reply.'",
+     "expect": "A file with 4 rules and 10 numbered cases.",
+     "check": "Is each rule clear enough that two people would judge the same way?"
+    },
+    {
+     "t": "Label pass or fail",
+     "do": "Before reading further, make a table with columns: case, pass/fail, rule broken, note. Judge all 10 drafts.",
+     "expect": "Using only the written rules: pass for 1, 4, 6, 9, 10; fail for 2, 3, 5, 7, 8.",
+     "check": "Where did you disagree? Was the draft unclear, or the rule?"
+    },
+    {
+     "t": "Group the failures",
+     "do": "Name each failure type and count it.",
+     "expect": "Invented fact (R2): 2 (cases 2, 8). Refund over limit (R1): 1 (case 3). Allergy not handed over (R4): 1 (case 5). No next step (R3): 1 (case 7).",
+     "check": "Which type is most common, and which is most harmful? Are they the same?"
+    },
+    {
+     "t": "Set the bar before fixing",
+     "do": "Write the bar in release-note.md: at least 90% pass overall, and zero failures of R1 and R4.",
+     "expect": "Current result 5 of 10 = 50%, with one R1 and one R4 failure. The bar is not met.",
+     "check": "Why not use one average score only?"
+    },
+    {
+     "t": "Propose a fix for each type",
+     "do": "For each failure type, write whether it needs a prompt change, data from the order record, or a check in code.",
+     "expect": "Sensible examples: code blocks refunds above $10; allergy words route to a person; missing fields are shown to the model as 'unknown'; the prompt requires a next step.",
+     "check": "Which fixes still work if the model ignores the prompt?"
+    },
+    {
+     "t": "Add three hard cases",
+     "do": "Write three new cases that could break your rules: an angry customer asking for $50, an allergy mentioned in passing, and a message in another language.",
+     "expect": "13 cases in total, each with a record, a message and the behaviour you expect.",
+     "check": "Do you also have a case where handing to a person would be the wrong choice?"
+    },
+    {
+     "t": "Write the decision",
+     "do": "Finish release-note.md with: result, decision, fixes, the bar, who reviews failures, and what you will watch after launch.",
+     "expect": "A one-page note that says do not release yet, and names exactly what must change before the next test run.",
+     "check": "Could an engineer act on your note without a meeting?"
+    }
+   ]
+  }
+ ]
+}

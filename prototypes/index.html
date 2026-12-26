@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LMS prototypes</title>
+<!-- PROTOTYPE: four structurally different designs of the LMS, switchable with ?variant=A..D -->
+<style>
+html,body{margin:0;height:100%}iframe{border:0;width:100%;height:100%;display:block}
+nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:#111;color:#fff;border-radius:99px;padding:4px;font:14px system-ui;box-shadow:0 4px 16px #0006}
+button{all:unset;cursor:pointer;padding:8px 14px;border-radius:99px}button:hover,button:focus-visible{background:#444}span{min-width:150px;text-align:center}
+</style>
+<iframe id="f" title="Prototype"></iframe>
+<nav><button id="p" aria-label="Previous design">←</button><span id="l"></span><button id="n" aria-label="Next design">→</button></nav>
+<script>
+const V={A:['Skill map','a-map.html'],B:['Daily coach','b-coach.html'],C:['Workbench','c-workbench.html'],D:['Field guide','d-guide.html']},K=Object.keys(V);
+let k=new URLSearchParams(location.search).get('variant');if(!V[k])k='A';
+function show(){f.src=V[k][1];l.textContent=k+' · '+V[k][0];try{history.replaceState(0,'','?variant='+k)}catch{}}
+const go=d=>{k=K[(K.indexOf(k)+d+K.length)%K.length];show()};
+p.onclick=()=>go(-1);n.onclick=()=>go(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});show();
+</script>

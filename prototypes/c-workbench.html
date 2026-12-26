@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workbench</title>
+<!-- PROTOTYPE C, throwaway. Asks: does learning inside a workspace beat learning on pages? -->
+<style>
+:root{--ink:#15231e;--soft:#4c5d56;--line:#c3cec8;--shell:#e3eae6;--guide:#f7f9f8;--mat:#1c5748;--mat2:#2a6757;--chalk:#d5e8df;--tape:#f5cb45;--good:#14603f;--bad:#a22a1b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--shell);display:flex;flex-direction:column}
+h1,h2,h3,p,ul,ol,pre{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:26px;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}h2{font-size:17px;line-height:1.3}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #71837b;border-radius:4px;padding:8px 14px;min-height:42px;text-align:left}
+button:hover:not(:disabled){background:#eaf1ed}
+button.main{background:var(--tape);border-color:#8c6c00;font-weight:600}button.main:hover:not(:disabled){background:#ffdc6b}
+button.link{border:0;background:none;padding:0;min-height:0;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #0b63c5;outline-offset:2px}
+#bench>:focus-visible,#bench>button:focus-visible{outline-color:#fff}
+[tabindex="-1"]:focus{outline:none}
+.soft{color:var(--soft)}.small{font-size:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* shell */
+header{display:flex;align-items:center;gap:8px 20px;padding:8px 16px;border-bottom:1px solid var(--line)}
+header b{font-size:18px}header .who{margin-left:auto;text-align:right;font-size:15px}
+header button{min-height:36px;padding:4px 12px}
+#tabs{display:none}
+main{flex:1;min-height:0;display:grid;grid-template-columns:272px minmax(320px,5fr) minmax(400px,7fr)}
+main>*{overflow:auto;min-width:0;padding:20px 20px 96px}
+/* outline */
+#outline{padding:14px 10px 96px}
+#outline h2{font-size:14px;color:var(--soft);font-weight:600;padding:16px 10px 4px}
+#outline button{display:flex;gap:10px;justify-content:space-between;width:100%;border:0;background:none;padding:6px 10px;min-height:36px;font-size:15px;line-height:1.3;align-items:center}
+#outline button:hover{background:#d3ded8}#outline button[aria-current]{background:var(--mat);color:#fff}
+#outline button span:last-child{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#outline summary{cursor:pointer;padding:7px 10px;font-size:15px;font-weight:600;border-radius:4px}#outline summary:hover{background:#d3ded8}
+#outline summary i{font-style:normal;font-weight:400;font-size:13px;color:var(--soft);margin-left:6px}
+/* guide */
+#guide{background:var(--guide);border-inline:1px solid var(--line);padding:28px 28px 96px}
+#guide>*{max-width:60ch}#guide>*+*{margin-top:16px}#guide h1+p{margin-top:8px}
+#guide section>*+*{margin-top:6px}
+.focus li{padding:14px 0;border-top:1px solid var(--line)}.focus li:last-child{border-bottom:1px solid var(--line)}
+.bar{height:6px;background:#d5dfda;margin:8px 0 6px;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mat)}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:0 8px;padding:8px 0}
+.steps .n{font-variant-numeric:tabular-nums;font-weight:600}.steps .later{color:#5d6d66}.steps .now{padding:14px 0;border-block:1px solid var(--line)}
+/* bench: a cutting mat, work laid on it as taped slips */
+.mat{background-color:var(--mat);background-image:linear-gradient(#ffffff1f 1px,transparent 1px),linear-gradient(90deg,#ffffff1f 1px,transparent 1px),linear-gradient(#ffffff0e 1px,transparent 1px),linear-gradient(90deg,#ffffff0e 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;background-attachment:local}
+#bench{padding:28px 28px 96px;color:var(--chalk)}#bench>*{max-width:720px;margin-inline:auto}#bench>*+*{margin-top:30px}
+.slip{position:relative;background:#fff;color:var(--ink);padding:26px 20px 20px;border-radius:3px;box-shadow:0 2px 0 #0d3a2e}
+.slip>*+*{margin-top:14px}.slip>.tape+*{margin-top:0}
+.tape{position:absolute;top:-12px;left:16px;margin:0!important;background:var(--tape);padding:2px 12px;font-size:14px;font-weight:600;line-height:20px}
+details.slip{padding:0;margin-top:10px!important}
+details.slip summary{cursor:pointer;padding:10px 16px;font-weight:600}details.slip>div{padding:2px 16px 16px}details.slip>div>*+*{margin-top:10px}
+pre{font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 14px;border-radius:3px;background:#eef2f0}
+pre.reply{background:#dcebe3}.lab{font-size:14px;font-weight:600;margin-bottom:4px}
+.opts{display:grid;gap:8px}.opts button{width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.opts button:disabled{color:var(--soft);border-color:var(--line)}
+.opts .right:disabled{background:#dcefe4;color:var(--ink);border-color:var(--good)}.opts .wrong:disabled{background:#f8e2de;color:var(--ink);border-color:var(--bad)}
+.opts em{font-style:normal;font-size:13px;font-weight:600;white-space:nowrap}.opts code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.good{color:var(--good)}.bad{color:var(--bad)}
+/* the thing being built */
+.wire{display:grid;grid-template-columns:repeat(4,1fr);font-size:14px;text-align:center;line-height:1.3}
+.wire li{position:relative;padding-top:22px;color:var(--chalk)}.wire li:before{content:"";position:absolute;top:3px;left:calc(50% - 7px);width:14px;height:14px;border:2px solid var(--chalk);border-radius:50%;background:var(--mat);z-index:1}
+.wire li+li:after{content:"";position:absolute;top:9px;right:50%;width:100%;border-top:2px dashed #8fb5a6}
+.wire .on{color:#fff;font-weight:600}.wire .on:before{background:var(--tape);border-color:var(--tape)}.wire .on+.on:after{border-top:2px solid var(--tape)}
+.card{margin-top:18px;border:2px dashed #a6c9bb;border-radius:6px;padding:16px 20px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;min-height:112px}
+.card.solid{background:#fff;color:var(--ink);border:2px solid #fff}.card.broken{background:#f8e2de;color:var(--ink);border:2px solid var(--bad)}
+.card .city{font-size:22px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}.card .temp{font-size:46px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}.card .full{grid-column:1/-1}
+/* try-its */
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;font-size:15px;vertical-align:top}th{font-weight:600}
+td label{display:grid;place-items:center;min-height:28px;cursor:pointer}input[type=checkbox],input[type=radio]{width:20px;height:20px;accent-color:var(--mat);margin:0;flex:none}
+.range{display:grid;grid-template-columns:52px 1fr 48px;gap:8px;align-items:center;font-size:14px;padding:5px 0}
+.track{position:relative;height:22px;background:#eef2f0}.track i{position:absolute;top:6px;height:10px;background:#8db8a8}.track u{position:absolute;top:2px;width:4px;height:18px;margin-left:-2px;background:var(--ink)}.track s{position:absolute;left:33.3%;top:0;height:22px;border-left:2px solid var(--bad)}
+form.row input{flex:1;min-width:150px;min-height:42px;border:1px solid #71837b;border-radius:4px;padding:8px 12px;background:#fff}
+/* setup */
+#setup{flex:1;overflow:auto;padding:48px 16px 100px}#setup form{max-width:760px;margin:auto;padding:36px 28px 28px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0 0 8px}
+.pick{display:flex;gap:12px;align-items:center;padding:12px;border-top:1px solid var(--line);cursor:pointer}.pick:hover{background:#eef4f1}.pick:has(:checked){background:#dcebe3}
+.lv{display:grid;grid-template-columns:repeat(4,1fr)}
+[hidden]{display:none!important}.narrow{display:none}
+@media(max-width:940px){
+ header{flex-wrap:wrap;padding:8px 12px}
+ #tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+ #tabs button{border:0;border-radius:0;text-align:center;background:none;border-bottom:4px solid transparent}#tabs button[aria-pressed=true]{border-color:var(--mat);font-weight:600;background:var(--guide)}
+ main{grid-template-columns:minmax(0,1fr)}main>*{display:none}main[data-tab=outline] #outline,main[data-tab=guide] #guide,main[data-tab=bench] #bench{display:block}
+ #guide{border:0;padding:20px 16px 96px}#bench{padding:28px 14px 96px}.slip{padding:24px 14px 16px}.narrow{display:block}
+ #outline button{min-height:42px}
+}
+@media(max-width:520px){header .who{font-size:14px;margin:0 auto 0 0;text-align:left}header:has(#change:not([hidden])) b{display:none}.lv{grid-template-columns:1fr 1fr}.wire{font-size:13px}#setup form{padding:32px 16px 20px}}
+</style>
+
+<header><b>Workbench</b><span class="who" id="who"></span><button data-a="setup" id="change">Change goal</button></header>
+<nav id="tabs" aria-label="Panes"></nav>
+<div id="setup" class="mat"></div>
+<main hidden><nav id="outline" aria-label="Course outline"></nav><article id="guide" aria-label="Guide"></article><section id="bench" class="mat" aria-label="Bench"></section></main>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap=s=>s[0].toUpperCase()+s.slice(1), pct=id=>Math.round((S.m[id]??0)*100);
+const newLab=()=>({i:0,acted:false,pick:null,live:{s:'idle'},log:[],city:''});
+const S={role:'dev',level:'rookie',m:{...LMS.startMastery},view:{t:'today'},tab:'guide',open:{},ans:{},tries:{},lab:newLab()};
+const role=()=>LMS.roles.find(r=>r.id===S.role), qOf=id=>LMS.questions.find(q=>q.concept===id);
+const btn=(a,label,v='',cls='')=>`<button data-a="${a}" data-v="${v}" class="${cls}">${label}</button>`;
+
+function newSet(){ // daily practice: focus concepts first, else the role's other questions
+  const f=LMS.focus(S.role,S.m).map(c=>c.id);
+  let qs=f.map(qOf).filter(Boolean), fallback=!qs.length;
+  if(fallback) qs=LMS.questions.filter(q=>LMS.byId(q.concept).role===S.role).slice(0,3);
+  S.set={n:(S.set?.n||0)+1,qs,i:0,fallback};
+}
+
+/* ---------- outline ---------- */
+function outline(){
+  const v=S.view, item=(a,id,label,right,on)=>`<li><button data-a="${a}" data-v="${id}" ${on?'aria-current="page"':''}><span>${label}</span><span>${right}</span></button></li>`;
+  const cItem=c=>item('open',c.id,c.title,S.m[c.id]===undefined?'New':pct(c.id)+'%',v.id===c.id);
+  const mine=LMS.concepts.filter(c=>c.role===S.role), left=S.set.qs.filter((q,i)=>!S.ans[key(q,i)]).length;
+  const inLab=S.lab.i+(S.lab.acted||S.lab.won?1:0);
+  return `<ul>${item('today','','Today: focus and practice',left?left+' to do':'Done',v.t==='today')}
+   ${item('lab','','Lab',S.role==='dev'?inLab+' of 7':'Not in sample',v.t==='lab')}</ul>
+   <h2>Course</h2>${LMS.levels.map(l=>`<details data-l="${l}" ${S.open[l]??(l===S.level||mine.some(c=>c.level===l&&c.id===v.id&&c.kind!=='hard-skill'))?'open':''}><summary>${cap(l)}${l===S.level?'<i>Your level</i>':''}</summary><ul>${mine.filter(c=>c.level===l&&c.kind!=='hard-skill').map(cItem).join('')||'<li class="soft small" style="padding:4px 10px">Only hard skills here. See below.</li>'}</ul></details>`).join('')}
+   <h2>Hard skills</h2><ul>${mine.filter(c=>c.kind==='hard-skill').map(cItem).join('')}</ul>`;
+}
+
+/* ---------- guide ---------- */
+const toBench=l=>`<div class="narrow">${btn('tab',l||'Go to the bench','bench','main')}</div>`;
+function guide(){
+  const v=S.view;
+  if(v.t==='today'){
+    const f=LMS.focus(S.role,S.m), now=S.set.qs[S.set.i];
+    return `<h1>Today's focus</h1><p class="soft">Goal: ${role().goal.toLowerCase()}. This list changes as you answer.</p>
+    ${f.length?`<ol class="focus">${f.map(c=>`<li>${btn('open',c.title,c.id,'link')}<div class="bar"><i style="width:${pct(c.id)}%"></i></div><p>${c.reason}</p>
+      ${now&&now.concept===c.id?'<p class="small good"><b>On the bench now</b></p>':qOf(c.id)?'':'<p class="small soft">The sample has no question for this one.</p>'}</li>`).join('')}</ol>`:'<p>Every concept you can start is at 80% or more. Nothing needs work today.</p>'}
+    ${S.set.fallback?'<p>Your focus concepts have no questions in the sample, so today\'s practice uses other questions from your course.</p>':''}
+    ${toBench('Start practice')}<p class="small soft">The starting percentages are sample progress. Focus follows your answers and goal, not your level.</p>`;
+  }
+  if(v.t==='lab'){
+    if(S.role!=='dev') return `<h1>No ${role().name.toLowerCase()} lab in this sample</h1><p>The sample has one lab, and it is for software developers. Yours would sit here, with its own build on the bench.</p>
+      <p>You can still work on something today:</p><div>${btn('open',LMS.byId(S.role==='pm'?'p6':'e5').title,S.role==='pm'?'p6':'e5','main')}</div>`;
+    const L=S.lab;
+    return `<h1>${LMS.lab.title}</h1><p class="soft">About ${LMS.lab.minutes} minutes. You end with ${LMS.lab.outcome[0].toLowerCase()+LMS.lab.outcome.slice(1)}</p>
+    <ol class="steps">${LMS.lab.steps.map((s,i)=>`<li class="${i===L.i?'now':i>L.i?'later':''}"><span class="n">${i+1}</span><div>${i<L.i?`${btn('inspect',s.t,i,'link')} <span class="small good">Done</span>`:i===L.i?`<h2>${s.t}${L.won?' <span class="small good">Done</span>':''}</h2><p>${s.do}</p>`:s.t}</div></li>`).join('')}</ol>
+    ${toBench()}${L.i||L.acted?`<div>${btn('relab','Start the lab over')}</div>`:''}`;
+  }
+  const c=LMS.byId(v.id), l=LMS.lessons[c.id];
+  return `<h1>${c.title}</h1><p class="soft">${cap(c.kind.replace('-',' '))}, ${c.level}, ${c.minutes} minutes. ${S.m[c.id]===undefined?'Not started.':`You are at ${pct(c.id)}%.`}</p>
+  ${c.needs.length?`<p class="small">Builds on ${c.needs.map(n=>btn('open',LMS.byId(n).title,n,'link')).join(' and ')}</p>`:''}
+  <p style="font-size:18px">${c.summary}</p>
+  ${l?l.sections.map(s=>`<section><h2>${s.h}</h2>${s.p?`<p>${s.p}</p>`:''}${s.code?`<pre>${esc(s.code)}</pre>`:''}</section>`).join('')+`<p class="small soft">Source: ${l.source.title}, ${l.source.publisher}</p>`
+    :'<p class="soft">This sample has no full lesson for this concept, only the summary above.</p>'}
+  ${c.id===LMS.lab.concept?`<div>${btn('lab','Build it in the lab','','main')}</div>`:''}${toBench()}`;
+}
+
+/* ---------- bench ---------- */
+const slip=(tape,html,id='')=>`<div class="slip" ${id&&`id="${id}"`}><p class="tape">${tape}</p>${html}</div>`;
+const key=(q,i)=>`set${S.set.n}-${i}-${q.id}`;
+function question(q,k,after=''){
+  const a=S.ans[k];
+  return `<h2>${esc(q.q)}</h2><div class="opts">${q.options.map((o,i)=>`<button data-a="answer" data-v="${i}" data-q="${q.id}" data-k="${k}" ${a?'disabled':''} class="${a?(i===q.answer?'right':i===a.pick?'wrong':''):''}"><span>${esc(o)}</span>${a&&i===a.pick?'<em>Your answer</em>':a&&i===q.answer?'<em>Correct answer</em>':''}</button>`).join('')}</div>
+  ${a?`<div id="fb" tabindex="-1"><p><b class="${a.ok?'good':'bad'}">${a.ok?'Right.':'Not quite.'}</b> ${esc(q.why)}</p><p class="small soft" style="margin-top:6px">${LMS.byId(q.concept).title}: ${a.from}% to ${a.to}%. ${a.note}</p></div>${after}`:''}`;
+}
+const past=(label,html,id='')=>`<details class="slip" ${id&&`id="${id}"`}><summary>${label}</summary><div>${html}</div></details>`;
+function bench(){
+  const v=S.view;
+  if(v.t==='lab') return S.role==='dev'?labBench():slip('Empty bench',`<h2>There is no lab to build here yet</h2><p>Today's practice is ready if you want something to do.</p><div>${btn('today','Open today\'s practice','','main')}</div>`);
+  if(v.t==='today'){
+    const {qs,i,n}=S.set, q=qs[i], done=qs.slice(0,i).map((q,j)=>[q,S.ans[key(q,j)]]);
+    const right=done.filter(d=>d[1].ok).length;
+    return (q?slip(`Practice ${i+1} of ${qs.length}`,question(q,key(q,i),`<div class="row">${btn('next',i+1<qs.length?'Next question':'Finish the set','','main')}${btn('open','Open the concept',q.concept)}</div>`))
+      :slip('Set done',`<h2 id="fb" tabindex="-1">${right} of ${qs.length} right</h2><p>Your focus list has been worked out again from these answers.</p><div>${btn('newset','Get another set','','main')}</div>`))
+      +(done.length?`<div><h2>Answered</h2>${done.map(([q,a])=>past(`${a.ok?'Right':'Missed'}: ${esc(q.q)}`,`<p>You said: ${esc(q.options[a.pick])}</p>${a.ok?'':`<p>Answer: ${esc(q.options[q.answer])}</p>`}<p>${esc(q.why)}</p>`)).reverse().join('')}</div>`:'');
+  }
+  const q=qOf(v.id), k='c-'+v.id, t=TRY[v.id];
+  return (t?slip('Try it',t(S.tries[v.id]||={})):'')+(q?slip('Question',question(q,k,`<div class="row">${btn('again','Answer it again',k)}${btn('today','Back to today','','main')}</div>`))
+    :slip('Nothing here yet',`<h2>The sample has no question for this concept</h2><p>Pick another one from the outline, or do today's practice.</p><div>${btn('today','Open today\'s practice','','main')}</div>`));
+}
+
+/* Small things to handle for the three full lessons. All numbers are made up. */
+const TRY={
+  d6:t=>{ t.log??=[]; const total=t.log.filter(x=>x.charged).length*20;
+    return `<h2>Charge a card on a bad connection</h2><p>Every reply gets lost, so your code tries again. When do you make the key?</p>
+    <div class="row">${['New key each attempt','One key per purchase'].map((l,i)=>`<label class="row"><input type="radio" name="d6" data-a="mode" data-v="${i}" ${(t.mode||0)===i?'checked':''}>${l}</label>`).join('')}</div>
+    ${t.log.length?`<table><tr><th>Attempt</th><th>Key</th><th>At the payment service</th></tr>${t.log.map((x,i)=>`<tr><td>${i+1}</td><td>${x.key}</td><td>${x.charged?'<b>Charged $20</b>':'Key seen before. No new charge.'}</td></tr>`).join('')}</table><p><b class="${total>20?'bad':'good'}">Customer paid $${total} for a $20 order.</b></p>`:''}
+    <div class="row">${t.log.length<4?btn('charge',t.log.length?'Reply lost. Try again':'Charge $20','','main'):''}${t.log.length?btn('wipe','Clear','d6'):''}</div>`},
+  p6:t=>{ const D=[[2,6,11],[4,3,7.8],[7,2,5.9],[10,.5,4.9],[14,.3,4.2]], n=t.n||1, end=n===D.length, x=v=>(v+10)/30*100, sign=v=>(v>0?'+':'')+v+'%';
+    return `<h2>Run the two-week test</h2><p>Dark mark: the lift you see so far. Pale bar: where the true lift could be. Red line: no difference.</p>
+    <div>${D.slice(0,n).map(([d,m,w])=>`<div class="range"><span>Day ${d}</span><div class="track"><i style="left:${x(m-w)}%;width:${2*w/30*100}%"></i><s></s><u style="left:${x(m)}%"></u></div><b>${sign(m)}</b></div>`).join('')}</div>
+    ${t.ship?`<p id="fb" tabindex="-1"><b class="bad">${end?'You shipped a tie.':`You shipped on day ${D[n-1][0]}.`}</b> The bar still crosses the red line, so version B may do nothing. ${end?'':'Keep running to see where the lift goes.'}</p>`:end?'<p id="fb" tabindex="-1"><b>Planned size reached.</b> The early 6% has shrunk to almost nothing. This test shows no clear winner.</p>':''}
+    <div class="row">${end?'':btn('days',`Run to day ${D[n][0]}`,'','main')}${t.ship?'':btn('ship','Ship version B')}${n>1||t.ship?btn('wipe','Start over','p6'):''}</div><p class="small soft">Made-up numbers.</p>`},
+  e5:t=>{ const R=['CSV','Excel','PDF'],C=['Button to press','File gets built','Download works']; t.on??={}; const on=(r,c)=>t.on[r+'-'+c];
+    return `<h2>Cut the export feature down</h2><p>Tick only what you would build this week.</p>
+    <table><tr><th></th>${C.map(c=>`<th style="text-align:center">${c}</th>`).join('')}</tr>${R.map((r,i)=>`<tr><th>${r}</th>${C.map((c,j)=>`<td><label><input type="checkbox" data-a="tick" data-v="${i}-${j}" aria-label="${r}: ${c}" ${on(i,j)?'checked':''}></label></td>`).join('')}</tr>`).join('')}</table>
+    ${t.say?`<p id="fb" tabindex="-1">${t.say}</p>`:''}<div class="row">${btn('cut','Check my cut','','main')}${btn('wipe','Clear','e5')}</div>`},
+};
+function judgeCut(t){
+  const r=[0,1,2], on=(a,b)=>t.on[a+'-'+b], n=Object.values(t.on).filter(Boolean).length;
+  const rows=r.filter(a=>r.every(b=>on(a,b))).length, cols=r.some(b=>r.every(a=>on(a,b)));
+  return rows===1&&n===3?'<b class="good">That is a slice.</b> One person can export one file, and you can count the clicks for a week.'
+   :rows?'<b class="bad">It works, but it is bigger than it needs to be.</b> One format is enough to learn whether anyone exports.'
+   :cols?'<b class="bad">That is a layer.</b> You did one part for every format, and nobody can finish an export.'
+   :n?'<b class="bad">Nobody can use this yet.</b> One format has to work from the button to the download.':'Tick at least one box first.';
+}
+
+/* ---------- lab bench ---------- */
+const WRONG={0:'Step 5 replied 200, so res.ok is true and this check never fires. Look at what was missing from the reply.',2:'You would get the same empty reply three times. The city does not exist.'};
+function build(){
+  const L=S.lab, n=L.i+(L.acted?1:0), w=L.live, on=k=>k?'class="on"':'', live=L.i===6;
+  let cls='',body;
+  if(live&&w.s==='loading') body=`<p class="city">${esc(L.city)}</p><p class="full">Asking for coordinates, then weather…</p>`;
+  else if(live&&w.s==='ok'){cls='solid';body=`<div><p class="city">${esc(w.d.city)}</p><p>${esc(w.d.country||'')}</p></div><p class="temp">${w.d.temperature}°C</p><p class="full small">Wind ${w.d.wind} km/h. <b class="good">Live reply from Open-Meteo.</b></p>`}
+  else if(live&&w.s==='none'){cls='solid';body=`<div class="full"><p class="city">City not found</p><p>No match for "${esc(L.city)}". Check the spelling or try another city.</p></div>`}
+  else if(live&&w.s==='error'){cls='broken';body=`<div class="full"><p class="city">Could not reach the weather service</p><p>Check your connection, then press Go live again. <span class="small">(${esc(w.msg)})</span></p></div>`}
+  else if(n===5){cls='broken';body='<div class="full"><p class="city">The card crashed</p><p>It tried to read the first result, and there was none.</p></div>'}
+  else {if(n>=4)cls='solid';body=`<div><p class="city">${n>=2?'Delhi':'City name'}</p><p>${n>=3?'28.65, 77.23':'Coordinates go here'}</p></div><p class="temp">${n>=4?'17.4°C':'–'}</p><p class="full small">${live?'Everything is connected. Send a real city below.':n>=6?'If there is no match, it now says "City not found".':n>=4?'Filled from the sample reply.':'Not working yet. Each step fills in a part.'}</p>`}
+  return `<div><h2 style="color:#fff;margin-bottom:14px">What you are building</h2><ol class="wire"><li ${on(n>=1)}>City</li><li ${on(n>=2)}>Coordinates API</li><li ${on(n>=4)}>Weather API</li><li ${on(live&&w.s==='ok')}>Live card</li></ol><div class="card ${cls}">${body}</div></div>`;
+}
+const sent=(s,l='Code')=>s.code?`<div><p class="lab">${l}</p><pre>${esc(s.code)}</pre></div>`:'', reply=s=>`<div><p class="lab">${s.choices?'Result':'What came back'}</p><pre class="reply">${esc(s.reply)}</pre></div>`;
+function labBench(){
+  const L=S.lab, st=LMS.lab.steps, s=st[L.i]; let h=`<h2>${s.t}</h2><p class="narrow">${s.do}</p>`;
+  if(s.live){
+    const busy=L.live.s==='loading';
+    h+=`<form class="row" id="golive"><label for="city" class="sr">City</label><input id="city" placeholder="City, for example Lisbon" value="${esc(L.city)}" autocomplete="off" required><button class="main" ${busy?'disabled':''}>${busy?'Sending…':s.action}</button></form>
+    ${L.log.length?`<div><p class="lab">Requests you sent</p><table>${L.log.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')}</table></div>`:''}
+    ${L.live.s==='ok'?`<p><b class="good">You integrated a real API.</b> Try a city that does not exist to see your guard work.</p><div>${btn('open','Answer the question for this concept','d4','main')}</div>`:''}`;
+  }else{
+    if(s.choices) h+=`<div class="opts">${s.choices.map((c,i)=>`<button data-a="choose" data-v="${i}" ${L.acted?'disabled':''} class="${L.acted&&i===s.correct?'right':''}"><code>${esc(c)}</code></button>`).join('')}</div>${!L.acted&&L.pick!==null?`<p id="fb" tabindex="-1"><b class="bad">That does not fix it.</b> ${WRONG[L.pick]}</p>`:''}`;
+    else h+=sent(s,L.i?'Code':'The two endpoints');
+    h+=L.acted?`<div id="fb" tabindex="-1">${reply(s)}</div><div>${btn('step',`Next: ${st[L.i+1].t.toLowerCase()}`,'','main')}</div>`:s.choices?'':`<div>${btn('act',s.action,'','main')}</div>`;
+  }
+  return build()+slip(`Step ${L.i+1} of 7`,h,'now')+(L.i?`<div><h2>Earlier steps</h2>${st.slice(0,L.i).map((s,i)=>past(`${i+1}. ${s.t}`,`<p>${s.do}</p>${sent(s)}${s.choices?`<pre>${esc(s.choices[s.correct])}</pre>`:''}${reply(s)}`,'past'+i)).reverse().join('')}</div>`:'');
+}
+async function goLive(city){
+  const L=S.lab; L.city=city; L.live={s:'loading'}; render('#city');
+  try{
+    const d=await Promise.race([LMS.liveWeather(city),new Promise((_,no)=>setTimeout(()=>no(new Error('No reply after 12 seconds')),12000))]);
+    L.live=d.found?{s:'ok',d}:{s:'none'}; if(d.found)L.won=true; L.log.unshift([city,d.found?`${d.temperature}°C in ${d.city}`:'No match']);
+  }catch(e){L.live={s:'error',msg:e.message};L.log.unshift([city,'Failed: '+e.message])}
+  if(S.lab===L&&S.view.t==='lab'&&$('#setup').hidden){render();say($('.card').innerText)}
+}
+
+/* ---------- setup, render, clicks ---------- */
+function setup(first){
+  $('#setup').hidden=false;$('main').hidden=$('#tabs').hidden=true;$('#change').hidden=true;$('#who').textContent='';
+  const pick=(n,v,on,html)=>`<label class="pick"><input type="radio" name="${n}" value="${v}" ${on?'checked':''}><span>${html}</span></label>`;
+  $('#setup').innerHTML=`<form class="slip"><p class="tape">${first?'First, two choices':'Change your goal'}</p><h1>What do you want to become?</h1>
+  <fieldset><legend class="sr">Goal</legend>${LMS.roles.map(r=>pick('role',r.id,r.id===S.role,`<b>${r.name}</b><br>${r.goal}`)).join('')}</fieldset>
+  <fieldset><legend>Where are you now?</legend><div class="lv">${LMS.levels.map(l=>pick('level',l,l===S.level,cap(l))).join('')}</div></fieldset>
+  <div class="row"><button class="main">${first?'Open my bench':'Save'}</button>${first?'':btn('cancel','Cancel')}</div><p class="small soft">You can change both later.</p></form>`;
+}
+const say=t=>$('#live').textContent=t;
+function render(focus){
+  $('#setup').hidden=true;$('main').hidden=$('#tabs').hidden=$('#change').hidden=false;
+  $('#who').textContent=`${role().name}, ${S.level}`;
+  $('#tabs').innerHTML=['outline','guide','bench'].map(t=>`<button data-a="tab" data-v="${t}" aria-pressed="${S.tab===t}">${cap(t)}</button>`).join('');
+  $('main').dataset.tab=S.tab;
+  $('#outline').innerHTML=outline();$('#guide').innerHTML=guide();$('#bench').innerHTML=bench();
+  if(focus) $(focus)?.focus({preventScroll:focus!=='#fb'});
+}
+function go(view,tab='guide'){S.view=view;S.tab=tab;render();$('#guide').scrollTop=$('#bench').scrollTop=0;
+  const h=$(tab==='bench'?'#bench h2':'#guide h1');h.tabIndex=-1;h.focus({preventScroll:true})}
+const tryOf=()=>S.tries[S.view.id];
+const A={
+  setup:()=>setup(false), cancel:()=>render('#change'),
+  tab:v=>{S.tab=v;render(`#tabs [data-v=${v}]`)}, today:()=>go({t:'today'}), open:v=>go({t:'concept',id:v}), lab:()=>go({t:'lab'},S.role==='dev'?'bench':'guide'),
+  answer(v,d){
+    const q=LMS.questions.find(q=>q.id===d.q), ok=+v===q.answer, ids=()=>LMS.focus(S.role,S.m).map(c=>c.id), was=ids(), from=pct(q.concept);
+    S.m=LMS.answer(S.m,q.concept,ok); const now=ids(), t=l=>l.map(i=>LMS.byId(i).title).join(', '), add=now.filter(i=>!was.includes(i)), out=was.filter(i=>!now.includes(i));
+    S.ans[d.k]={pick:+v,ok,from,to:pct(q.concept),note:add.length||out.length?[add.length&&`Now in focus: ${t(add)}.`,out.length&&`Out of focus: ${t(out)}.`].filter(Boolean).join(' '):now.join()!==was.join()?`Top of your focus list: ${t(now.slice(0,1))}.`:'Your focus order stays the same.'};
+    render('#fb');say($('#fb').innerText)},
+  again:v=>{delete S.ans[v];render('#bench .opts button')},
+  next:()=>{S.set.i++;render(S.set.i<S.set.qs.length?'#bench .opts button':'#fb');$('#bench').scrollTop=0},
+  newset:()=>{newSet();render('#bench .opts button')},
+  act:()=>{S.lab.acted=true;render('#fb');say($('#fb').innerText)},
+  choose:v=>{S.lab.pick=+v;S.lab.acted=+v===LMS.lab.steps[S.lab.i].correct;render('#fb');say($('#fb').innerText)},
+  step:()=>{Object.assign(S.lab,{i:S.lab.i+1,acted:false,pick:null});render(S.lab.i===6?'#city':'#now button');$('#bench').scrollTop=0},
+  relab:()=>{S.lab=newLab();go({t:'lab'},'bench')},
+  inspect:v=>{S.tab='bench';render();const d=$('#past'+v);d.open=true;d.scrollIntoView({block:'center'});d.firstChild.focus({preventScroll:true})},
+  mode:v=>{const t=tryOf();t.mode=+v;t.log=[];render(`[data-a=mode][data-v="${v}"]`)},
+  charge:()=>{const t=tryOf(),i=t.log.length;t.log.push(t.mode?{key:'7f3a',charged:!i}:{key:['7f3a','c19e','02bd','e85f'][i],charged:true});render('[data-a=charge]')},
+  days:()=>{const t=tryOf();t.n=(t.n||1)+1;t.ship=false;render(t.n===5?'#fb':'[data-a=days]')}, ship:()=>{tryOf().ship=true;render('#fb')},
+  cut:()=>{const t=tryOf();t.say=judgeCut(t);render('#fb');say($('#fb').innerText)}, wipe:v=>{S.tries[v]={};render('#bench .slip button,#bench .slip input')},
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b){e.preventDefault();A[b.dataset.a](b.dataset.v,b.dataset)}});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.a==='mode')A.mode(d.v);if(d.a==='tick'){const t=tryOf();t.on[d.v]=e.target.checked;if(t.say){t.say='';render(`[data-a=tick][data-v="${d.v}"]`)}}});
+$('#outline').addEventListener('click',e=>{const d=e.target.closest('summary')?.parentNode;if(d)S.open[d.dataset.l]=!d.open}); // keep opened levels open
+document.addEventListener('submit',e=>{e.preventDefault();
+  if(e.target.id==='golive'){const c=$('#city').value.trim();if(c&&S.lab.live.s!=='loading')goLive(c);return}
+  const f=new FormData(e.target), changed=!S.set||f.get('role')!==S.role;S.role=f.get('role');S.level=f.get('level');S.open={};if(changed)newSet();go(changed?{t:'today'}:S.view)});
+setup(true);
+</script>
+</html>

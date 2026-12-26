@@ -1,0 +1,1440 @@
+{
+  "role": "pe",
+  "lessons": [
+    {
+      "id": "pe-own-the-outcome",
+      "promise": "Tell the difference between finishing the work and helping the person.",
+      "beats": [
+        {
+          "id": "works",
+          "heading": "It works. Did it help?",
+          "text": "A small bakery sells all its bread by four. People who finish work at five find an empty shelf. The baker asks you to put a \"Sold out\" notice on the website. Follow what happens.",
+          "figure": {
+            "kind": "flow",
+            "nodes": [
+              {
+                "id": "b",
+                "label": "Baker"
+              },
+              {
+                "id": "y",
+                "label": "You"
+              },
+              {
+                "id": "w",
+                "label": "Website"
+              },
+              {
+                "id": "c",
+                "label": "Customer"
+              }
+            ],
+            "steps": [
+              {
+                "from": "b",
+                "to": "y",
+                "label": "Please add a notice",
+                "note": "The request is clear, so you build exactly what was asked."
+              },
+              {
+                "from": "y",
+                "to": "w",
+                "label": "The notice",
+                "note": "It is online and it works. It would be easy to stop here."
+              },
+              {
+                "from": "w",
+                "to": "c",
+                "label": "Sold out today",
+                "note": "The customer reads it on their phone, already standing at the shop door."
+              },
+              {
+                "from": "c",
+                "to": "b",
+                "label": "So how do I get bread?",
+                "note": "Every step worked, and the customer still has no bread."
+              }
+            ]
+          }
+        },
+        {
+          "id": "two",
+          "heading": "What you made, what changed",
+          "text": "The notice is an output: a thing you made. A customer going home with bread is an outcome: a change in someone's day. Sort these from the bakery.",
+          "figure": {
+            "kind": "sort",
+            "prompt": "Is it an output or an outcome?",
+            "buckets": [
+              {
+                "id": "o",
+                "label": "Output: we made it"
+              },
+              {
+                "id": "c",
+                "label": "Outcome: a day got better"
+              }
+            ],
+            "items": [
+              {
+                "label": "The notice is online",
+                "bucket": "o",
+                "why": "It exists. That does not tell us if anyone was helped."
+              },
+              {
+                "label": "Omar has bread for dinner",
+                "bucket": "c",
+                "why": "Something is different in Omar's day, and that was the point."
+              },
+              {
+                "label": "The notice has no mistakes in it",
+                "bucket": "o",
+                "why": "Good quality matters, but it still describes the thing, not the person."
+              },
+              {
+                "label": "The baker answers fewer calls while baking",
+                "bucket": "c",
+                "why": "The baker's morning is easier. That is a change for a person."
+              },
+              {
+                "label": "The notice looks good on phones",
+                "bucket": "o",
+                "why": "This is about how well you made it. People can still leave without bread."
+              }
+            ]
+          }
+        },
+        {
+          "id": "c1",
+          "check": {
+            "q": "You finish the notice two days early. What do you know so far?",
+            "options": [
+              {
+                "text": "Customers are happier",
+                "why": "Nobody has checked with the customers yet."
+              },
+              {
+                "text": "More people get bread",
+                "why": "Finishing early changes your week, not the empty shelf."
+              },
+              {
+                "text": "The output is ready",
+                "why": "Right. The outcome is still an open question."
+              }
+            ],
+            "answer": 2,
+            "teaches": "two"
+          }
+        },
+        {
+          "id": "more",
+          "heading": "More work, same empty hands",
+          "text": "You count twelve people a day who leave without bread. So you keep improving the notice. Turn the dial and watch both numbers.",
+          "figure": {
+            "kind": "dial",
+            "prompt": "Keep working. Who gets helped?",
+            "input": "What you do next",
+            "outputs": [
+              {
+                "label": "Jobs you finished",
+                "unit": "jobs",
+                "max": 4
+              },
+              {
+                "label": "People who leave without bread",
+                "unit": "a day",
+                "max": 12
+              }
+            ],
+            "stops": [
+              {
+                "label": "Add the notice",
+                "values": [
+                  1,
+                  12
+                ],
+                "note": "One job done. Twelve people still go home without bread."
+              },
+              {
+                "label": "Make it bigger and red",
+                "values": [
+                  2,
+                  12
+                ],
+                "note": "Now it is easy to see, but seeing it does not put bread on the shelf."
+              },
+              {
+                "label": "Put it on every page",
+                "values": [
+                  3,
+                  12
+                ],
+                "note": "Three jobs done, and nothing has changed for the customers."
+              },
+              {
+                "label": "Ask Omar, then keep one loaf back",
+                "values": [
+                  4,
+                  11
+                ],
+                "note": "No code at all, and the number moves for the first time."
+              }
+            ]
+          }
+        },
+        {
+          "id": "loop",
+          "heading": "The job is a circle",
+          "text": "A product engineer finds the problem, builds a fix and checks that it helped. Others, such as designers, still do their part. You just don't stop when the thing is built. Put the bakery work in order.",
+          "figure": {
+            "kind": "order",
+            "prompt": "What comes first?",
+            "items": [
+              "Ask people why they leave without bread",
+              "Build the smallest thing that could help",
+              "Let customers use it",
+              "Count again who leaves without bread",
+              "Decide: keep it, change it or remove it"
+            ],
+            "why": "You can only count a change after people have used the fix, and you decide only after you have counted."
+          }
+        },
+        {
+          "id": "c2",
+          "check": {
+            "q": "Your notice is online, and it works. The same number of people leave without bread. What now?",
+            "options": [
+              {
+                "text": "Ask some of them what happened",
+                "why": "Right. The number says it did not help. People can tell you why."
+              },
+              {
+                "text": "Move on, because it works",
+                "why": "It works as a notice. The problem you started with is still there."
+              },
+              {
+                "text": "Add more colours to it",
+                "why": "That is one more job done without knowing what people need."
+              }
+            ],
+            "answer": 0,
+            "teaches": "loop"
+          }
+        }
+      ],
+      "recap": [
+        "An output is what I made; an outcome is what changed for someone.",
+        "I can finish a lot of work and still help nobody.",
+        "After people use my fix, I check whether it helped and decide what is next."
+      ]
+    },
+    {
+      "id": "pe-problem-statement",
+      "promise": "Turn \"we need an app\" into a problem you can solve and check.",
+      "beats": [
+        {
+          "id": "ask",
+          "heading": "Behind every request is a reason",
+          "text": "The notice did not help much, so the baker comes back with a bigger idea. Do not say yes or no yet. Ask, and see what is underneath.",
+          "figure": {
+            "kind": "flow",
+            "nodes": [
+              {
+                "id": "b",
+                "label": "Baker"
+              },
+              {
+                "id": "y",
+                "label": "You"
+              }
+            ],
+            "steps": [
+              {
+                "from": "b",
+                "to": "y",
+                "label": "We need an app!",
+                "note": "This is a fix. You do not know yet what it should fix."
+              },
+              {
+                "from": "y",
+                "to": "b",
+                "label": "What would people do in it?",
+                "note": "You ask about people, not about the app."
+              },
+              {
+                "from": "b",
+                "to": "y",
+                "label": "Ask me to keep a loaf",
+                "note": "Better. Now you know what they want to do."
+              },
+              {
+                "from": "y",
+                "to": "b",
+                "label": "What happens today?",
+                "note": "You ask about real life, without any new product in it."
+              },
+              {
+                "from": "b",
+                "to": "y",
+                "label": "They come at five. The shelf is empty.",
+                "note": "Here is the problem. Two short questions uncovered it."
+              }
+            ]
+          }
+        },
+        {
+          "id": "hidden",
+          "heading": "Some fixes look like problems",
+          "text": "A problem is trouble in a person's day. \"We have no button\" sounds like trouble, but it is only a fix that is missing. Sort them.",
+          "figure": {
+            "kind": "sort",
+            "prompt": "Trouble for a person, or a fix?",
+            "buckets": [
+              {
+                "id": "p",
+                "label": "Trouble for a person"
+              },
+              {
+                "id": "f",
+                "label": "A fix"
+              }
+            ],
+            "items": [
+              {
+                "label": "We need an app",
+                "bucket": "f",
+                "why": "It names something to build and does not say who has trouble."
+              },
+              {
+                "label": "People who finish at five find no bread",
+                "bucket": "p",
+                "why": "You can picture the person, the moment and the trouble."
+              },
+              {
+                "label": "There is no reserve button",
+                "bucket": "f",
+                "why": "Nobody is sad about a missing button. Ask what they could not do without it."
+              },
+              {
+                "label": "The baker stops baking to answer calls",
+                "bucket": "p",
+                "why": "A person loses time at a moment you can picture."
+              },
+              {
+                "label": "We should send text messages",
+                "bucket": "f",
+                "why": "Maybe a good idea, but it does not say what trouble it ends."
+              }
+            ]
+          }
+        },
+        {
+          "id": "c1",
+          "check": {
+            "q": "Someone tells you: \"The problem is that we have no chat on the website.\" What do you ask?",
+            "options": [
+              {
+                "text": "What colour should the chat be?",
+                "why": "Now you are designing a fix before you know what it is for."
+              },
+              {
+                "text": "What are people trying to find out?",
+                "why": "Right. This takes you from the missing fix to the person's trouble."
+              },
+              {
+                "text": "When do you need it?",
+                "why": "A date is useful later. You still do not know the problem."
+              }
+            ],
+            "answer": 1,
+            "teaches": "hidden"
+          }
+        },
+        {
+          "id": "write",
+          "heading": "Say who, what it costs, how you know",
+          "text": "Now write the problem down so that anyone can picture it and check it. Try the choices and see the sentence get stronger or weaker.",
+          "figure": {
+            "kind": "compose",
+            "prompt": "Build a clear problem",
+            "template": "{who} come to the shop after the bread is gone, so {cost}. We know because {proof}.",
+            "slots": [
+              {
+                "id": "who",
+                "options": [
+                  {
+                    "text": "Users",
+                    "good": false,
+                    "note": "Which users? The people who come in the morning have no trouble at all."
+                  },
+                  {
+                    "text": "People who work until five",
+                    "good": true,
+                    "note": "Now you know who to talk to, and when to stand in the shop."
+                  },
+                  {
+                    "text": "All our customers",
+                    "good": false,
+                    "note": "Too wide. Most customers do get bread."
+                  }
+                ]
+              },
+              {
+                "id": "cost",
+                "options": [
+                  {
+                    "text": "they need a reserve button",
+                    "good": false,
+                    "note": "A fix came back in. Say what the trouble takes from them."
+                  },
+                  {
+                    "text": "they have a bad experience",
+                    "good": false,
+                    "note": "You cannot see or count this. What really happens to them?"
+                  },
+                  {
+                    "text": "they go home without bread",
+                    "good": true,
+                    "note": "Anyone can see this happen, so you can count it before and after."
+                  }
+                ]
+              },
+              {
+                "id": "proof",
+                "options": [
+                  {
+                    "text": "twelve people left with nothing on Monday",
+                    "good": true,
+                    "note": "Someone stood there and counted. You can count again after your fix."
+                  },
+                  {
+                    "text": "it is obvious",
+                    "good": false,
+                    "note": "It feels obvious to you. Write \"we do not know yet\" and go and look."
+                  },
+                  {
+                    "text": "the bakery next door has an app",
+                    "good": false,
+                    "note": "That tells you about the other bakery, not about these people."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "many",
+          "heading": "One problem, many fixes",
+          "text": "A clear problem lets you compare ideas. Hold each one next to it: people who work until five go home without bread. Would the idea change that?",
+          "figure": {
+            "kind": "sort",
+            "prompt": "Would it change their evening?",
+            "buckets": [
+              {
+                "id": "y",
+                "label": "It could help"
+              },
+              {
+                "id": "n",
+                "label": "Still no bread"
+              }
+            ],
+            "items": [
+              {
+                "label": "Keep a loaf for people who ask in the morning",
+                "bucket": "y",
+                "why": "The loaf is waiting when they arrive at five."
+              },
+              {
+                "label": "Bake some bread again at four",
+                "bucket": "y",
+                "why": "No code at all, and the shelf is full at five."
+              },
+              {
+                "label": "Better photos of the bread",
+                "bucket": "n",
+                "why": "A nicer picture of bread they still cannot get."
+              },
+              {
+                "label": "An app that shows the menu",
+                "bucket": "n",
+                "why": "It is an app, as the baker asked. It leaves the shelf empty."
+              },
+              {
+                "label": "A free loaf after ten visits",
+                "bucket": "n",
+                "why": "It rewards people who already get bread."
+              }
+            ]
+          }
+        },
+        {
+          "id": "cheap",
+          "heading": "Test the doubt, not your skills",
+          "text": "You choose to keep loaves for people who ask. You can surely build that. The real doubt is whether anyone will use it. Turn the dial to find a cheap way to learn.",
+          "figure": {
+            "kind": "dial",
+            "prompt": "How much must you build to find out?",
+            "input": "What you try",
+            "outputs": [
+              {
+                "label": "Days of work",
+                "unit": "days",
+                "max": 40
+              },
+              {
+                "label": "Loaves people ask for",
+                "unit": "a day",
+                "max": 12
+              }
+            ],
+            "stops": [
+              {
+                "label": "Discuss it in a meeting",
+                "values": [
+                  1,
+                  0
+                ],
+                "note": "Opinions, but no customer has done anything yet."
+              },
+              {
+                "label": "A paper list in the shop",
+                "values": [
+                  1,
+                  5
+                ],
+                "note": "One day, and five people really ask. But they must come to the shop to write their name."
+              },
+              {
+                "label": "One small web page",
+                "values": [
+                  4,
+                  9
+                ],
+                "note": "Now people can ask from work. Your doubt is mostly gone after four days."
+              },
+              {
+                "label": "A full app",
+                "values": [
+                  40,
+                  9
+                ],
+                "note": "Ten times the work of the page, and the same nine people."
+              }
+            ]
+          }
+        },
+        {
+          "id": "c2",
+          "check": {
+            "q": "You have a new idea and you are not sure anyone wants it. What is a good first step?",
+            "options": [
+              {
+                "text": "Build all of it, then show people",
+                "why": "If nobody wants it, you learn that after all the work."
+              },
+              {
+                "text": "Check that you can build it",
+                "why": "You may be able to, but that was not the doubt."
+              },
+              {
+                "text": "Try a tiny version with a few real people",
+                "why": "Right. What they do answers your biggest doubt for little work."
+              }
+            ],
+            "answer": 2,
+            "teaches": "cheap"
+          }
+        }
+      ],
+      "recap": [
+        "When someone asks for a fix, I ask what is happening to people today.",
+        "A clear problem says who, what it costs them and how I know.",
+        "I test my biggest doubt with the smallest thing that can answer it."
+      ]
+    },
+    {
+      "id": "pe-web-basics",
+      "promise": "Follow a name from a form, to a server, and back again.",
+      "beats": [
+        {
+          "id": "two",
+          "heading": "One page, two computers",
+          "text": "You decide to build the small page. It opens in the browser, the app for web pages, on Omar's phone. The list of names lives on a server: a computer that waits for messages and answers them.",
+          "figure": {
+            "kind": "flow",
+            "nodes": [
+              {
+                "id": "o",
+                "label": "Omar's phone"
+              },
+              {
+                "id": "s",
+                "label": "Bakery server"
+              }
+            ],
+            "steps": [
+              {
+                "from": "o",
+                "to": "s",
+                "label": "The page, please",
+                "note": "Omar opens the address. The phone sends a request."
+              },
+              {
+                "from": "s",
+                "to": "o",
+                "label": "The page",
+                "note": "The server answers with a response. Now Omar sees a box and a button."
+              },
+              {
+                "from": "o",
+                "to": "s",
+                "label": "Name: Omar",
+                "note": "Omar taps the button. Only now does the name leave the phone."
+              },
+              {
+                "from": "s",
+                "to": "o",
+                "label": "We kept a loaf for Omar.",
+                "note": "The server wrote the name down first, then answered."
+              }
+            ]
+          }
+        },
+        {
+          "id": "form",
+          "heading": "The page is only text",
+          "text": "A page is written in HTML: text with tags such as <button> that tell the browser what each part is. This is all of yours. Step through it.",
+          "figure": {
+            "kind": "code",
+            "lang": "html",
+            "lines": [
+              "<h1>Keep a loaf for me</h1>",
+              "<form method=\"post\" action=\"/reserve\">",
+              "  <label>Your name <input name=\"who\"></label>",
+              "  <button>Keep my loaf</button>",
+              "</form>"
+            ],
+            "steps": [
+              {
+                "lines": [
+                  1
+                ],
+                "note": "h1 is the main heading. This is the first thing Omar reads."
+              },
+              {
+                "lines": [
+                  3
+                ],
+                "note": "input makes a box to type in. name=\"who\" gives a name to whatever Omar types there."
+              },
+              {
+                "lines": [
+                  4
+                ],
+                "note": "A button inside a form sends the form."
+              },
+              {
+                "lines": [
+                  2
+                ],
+                "note": "This says where to send it: to /reserve on the server. \"post\" is used for sending something to be saved."
+              },
+              {
+                "lines": [
+                  3,
+                  4
+                ],
+                "note": "Omar types a name and taps. This is what travels to the server.",
+                "output": "who=Omar"
+              }
+            ]
+          }
+        },
+        {
+          "id": "c1",
+          "check": {
+            "q": "Omar has typed a name but has not tapped the button. Where is the name?",
+            "options": [
+              {
+                "text": "Only on Omar's phone",
+                "why": "Right. Nothing reaches the server until a request is sent."
+              },
+              {
+                "text": "On the baker's list",
+                "why": "The list is on the server, and the server has heard nothing yet."
+              },
+              {
+                "text": "In both places",
+                "why": "Typing changes the page only. The button sends the message."
+              }
+            ],
+            "answer": 0,
+            "teaches": "two"
+          }
+        },
+        {
+          "id": "server",
+          "heading": "The server decides what is saved",
+          "text": "/reserve is an endpoint: an address on the server that does one job. The job is written in JavaScript, a programming language. The last three lines try it out.",
+          "figure": {
+            "kind": "code",
+            "lang": "javascript",
+            "lines": [
+              "const list = []",
+              "function reserve(who) {",
+              "  if (!who) return 'Please type your name.'",
+              "  list.push(who)",
+              "  return 'We kept a loaf for ' + who + '.'",
+              "}",
+              "console.log(reserve('Omar'))",
+              "console.log(reserve(''))",
+              "console.log(list)"
+            ],
+            "steps": [
+              {
+                "lines": [
+                  1
+                ],
+                "note": "The list starts empty."
+              },
+              {
+                "lines": [
+                  2
+                ],
+                "note": "This job is called reserve. It receives what the form called \"who\"."
+              },
+              {
+                "lines": [
+                  4,
+                  5,
+                  7
+                ],
+                "note": "A name arrives. It is added to the list, and an answer goes back.",
+                "output": "We kept a loaf for Omar."
+              },
+              {
+                "lines": [
+                  3,
+                  8
+                ],
+                "note": "No name arrives. The job ends here, so nothing is added.",
+                "output": "Please type your name."
+              },
+              {
+                "lines": [
+                  9
+                ],
+                "note": "Two messages came in, and only one name was saved.",
+                "output": "[ 'Omar' ]"
+              }
+            ]
+          }
+        },
+        {
+          "id": "trust",
+          "heading": "Not every message uses your page",
+          "text": "You could also check for an empty name on the page. That is kind, because the answer is quick. But is it enough? Send the messages.",
+          "figure": {
+            "kind": "flow",
+            "nodes": [
+              {
+                "id": "p",
+                "label": "Your page"
+              },
+              {
+                "id": "s",
+                "label": "Bakery server"
+              },
+              {
+                "id": "x",
+                "label": "Another program"
+              }
+            ],
+            "steps": [
+              {
+                "from": "p",
+                "to": "s",
+                "label": "who=Omar",
+                "note": "Your page checked that the name was not empty, then sent it."
+              },
+              {
+                "from": "s",
+                "to": "p",
+                "label": "We kept a loaf for Omar.",
+                "note": "All good, so the check on the page looks like enough."
+              },
+              {
+                "from": "x",
+                "to": "s",
+                "label": "who=",
+                "note": "This program never opened your page, so the page's check never ran."
+              },
+              {
+                "from": "s",
+                "to": "x",
+                "label": "Please type your name.",
+                "note": "The server's own check stopped it. This is the check that protects the list."
+              }
+            ]
+          }
+        },
+        {
+          "id": "slow",
+          "heading": "Silence makes people tap again",
+          "text": "Omar taps, and nothing seems to happen. What would you do? Turn the dial to make the server slower, then try the last stop.",
+          "figure": {
+            "kind": "dial",
+            "prompt": "Omar wants one loaf",
+            "input": "Time until the answer",
+            "outputs": [
+              {
+                "label": "Taps on the button",
+                "unit": "taps",
+                "max": 4
+              },
+              {
+                "label": "Loaves kept for Omar",
+                "unit": "loaves",
+                "max": 4
+              }
+            ],
+            "stops": [
+              {
+                "label": "Almost at once",
+                "values": [
+                  1,
+                  1
+                ],
+                "note": "The answer comes before Omar can doubt it."
+              },
+              {
+                "label": "3 seconds",
+                "values": [
+                  2,
+                  2
+                ],
+                "note": "\"Did it work?\" Omar taps again, and the server saves the name again."
+              },
+              {
+                "label": "8 seconds",
+                "values": [
+                  4,
+                  4
+                ],
+                "note": "Four loaves for one person. Omar did nothing wrong: the page was silent."
+              },
+              {
+                "label": "8 seconds, page says \"Saving...\"",
+                "values": [
+                  1,
+                  1
+                ],
+                "note": "The page answers the tap at once and turns the button off. The server should ignore repeats too."
+              }
+            ]
+          }
+        },
+        {
+          "id": "c2",
+          "check": {
+            "q": "Your page does not let anyone send an empty name. Why should the server check too?",
+            "options": [
+              {
+                "text": "The server checks faster",
+                "why": "The page is quicker, because its check needs no trip to the server."
+              },
+              {
+                "text": "Messages can arrive without using your page",
+                "why": "Right. The server is the one place every message must pass."
+              },
+              {
+                "text": "The page cannot check for empty boxes",
+                "why": "It can, and it helps people. It just cannot protect the list."
+              }
+            ],
+            "answer": 1,
+            "teaches": "trust"
+          }
+        }
+      ],
+      "recap": [
+        "The page runs on the user's device, and the list lives on the server.",
+        "A form sends named values to an endpoint, which saves them and answers.",
+        "The page helps people quickly, but the server must check every message itself."
+      ]
+    },
+    {
+      "id": "pe-git-small-changes",
+      "promise": "Save small steps with Git and undo one without losing the others.",
+      "beats": [
+        {
+          "id": "save",
+          "heading": "Save a step you can return to",
+          "text": "The bakery page works, and people use it. Before you change anything, save this good version. Git is a tool that remembers each version you save. You type its commands in a terminal, a window for text commands.",
+          "figure": {
+            "kind": "code",
+            "lang": "shell",
+            "lines": [
+              "git add page.html",
+              "git commit -m \"Add the reserve page\"",
+              "git log --oneline"
+            ],
+            "steps": [
+              {
+                "lines": [
+                  1
+                ],
+                "note": "Choose what goes into this save. Here it is one file, the page."
+              },
+              {
+                "lines": [
+                  2
+                ],
+                "note": "Save it, with a short message saying what it does. One save is called a commit.",
+                "output": "[main (root-commit) d3f1f62] Add the reserve page\n 1 file changed, 5 insertions(+)\n create mode 100644 page.html"
+              },
+              {
+                "lines": [
+                  3
+                ],
+                "note": "See the list of commits. The code at the front is the name Git gave this one.",
+                "output": "d3f1f62 Add the reserve page"
+              }
+            ]
+          }
+        },
+        {
+          "id": "pile",
+          "heading": "One commit, one purpose",
+          "text": "It is Friday, and you plan six small edits. Saved together, they would be one messy pile. Give each edit to the commit it belongs to.",
+          "figure": {
+            "kind": "sort",
+            "prompt": "What is each edit for?",
+            "buckets": [
+              {
+                "id": "p",
+                "label": "Show the pickup time"
+              },
+              {
+                "id": "d",
+                "label": "Stop double orders"
+              },
+              {
+                "id": "r",
+                "label": "Use a clearer name"
+              }
+            ],
+            "items": [
+              {
+                "label": "Add \"Pick up until 7 pm\"",
+                "bucket": "p",
+                "why": "This tells customers when to come."
+              },
+              {
+                "label": "Make the pickup time bold",
+                "bucket": "p",
+                "why": "Same purpose: people should notice when to come."
+              },
+              {
+                "label": "Page: turn the button off after a tap",
+                "bucket": "d",
+                "why": "This stops most repeated taps from being sent."
+              },
+              {
+                "label": "Server: ignore a repeated order",
+                "bucket": "d",
+                "why": "A different file, but the same purpose. So it goes in the same commit."
+              },
+              {
+                "label": "Page: call the value \"customer\", not \"who\"",
+                "bucket": "r",
+                "why": "Customers see no difference. This only makes the code easier to read."
+              },
+              {
+                "label": "Server: look for \"customer\", not \"who\"",
+                "bucket": "r",
+                "why": "The page and the server must agree on this name, so change both together."
+              }
+            ]
+          }
+        },
+        {
+          "id": "size",
+          "heading": "Small commits are easy to search",
+          "text": "Imagine that the page stops working, and the cause is one edit inside your last commit. How bad is that? Turn the dial.",
+          "figure": {
+            "kind": "dial",
+            "prompt": "One edit is bad. What does it cost?",
+            "input": "Edits in the commit",
+            "outputs": [
+              {
+                "label": "Edits you must check",
+                "unit": "edits",
+                "max": 10
+              },
+              {
+                "label": "Good edits lost if you undo it",
+                "unit": "edits",
+                "max": 9
+              }
+            ],
+            "stops": [
+              {
+                "label": "1",
+                "values": [
+                  1,
+                  0
+                ],
+                "note": "You know where to look, and undoing it takes nothing else away."
+              },
+              {
+                "label": "3",
+                "values": [
+                  3,
+                  2
+                ],
+                "note": "Undo this commit, and two good edits go with the bad one."
+              },
+              {
+                "label": "6",
+                "values": [
+                  6,
+                  5
+                ],
+                "note": "This is your Friday pile, if you had saved it as one commit."
+              },
+              {
+                "label": "10",
+                "values": [
+                  10,
+                  9
+                ],
+                "note": "Nine good edits are now stuck to one bad edit."
+              }
+            ]
+          }
+        },
+        {
+          "id": "c1",
+          "check": {
+            "q": "You corrected a spelling mistake and also changed how orders are saved. How do you commit this?",
+            "options": [
+              {
+                "text": "One commit, because both are small",
+                "why": "If the order change is bad, undoing it brings the spelling mistake back."
+              },
+              {
+                "text": "One commit called \"Updates\"",
+                "why": "The message hides both changes from anyone who reads it later."
+              },
+              {
+                "text": "Two commits, one for each purpose",
+                "why": "Right. Now each can be understood and undone alone."
+              }
+            ],
+            "answer": 2,
+            "teaches": "pile"
+          }
+        },
+        {
+          "id": "diff",
+          "heading": "Look before you save",
+          "text": "You changed \"who\" on the page, forgot the server, and saved. Now nobody can order. git diff shows what you changed since your last commit. These are the two lines it would have shown you.",
+          "figure": {
+            "kind": "code",
+            "lang": "diff",
+            "lines": [
+              "-  <label>Your name <input name=\"who\"></label>",
+              "+  <label>Your name <input name=\"customer\"></label>"
+            ],
+            "steps": [
+              {
+                "lines": [
+                  1
+                ],
+                "note": "A minus marks a line as it was before."
+              },
+              {
+                "lines": [
+                  2
+                ],
+                "note": "A plus marks the line as it is now. On the screen, the page looks exactly the same."
+              },
+              {
+                "lines": [
+                  1,
+                  2
+                ],
+                "note": "But the message to the server has changed.",
+                "output": "customer=Omar"
+              },
+              {
+                "lines": [
+                  1,
+                  2
+                ],
+                "note": "The server still looks for \"who\" and finds nothing. Omar typed a name and gets this answer.",
+                "output": "Please type your name."
+              }
+            ]
+          }
+        },
+        {
+          "id": "undo",
+          "heading": "Undo by adding, not erasing",
+          "text": "After the bad edit you made a good one: the pickup time. You want to undo only the bad one. Small commits make that possible.",
+          "figure": {
+            "kind": "code",
+            "lang": "shell",
+            "lines": [
+              "git log --oneline",
+              "git revert --no-edit 8bbeaf4",
+              "git log --oneline"
+            ],
+            "steps": [
+              {
+                "lines": [
+                  1
+                ],
+                "note": "The newest is at the top. The bad commit is in the middle.",
+                "output": "7f1cccf Show the pickup time\n8bbeaf4 Rename the name field\nd3f1f62 Add the reserve page"
+              },
+              {
+                "lines": [
+                  2
+                ],
+                "note": "revert makes a new commit that does the opposite of the one you name. (--no-edit keeps the message Git writes.)"
+              },
+              {
+                "lines": [
+                  3
+                ],
+                "note": "The list grew. \"who\" is back, the pickup time is still there, and nothing was erased.",
+                "output": "58da54e Revert \"Rename the name field\"\n7f1cccf Show the pickup time\n8bbeaf4 Rename the name field\nd3f1f62 Add the reserve page"
+              }
+            ]
+          }
+        },
+        {
+          "id": "c2",
+          "check": {
+            "q": "You share your commits with a teammate. Then you find that an older one is bad. What does git revert do?",
+            "options": [
+              {
+                "text": "Deletes the bad commit from the list",
+                "why": "The bad commit stays. Your teammate's list and yours still agree."
+              },
+              {
+                "text": "Adds a new commit that does the opposite",
+                "why": "Right. The mistake is undone, and the history stays honest."
+              },
+              {
+                "text": "Removes every commit after the bad one",
+                "why": "Later commits stay. Only the changes in the one you name are undone."
+              }
+            ],
+            "answer": 1,
+            "teaches": "undo"
+          }
+        }
+      ],
+      "recap": [
+        "A commit is a saved step with a message that says what it does.",
+        "I give each purpose its own commit, so I can undo one and keep the rest.",
+        "git diff shows what I changed, and git revert undoes a commit by adding a new one."
+      ]
+    },
+    {
+      "id": "pe-watch-users",
+      "promise": "Watch someone use your page and learn what to fix next.",
+      "beats": [
+        {
+          "id": "say",
+          "heading": "\"Very clear,\" said Omar",
+          "text": "The page is working again. Is it easy to use? It is Wednesday, and Omar sits down with you to try it. Ask first, then watch.",
+          "figure": {
+            "kind": "flow",
+            "nodes": [
+              {
+                "id": "y",
+                "label": "You"
+              },
+              {
+                "id": "o",
+                "label": "Omar"
+              },
+              {
+                "id": "p",
+                "label": "Your page"
+              }
+            ],
+            "steps": [
+              {
+                "from": "y",
+                "to": "o",
+                "label": "Is the page clear?",
+                "note": "You ask for an opinion."
+              },
+              {
+                "from": "o",
+                "to": "y",
+                "label": "Yes, very clear!",
+                "note": "Kind words. If you stopped here, you would change nothing."
+              },
+              {
+                "from": "y",
+                "to": "o",
+                "label": "Please get bread for Friday",
+                "note": "Now you give Omar something real to do."
+              },
+              {
+                "from": "o",
+                "to": "p",
+                "label": "Omar",
+                "note": "Omar types a name and taps the button."
+              },
+              {
+                "from": "p",
+                "to": "o",
+                "label": "We kept a loaf for Omar.",
+                "note": "The page works exactly as you built it."
+              },
+              {
+                "from": "o",
+                "to": "y",
+                "label": "Is that for today or for Friday?",
+                "note": "The page never says. One real task showed what \"very clear\" had hidden."
+              }
+            ]
+          }
+        },
+        {
+          "id": "task",
+          "heading": "Give a goal, not directions",
+          "text": "You want another person to try. What you say first decides what you learn. If you name the button, you only learn that they can follow orders. Build your opening words.",
+          "figure": {
+            "kind": "compose",
+            "prompt": "What do you say?",
+            "template": "{start} {ask} {talk}",
+            "slots": [
+              {
+                "id": "start",
+                "options": [
+                  {
+                    "text": "This is our new page for keeping loaves.",
+                    "good": false,
+                    "note": "You have explained the page. At home, nobody will do that for them."
+                  },
+                  {
+                    "text": "You finish work at five on Friday and want bread for dinner.",
+                    "good": true,
+                    "note": "A real situation. They know what they want, but not how to get it."
+                  }
+                ]
+              },
+              {
+                "id": "ask",
+                "options": [
+                  {
+                    "text": "Type your name and tap \"Keep my loaf\".",
+                    "good": false,
+                    "note": "You gave them the way, so you cannot see if they would find it."
+                  },
+                  {
+                    "text": "Tell me if you like this page.",
+                    "good": false,
+                    "note": "You will get a polite opinion. You want to see what they do."
+                  },
+                  {
+                    "text": "Please make sure a loaf is waiting for you.",
+                    "good": true,
+                    "note": "A clear goal, and the way there is up to them."
+                  }
+                ]
+              },
+              {
+                "id": "talk",
+                "options": [
+                  {
+                    "text": "Please say what you are thinking as you go.",
+                    "good": true,
+                    "note": "Now you can hear the doubt behind each pause."
+                  },
+                  {
+                    "text": "Please be as quick as you can.",
+                    "good": false,
+                    "note": "People who hurry hide their doubts. The pauses are what you came for."
+                  },
+                  {
+                    "text": "I will help you if it is hard.",
+                    "good": false,
+                    "note": "They will look at you, not at the page."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "c1",
+          "check": {
+            "q": "Three friends say your page is nice. What do you know about how easy it is to use?",
+            "options": [
+              {
+                "text": "It is easy, because all three agree",
+                "why": "They agree about their opinion. Nobody has tried to do anything."
+              },
+              {
+                "text": "Very little, until you see them use it",
+                "why": "Right. What people do shows problems that their words leave out."
+              },
+              {
+                "text": "It is hard, and they are being polite",
+                "why": "They may be polite, but you have not seen a problem either."
+              }
+            ],
+            "answer": 1,
+            "teaches": "say"
+          }
+        },
+        {
+          "id": "quiet",
+          "heading": "Your silence is a tool",
+          "text": "The next person, Lena, stops and looks at you. You know the answer, and it is hard not to help. Turn the dial to wait longer.",
+          "figure": {
+            "kind": "dial",
+            "prompt": "How long can you stay quiet?",
+            "input": "You wait",
+            "outputs": [
+              {
+                "label": "Things you learned",
+                "unit": "things",
+                "max": 3
+              }
+            ],
+            "stops": [
+              {
+                "label": "Not at all: \"Tap here!\"",
+                "values": [
+                  0
+                ],
+                "note": "Lena taps and succeeds. You learned nothing, and at home you will not be there."
+              },
+              {
+                "label": "5 seconds",
+                "values": [
+                  1
+                ],
+                "note": "Lena moves a finger down the page twice. Something is missing."
+              },
+              {
+                "label": "15 seconds",
+                "values": [
+                  2
+                ],
+                "note": "\"Where do I choose Friday?\" Now you know what is missing."
+              },
+              {
+                "label": "30 seconds",
+                "values": [
+                  3
+                ],
+                "note": "Lena types \"Lena Friday\" in the name box. People need this enough to find their own way."
+              }
+            ]
+          }
+        },
+        {
+          "id": "notes",
+          "heading": "Write what you saw, not why",
+          "text": "After the test, your notes must hold up. A video camera could record what happened. It could not record your ideas about it. Which notes would the camera agree with?",
+          "figure": {
+            "kind": "sort",
+            "prompt": "Seen or guessed?",
+            "buckets": [
+              {
+                "id": "s",
+                "label": "I saw or heard it"
+              },
+              {
+                "id": "g",
+                "label": "I guessed it"
+              }
+            ],
+            "items": [
+              {
+                "label": "Typed \"Lena Friday\" in the name box",
+                "bucket": "s",
+                "why": "Anyone in the room could see this."
+              },
+              {
+                "label": "Lena is bad with computers",
+                "bucket": "g",
+                "why": "This blames the person. You were testing the page, not Lena."
+              },
+              {
+                "label": "Asked \"Is that for today or for Friday?\"",
+                "bucket": "s",
+                "why": "These are Omar's exact words, and exact words are strong notes."
+              },
+              {
+                "label": "They want a calendar",
+                "bucket": "g",
+                "why": "That is a fix you thought of. They only showed that the day is missing."
+              },
+              {
+                "label": "Moved a finger down the page twice, then stopped",
+                "bucket": "s",
+                "why": "You saw this happen. Why it happened is a separate question."
+              }
+            ]
+          }
+        },
+        {
+          "id": "again",
+          "heading": "And the circle starts again",
+          "text": "Two people had trouble with the day. That is a strong hint. Now use everything from the bakery, from the problem to the check. Put your next steps in order.",
+          "figure": {
+            "kind": "order",
+            "prompt": "What do you do next?",
+            "items": [
+              "Write the problem: people cannot tell which day their loaf is for",
+              "Add a day to the form, and check it on the server",
+              "Save it as one small commit",
+              "Put the new page online",
+              "Watch new people ask for a loaf for Friday"
+            ],
+            "why": "The problem guides the fix, a small commit makes it easy to undo, and only watching again shows whether it helped."
+          }
+        },
+        {
+          "id": "c2",
+          "check": {
+            "q": "Someone is trying your page. They stop and ask you, \"What do I do now?\" What do you say?",
+            "options": [
+              {
+                "text": "\"What are you looking for?\"",
+                "why": "Right. You give no hint, and you hear what they expected to find."
+              },
+              {
+                "text": "\"The button is at the bottom.\"",
+                "why": "They will finish, but you will not learn what confused them."
+              },
+              {
+                "text": "\"It is easy, try again.\"",
+                "why": "Now they feel tested. Remind them that you are testing the page, not them."
+              }
+            ],
+            "answer": 0,
+            "teaches": "quiet"
+          }
+        }
+      ],
+      "recap": [
+        "What people do with my page tells me more than whether they like it.",
+        "I give a real goal, then stay quiet and let them show me where it is hard.",
+        "I write down what I saw, fix one problem and watch again."
+      ]
+    }
+  ]
+}

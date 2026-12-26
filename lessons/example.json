@@ -1,0 +1,22 @@
+{ "role": "dev", "lessons": [ {
+  "id": "dev-how-the-web-works",
+  "promise": "Say what happens between typing an address and seeing a page.",
+  "beats": [
+    { "id": "ask", "heading": "A page is a reply", "text": "You type an address and press Enter. Your browser asks another computer, called a server, for the page. The server answers. Send the request yourself.",
+      "figure": { "kind": "flow", "nodes": [ { "id": "b", "label": "Your browser" }, { "id": "s", "label": "Server" } ],
+        "steps": [ { "from": "b", "to": "s", "label": "Page, please", "note": "This is a request." }, { "from": "s", "to": "b", "label": "HTML", "note": "This is a response. Every page you have ever opened began like this." } ] } },
+    { "id": "name", "heading": "First, find the server", "text": "Computers find each other by number, not by name. So before asking for the page, your browser looks the name up in a system called DNS.",
+      "figure": { "kind": "flow", "nodes": [ { "id": "d", "label": "DNS" }, { "id": "b", "label": "Your browser" }, { "id": "s", "label": "Server" } ],
+        "steps": [ { "from": "b", "to": "d", "label": "example.com?", "note": "Your browser knows the name but not the number." }, { "from": "d", "to": "b", "label": "The number", "note": "DNS replies with the server's address." }, { "from": "b", "to": "s", "label": "Page, please", "note": "Only now can the request leave." }, { "from": "s", "to": "b", "label": "HTML", "note": "And the page comes back." } ] } },
+    { "id": "many", "heading": "One page, many requests", "text": "The first reply is only the text and structure. The browser reads it, finds what else it needs, and asks again for each thing. Put the steps in order.",
+      "figure": { "kind": "order", "prompt": "What happens first?", "items": [ "Look up the name", "Ask for the page", "Receive the HTML", "Ask for styles and images", "Show the finished page" ], "why": "The browser cannot know which images it needs until it has read the HTML." } },
+    { "id": "c1", "check": { "q": "A page shows its text but has no colours or layout. What most likely happened?", "answer": 1, "teaches": "many",
+      "options": [ { "text": "The server is down", "why": "The text arrived, so the server answered." }, { "text": "The request for the styles failed", "why": "Right. Each file is its own request, so one can fail alone." }, { "text": "The name was not found", "why": "Without the address, not even the text would arrive." } ] } },
+    { "id": "where", "heading": "Broken? Find the link that broke", "text": "When a page fails, one step in the chain stopped. Match each symptom to its step and you know where to look.",
+      "figure": { "kind": "sort", "prompt": "Where did it stop?", "buckets": [ { "id": "n", "label": "Finding the server" }, { "id": "r", "label": "The server's reply" }, { "id": "f", "label": "An extra file" } ],
+        "items": [ { "label": "\"Server not found\"", "bucket": "n", "why": "The name did not turn into an address." }, { "label": "\"500 error\"", "bucket": "r", "why": "The server was reached, but something failed inside it." }, { "label": "One missing image", "bucket": "f", "why": "Everything else loaded, so only that request failed." }, { "label": "\"404 not found\"", "bucket": "r", "why": "The server answered: it has no page at that address." } ] } },
+    { "id": "c2", "check": { "q": "Your browser says it cannot find the server. Which step should you check first?", "answer": 0, "teaches": "name",
+      "options": [ { "text": "The name lookup", "why": "Right. Without an address, nothing after it can happen." }, { "text": "The HTML", "why": "No HTML was requested yet, because the server was never found." }, { "text": "The images", "why": "Images are asked for last, after the HTML has been read." } ] } }
+  ],
+  "recap": [ "A page is a server's reply to a browser's request.", "The name is looked up before anything is asked for.", "Every extra file is its own request, so each can fail alone." ]
+} ] }

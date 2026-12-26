@@ -1,0 +1,358 @@
+{ "role": "pm", "lessons": [
+{
+  "id": "pm-what-a-pm-does",
+  "promise": "Explain what a product manager does, and catch weak ideas before they are built.",
+  "beats": [
+    { "id": "busy", "heading": "Five new features, no new orders", "text": "Imagine Crumb, an app for ordering bread from small bakeries before you arrive. This spring the team released five features. Turn the dial to add them one by one, and watch the orders.",
+      "figure": { "kind": "dial", "prompt": "Add the features one by one", "input": "Released so far", "outputs": [ { "label": "Team hours spent", "unit": "hours", "max": 500 }, { "label": "Orders each week", "unit": "orders", "max": 500 } ],
+        "stops": [
+          { "label": "Nothing yet", "values": [0, 400], "note": "Before the spring, customers place about 400 orders a week." },
+          { "label": "+ Dark mode", "values": [60, 402], "note": "The app has a new look at night. Orders hardly move." },
+          { "label": "+ Stickers", "values": [140, 398], "note": "More hours are gone. Orders are still about 400." },
+          { "label": "+ Recipes", "values": [230, 401], "note": "People may enjoy reading them, but they do not order more bread." },
+          { "label": "+ Bakery map", "values": [360, 404], "note": "The biggest job so far, and still no real change." },
+          { "label": "+ Photo filters", "values": [430, 401], "note": "Five features and 430 hours later, customers behave as before. The team was busy, but nothing changed for people." }
+        ] } },
+    { "id": "outcome", "heading": "Released is not the same as solved", "text": "Something the team makes is an output. A change in what people do is an outcome. A product manager, or PM, answers for the outcome. Sort these lines from Crumb's team report.",
+      "figure": { "kind": "sort", "prompt": "Did the team make something, or did people change?", "buckets": [ { "id": "out", "label": "Output: we made it" }, { "id": "come", "label": "Outcome: people changed" } ],
+        "items": [
+          { "label": "Released the bakery map", "bucket": "out", "why": "The map exists. We do not know yet if anyone finds a bakery with it." },
+          { "label": "More people order a second time", "bucket": "come", "why": "People are doing something they did not do before." },
+          { "label": "Fixed 12 mistakes in the app", "bucket": "out", "why": "Useful work, but it does not say what became easier for customers." },
+          { "label": "Fewer people cancel their order", "bucket": "come", "why": "Cancelling less is a change in what customers do." },
+          { "label": "Finished the new order page on time", "bucket": "out", "why": "Being on time is good, but a page is still something the team made." }
+        ] } },
+    { "id": "c1", "check": { "q": "The bakery map is out. Which line would show that it helped people?", "answer": 1, "teaches": "outcome",
+      "options": [
+        { "text": "It was released a week early", "why": "That describes the team's speed. Customers may still ignore the map." },
+        { "text": "More people order from a bakery that is new to them", "why": "Right. The map should help people find bakeries, and now they do." },
+        { "text": "It shows all 60 bakeries", "why": "That describes the map itself, not what people do with it." }
+      ] } },
+    { "id": "who", "heading": "Three people, four questions", "text": "Now you join Crumb as its PM. Ines, the designer, shapes how the app works for people. Tomas, the engineer, builds it. New idea: pay monthly, get bread daily. Who should lead on each question?",
+      "figure": { "kind": "sort", "prompt": "Who makes sure this gets answered?", "buckets": [ { "id": "pm", "label": "You, the PM" }, { "id": "des", "label": "Ines, designer" }, { "id": "eng", "label": "Tomas, engineer" } ],
+        "items": [
+          { "label": "Do people want bread every day?", "bucket": "pm", "why": "This is value: will people choose it? The PM leads here." },
+          { "label": "Will people see how to pause it?", "bucket": "des", "why": "This is usability: can people work out how to use it?" },
+          { "label": "Can we build monthly payments by June?", "bucket": "eng", "why": "This is feasibility: can we build it with our time and skills? A PM should ask, not guess." },
+          { "label": "Will bakeries still earn enough?", "bucket": "pm", "why": "This is viability: does it work for the business? The PM leads here too." },
+          { "label": "Does the law allow automatic payments?", "bucket": "pm", "why": "Also viability. You ask a legal expert, but you make sure the question gets an answer." }
+        ] } },
+    { "id": "cost", "heading": "The same bad news, at different prices", "text": "Suppose the answer to the first question is no: people do not want bread every day. That is true from the start. Turn the dial to choose when the team finds out.",
+      "figure": { "kind": "dial", "prompt": "When do you find out that nobody wants it?", "input": "You find out", "outputs": [ { "label": "Hours lost", "unit": "hours", "max": 420 }, { "label": "Other ideas you still have time to try", "unit": "ideas", "max": 6 } ],
+        "stops": [
+          { "label": "After five talks with customers", "values": [6, 6], "note": "Bad news on day two is cheap. You simply move to the next idea." },
+          { "label": "After showing a sketch", "values": [20, 5], "note": "A few drawings go in the bin. Still cheap." },
+          { "label": "After building it", "values": [320, 1], "note": "The answer did not change. You just paid hundreds of hours to hear it." },
+          { "label": "After releasing it", "values": [420, 0], "note": "Now customers and bakeries are affected too. This is why the four questions come before building." }
+        ] } },
+    { "id": "ask", "heading": "A request is a clue", "text": "Nadia from sales wants loyalty stamps: buy nine loaves, get one free. You could say yes or no. A good PM first asks a question. Send each message and see where it leads.",
+      "figure": { "kind": "flow", "nodes": [ { "id": "n", "label": "Nadia, sales" }, { "id": "y", "label": "You" }, { "id": "c", "label": "Customer" } ],
+        "steps": [
+          { "from": "n", "to": "y", "label": "Please add stamps", "note": "This is a solution. You do not know yet what it should solve." },
+          { "from": "y", "to": "n", "label": "What happened?", "note": "You ask for the story behind the request." },
+          { "from": "n", "to": "y", "label": "Regulars are leaving", "note": "Now you have a real worry, but not the reason for it." },
+          { "from": "y", "to": "c", "label": "Why did you stop?", "note": "The people who left know more than anyone in the office." },
+          { "from": "c", "to": "y", "label": "My bread wasn't ready", "note": "A free loaf would not fix that. Two questions saved the team from building the wrong thing." }
+        ] } },
+    { "id": "c2", "check": { "q": "A large bakery asks for a \"Print orders\" button. What do you do first?", "answer": 2, "teaches": "ask",
+      "options": [
+        { "text": "Add it, because they are a large bakery", "why": "Their size makes them worth a talk. It does not tell you if the button helps." },
+        { "text": "Say no, because one bakery should not decide", "why": "Then you throw away a clue. Other bakeries may have the same trouble." },
+        { "text": "Ask what they do with the printed orders", "why": "Right. Once you know the need, you can judge if printing is the best answer." }
+      ] } }
+  ],
+  "recap": [ "A PM answers for what changes for people, not for how much gets released.", "Before building, ask: do they want it, can they use it, can we build it, does it suit the business?", "A request is a clue, so I ask what happened before I decide." ]
+},
+{
+  "id": "pm-problem-statement",
+  "promise": "Write a problem in a few words that a whole team can act on.",
+  "beats": [
+    { "id": "loose", "heading": "One sentence, three different projects", "text": "Crumb customers are leaving because their bread is not ready when they come to collect it. You tell your team, \"Pickup is bad.\" Send it to each person and see what they hear.",
+      "figure": { "kind": "flow", "nodes": [ { "id": "y", "label": "You" }, { "id": "i", "label": "Ines, designer" }, { "id": "t", "label": "Tomas, engineer" }, { "id": "n", "label": "Nadia, sales" } ],
+        "steps": [
+          { "from": "y", "to": "i", "label": "Pickup is bad", "note": "Ines thinks of the pickup page in the app." },
+          { "from": "i", "to": "y", "label": "I'll redraw the page", "note": "That is one project." },
+          { "from": "y", "to": "t", "label": "Pickup is bad", "note": "Tomas thinks of how slowly that page opens." },
+          { "from": "t", "to": "y", "label": "I'll make it faster", "note": "A second project, and nobody has mentioned bread." },
+          { "from": "y", "to": "n", "label": "Pickup is bad", "note": "Nadia thinks of angry customers." },
+          { "from": "n", "to": "y", "label": "I'll offer a discount", "note": "Three sensible people, three projects, and the bread is still late. The sentence was too loose." }
+        ] } },
+    { "id": "hidden", "heading": "A solution pretending to be a problem", "text": "\"Customers need a pickup timer\" sounds like a problem, but it is already an answer. Here is a test: could you help in more than one way? If yes, it is a problem.",
+      "figure": { "kind": "sort", "prompt": "Is there more than one way to help?", "buckets": [ { "id": "p", "label": "Real problem" }, { "id": "s", "label": "Hidden solution" } ],
+        "items": [
+          { "label": "Customers can't tell when bread is ready", "bucket": "p", "why": "A message, a phone call or fixed pickup times could all help." },
+          { "label": "The order page has no countdown", "bucket": "s", "why": "Only one fix is possible: add a countdown. \"We don't have X\" usually hides a solution." },
+          { "label": "Bakers miss new orders when the shop is full", "bucket": "p", "why": "A sound, a printed note or a second screen could all help." },
+          { "label": "Customers need to chat with the baker", "bucket": "s", "why": "Chat is one answer. Ask what they would write, and you will find the problem." },
+          { "label": "Some people pay for bread and never collect it", "bucket": "p", "why": "It says what goes wrong and leaves the fix open." }
+        ] } },
+    { "id": "width", "heading": "Not too loose, not too tight", "text": "Ines and Tomas get ten minutes to write down ideas. You choose the sentence they start from. Turn the dial from loose to tight and look for the best place to stop.",
+      "figure": { "kind": "dial", "prompt": "Find the sentence that gives the most useful ideas", "input": "Your sentence", "outputs": [ { "label": "They understand the same thing", "unit": "out of 10", "max": 10 }, { "label": "Useful ideas", "unit": "ideas", "max": 10 } ],
+        "stops": [
+          { "label": "Pickup is bad", "values": [1, 1], "note": "Everyone solves a different problem, so few ideas help." },
+          { "label": "Customers wait at pickup", "values": [5, 4], "note": "Better. But which customers, and what are they waiting for?" },
+          { "label": "People who order ahead arrive before their bread is ready", "values": [9, 8], "note": "Everyone sees the same moment, and there are many ways to help." },
+          { "label": "Customers need a pickup timer", "values": [9, 1], "note": "Everyone understands, but the ideas stop. You have already chosen for them." },
+          { "label": "Customers need a round pickup timer", "values": [10, 0], "note": "Perfectly clear, and nothing left to discover. Clear is not enough: the sentence must also leave room." }
+        ] } },
+    { "id": "c1", "check": { "q": "Which sentence is clear and still leaves the team free to find the best fix?", "answer": 0, "teaches": "width",
+      "options": [
+        { "text": "Bakers run out of bags on Saturday mornings", "why": "Right. You can picture the moment, and there are several ways to help." },
+        { "text": "Bakers need a button to order more bags", "why": "The button is one answer. Reminders or bigger deliveries might work better." },
+        { "text": "Saturdays are hard for bakers", "why": "Too loose. Each person on the team would picture a different trouble." }
+      ] } },
+    { "id": "proof", "heading": "How do you know?", "text": "Tomas asks, \"Is late bread really common?\" You need evidence: facts that show the problem is real. Some evidence is stronger. Put these in order, from weakest to strongest.",
+      "figure": { "kind": "order", "prompt": "Weakest evidence first", "items": [ "I think waiting is annoying", "Nadia heard one customer complain", "38 of our last 200 reviews mention waiting", "We timed 100 pickups, and 27 people had to wait" ], "why": "Each step depends less on opinion and more on what really happened. Reviews come only from people who write them; timing counts everyone who came." } },
+    { "id": "write", "heading": "Put it together", "text": "A problem statement says who has the problem, what goes wrong and when, how you know, and why it matters. It names no solution. Build one for Crumb, and try the weak choices too.",
+      "figure": { "kind": "compose", "prompt": "Write a statement your team can act on", "template": "{who} {what}. We know because {proof}. It matters because some of them stop ordering.",
+        "slots": [
+          { "id": "who", "options": [
+            { "text": "Users", "good": false, "note": "Which ones? Bakers use Crumb too, and their day is very different." },
+            { "text": "People who order ahead", "good": true, "note": "Now the team knows whose morning to look at." },
+            { "text": "People who love bread", "good": false, "note": "Most of them have never used Crumb, so they do not have this problem." } ] },
+          { "id": "what", "options": [
+            { "text": "need a timer for their pickup", "good": false, "note": "This is a hidden solution. It ends the search before it starts." },
+            { "text": "are unhappy with pickup", "good": false, "note": "Unhappy about what? Ines and Tomas would each imagine something else." },
+            { "text": "often reach the bakery before their bread is ready", "good": true, "note": "You can picture the place, the moment and the trouble." } ] },
+          { "id": "proof", "options": [
+            { "text": "27 of 100 people we timed had to wait", "good": true, "note": "Anyone can check it, and it shows how common the problem is." },
+            { "text": "it happened to me on Saturday", "good": false, "note": "A good reason to start looking, but one morning is not a pattern." },
+            { "text": "waiting is always annoying", "good": false, "note": "That is an opinion. It does not show that people really wait." } ] }
+        ] } },
+    { "id": "c2", "check": { "q": "Your draft says, \"Bakers hate the order screen.\" What does it need most?", "answer": 1, "teaches": "write",
+      "options": [
+        { "text": "Stronger words, so the team cares", "why": "\"Hate\" is already strong. The team still would not know what to fix." },
+        { "text": "What goes wrong, when, and how you know", "why": "Right. Then the team can picture the trouble and trust that it is real." },
+        { "text": "A description of the new screen", "why": "That is a solution. First the team must agree on what is wrong." }
+      ] } }
+  ],
+  "recap": [ "A loose sentence sends each person in a different direction.", "If only one fix is possible, I have written a solution, not a problem.", "I say who, what goes wrong and when, how I know, and why it matters." ]
+},
+{
+  "id": "pm-user-interviews",
+  "promise": "Ask questions that show what people really do, not what they politely say.",
+  "beats": [
+    { "id": "yes", "heading": "Eighteen people said yes", "text": "Crumb customers often arrive before their bread is ready. You describe a pickup timer to 20 of them and ask, \"Would you use this?\" Then the team builds a quick version. Turn the dial.",
+      "figure": { "kind": "dial", "prompt": "Compare what people said with what they did", "input": "What you count", "outputs": [ { "label": "People", "unit": "of 20", "max": 20 } ],
+        "stops": [
+          { "label": "Said \"I would use it\"", "values": [18], "note": "It feels like proof. The team starts building." },
+          { "label": "Used it in week 1", "values": [7], "note": "More than half of the yeses are gone already." },
+          { "label": "Used it in week 2", "values": [3], "note": "Most people looked once and did not come back." },
+          { "label": "Used it in week 4", "values": [1], "note": "Nobody lied. People like to be kind, and they are bad at guessing what they will do later." }
+        ] } },
+    { "id": "past", "heading": "Ask about the last time", "text": "A user interview is a talk to learn how someone's life really works. Lena orders from Crumb every Saturday. Send both kinds of question and compare what comes back.",
+      "figure": { "kind": "flow", "nodes": [ { "id": "y", "label": "You" }, { "id": "l", "label": "Lena" } ],
+        "steps": [
+          { "from": "y", "to": "l", "label": "Would a timer help?", "note": "This asks Lena to judge your idea." },
+          { "from": "l", "to": "y", "label": "Sure, nice idea!", "note": "Kind, but you learned nothing about Lena's Saturday." },
+          { "from": "y", "to": "l", "label": "Tell me about your last order", "note": "This asks about something that really happened." },
+          { "from": "l", "to": "y", "label": "I phoned them before leaving", "note": "Listen: Lena already solves the problem by hand. This is called a workaround." },
+          { "from": "y", "to": "l", "label": "Why did you phone?", "note": "You follow the story, not your idea." },
+          { "from": "l", "to": "y", "label": "To know when to leave", "note": "So the trouble is not slow baking. It is not knowing. Your first question would never have found this." }
+        ] } },
+    { "id": "push", "heading": "Some questions push", "text": "A leading question shows people which answer you hope for. Other questions ask people to guess. Both give you weak answers. Which of these would get you a true story?",
+      "figure": { "kind": "sort", "prompt": "What will you get back?", "buckets": [ { "id": "s", "label": "A true story" }, { "id": "g", "label": "A guess or polite yes" } ],
+        "items": [
+          { "label": "What happened at your last pickup?", "bucket": "s", "why": "One real day, told in their own words." },
+          { "label": "Isn't it annoying to wait?", "bucket": "g", "why": "You gave your opinion first. It is easier to agree than to argue." },
+          { "label": "What did you do next?", "bucket": "s", "why": "Short and simple. It keeps the story moving and adds nothing of yours." },
+          { "label": "Would you pay for faster pickup?", "bucket": "g", "why": "It asks about the future. Saying yes costs nothing today." },
+          { "label": "How long do you usually wait?", "bucket": "g", "why": "\"Usually\" brings a rough guess. Ask how long it was last time." },
+          { "label": "Can you show me how you checked your order today?", "bucket": "s", "why": "Now you see what they do, including steps they forget to mention." }
+        ] } },
+    { "id": "c1", "check": { "q": "You wonder if bakers need help planning how much to bake. What do you ask?", "answer": 2, "teaches": "push",
+      "options": [
+        { "text": "Would a planning tool save you time?", "why": "This shows your idea and asks for a guess. Most people will kindly say yes." },
+        { "text": "How much bread do you usually throw away?", "why": "It is about their life, which is good, but \"usually\" brings a rough guess." },
+        { "text": "Tell me about the last day you baked too much", "why": "Right. A real day shows what happened, why, and what they did about it." }
+      ] } },
+    { "id": "talk", "heading": "Your turn to talk to Lena", "text": "Choose your words at three moments: how you begin, what you say when Lena pauses, and how you answer when Lena asks for a feature. Try the weak choices to see what they cost.",
+      "figure": { "kind": "compose", "prompt": "Keep Lena's story going", "template": "You: \"Tell me about {open}.\" Lena talks, then pauses. You: \"{next}\" Later Lena says, \"You should add a map!\" You: \"{wish}\"",
+        "slots": [
+          { "id": "open", "options": [
+            { "text": "your perfect pickup", "good": false, "note": "Lena will invent something nice. You need what really happened." },
+            { "text": "the last time you collected an order", "good": true, "note": "Lena now thinks of one real morning, with real details." },
+            { "text": "your opinion of our app", "good": false, "note": "You will get praise or complaints, but not a story." } ] },
+          { "id": "next", "options": [
+            { "text": "What did you do then?", "good": true, "note": "The story goes on, and it is still Lena's story." },
+            { "text": "That was stressful, right?", "good": false, "note": "You put a feeling in Lena's mouth. Now you cannot know if it was true." },
+            { "text": "Would a timer have helped?", "good": false, "note": "The story stops, and Lena starts being kind about your idea." } ] },
+          { "id": "wish", "options": [
+            { "text": "Great, we'll add one!", "good": false, "note": "A promise made too early. You still do not know what the map is for." },
+            { "text": "We already have other plans.", "good": false, "note": "The door closes, and the need behind the wish is lost." },
+            { "text": "What would you do with it?", "good": true, "note": "A request is a clue. Perhaps Lena wants to know how long the walk takes." } ] }
+        ] } },
+    { "id": "weigh", "heading": "Weigh what you hear", "text": "After the talks, your notes are full of quotes. They are not equally useful. Look for things people already did, or time and money they already spent.",
+      "figure": { "kind": "sort", "prompt": "How much does this quote tell you?", "buckets": [ { "id": "s", "label": "Strong clue" }, { "id": "w", "label": "Weak clue" } ],
+        "items": [
+          { "label": "\"I love this idea!\"", "bucket": "w", "why": "Praise costs nothing. It says more about good manners than about need." },
+          { "label": "\"I phoned the bakery three Saturdays in a row\"", "bucket": "s", "why": "A workaround. Lena spends real effort on this problem again and again." },
+          { "label": "\"I'd definitely pay for that\"", "bucket": "w", "why": "Money they might spend is a guess. Money already spent is a clue." },
+          { "label": "\"Last week I went to the supermarket instead\"", "bucket": "s", "why": "They really changed what they do, and the bakery lost a sale." },
+          { "label": "\"You should add a map\"", "bucket": "w", "why": "A wish. The useful part is what they would do with the map." }
+        ] } },
+    { "id": "c2", "check": { "q": "You hear six stories. In five, people phoned or guessed because they could not tell when bread was ready. Your problem statement only says they arrive too early. What now?", "answer": 0, "teaches": "past",
+      "options": [
+        { "text": "Rewrite it: they do not know when to leave home", "why": "Right. The stories show why people arrive too early, so the team can work on the cause." },
+        { "text": "Keep it, because people really do wait", "why": "The waiting is real, but the team might try faster baking and miss the cause." },
+        { "text": "Rewrite it: they need a message from the baker", "why": "That is a hidden solution. The stories gave you a problem, so keep the fix open." }
+      ] } }
+  ],
+  "recap": [ "People are kind, so \"Would you use it?\" tells me very little.", "I ask about the last time it happened, then follow the story.", "What people already did is a stronger clue than praise, promises or wishes." ]
+},
+{
+  "id": "pm-how-software-works",
+  "promise": "Follow one tap through an app, and ask engineers better questions about it.",
+  "beats": [
+    { "id": "trip", "heading": "One tap, a long trip", "text": "Lena wants to know when the bread is ready. The baker taps Ready on the bakery's tablet. How does Lena's phone, across town, find out? Send each message and watch the middle.",
+      "figure": { "kind": "flow", "nodes": [ { "id": "t", "label": "Baker's tablet" }, { "id": "s", "label": "Crumb's server" }, { "id": "p", "label": "Lena's phone" } ],
+        "steps": [
+          { "from": "t", "to": "s", "label": "Order 52 is ready", "note": "A message to the server is a request. The server is a shared computer that every Crumb app talks to." },
+          { "from": "s", "to": "t", "label": "OK, saved", "note": "The answer is a response. The baker sees a tick, but Lena's phone still knows nothing." },
+          { "from": "p", "to": "s", "label": "How is order 52?", "note": "Lena opens the order page, so the phone asks. Apps ask; the server answers." },
+          { "from": "s", "to": "p", "label": "It is ready", "note": "Lena sees one new word. Behind it were two devices, two requests and a server in the middle." }
+        ] } },
+    { "id": "where", "heading": "Who needs to remember this?", "text": "A phone can remember things, but only for itself. If another person or another device needs something, the server must keep it. Decide where each thing should be kept.",
+      "figure": { "kind": "sort", "prompt": "Where should it be kept?", "buckets": [ { "id": "p", "label": "Only on this phone" }, { "id": "s", "label": "On the server" } ],
+        "items": [
+          { "label": "Lena's order", "bucket": "s", "why": "The baker must see it too, so it cannot stay on Lena's phone." },
+          { "label": "How far Lena scrolled down a page", "bucket": "p", "why": "Nobody else needs it, so there is no reason to send it." },
+          { "label": "Favourite bakeries, on phone and laptop", "bucket": "s", "why": "It is the same person but two devices. Both must ask the same place." },
+          { "label": "A half-typed search", "bucket": "p", "why": "Until Lena presses Search, only this screen needs it." },
+          { "label": "Which orders are ready", "bucket": "s", "why": "The baker's tablet sets it and Lena's phone reads it. They meet at the server." }
+        ] } },
+    { "id": "c1", "check": { "q": "Lena picks a favourite bakery on the phone. On the laptop it is missing. What is the most likely reason?", "answer": 1, "teaches": "where",
+      "options": [
+        { "text": "The laptop will copy it from the phone later", "why": "Devices do not copy from each other by themselves. Someone has to build that, through the server." },
+        { "text": "The favourite is kept only on the phone", "why": "Right. To appear on both, it must be kept on the server. That is extra work to plan for." },
+        { "text": "Favourites look different on a laptop", "why": "The look may change with the screen, but the favourite would still be there." }
+      ] } },
+    { "id": "codes", "heading": "The first digit tells you where to look", "text": "Every response carries a number, called a status code. Starting with 2: the server handled the request. With 4: something was wrong with the request. With 5: the server itself failed. Where does each belong?",
+      "figure": { "kind": "sort", "prompt": "What does the code tell you?", "buckets": [ { "id": "2", "label": "2: handled" }, { "id": "4", "label": "4: request problem" }, { "id": "5", "label": "5: server problem" } ],
+        "items": [
+          { "label": "404: there is no order 5200", "bucket": "4", "why": "The server is working. It was asked for something it does not have." },
+          { "label": "500: something broke while saving", "bucket": "5", "why": "The server failed while doing its job. Engineers will look at the server first." },
+          { "label": "401: log in first", "bucket": "4", "why": "The request did not prove who was asking. After logging in, it can work." },
+          { "label": "200: but the price on the page is wrong", "bucket": "2", "why": "Surprised? The code says the request was handled. It does not promise the content is correct." },
+          { "label": "503: too busy, try again later", "bucket": "5", "why": "Nothing is wrong with the request. The server cannot handle it right now." }
+        ] } },
+    { "id": "report", "heading": "Read a bug like a detective", "text": "A bug is a mistake in software. One customer's bread was ready, but the app said \"baking\". You write a report, and Tomas adds the last three lines. Step through it to find where the mistake is.",
+      "figure": { "kind": "code", "lang": "text", "lines": [
+          "Problem:  ready order still shows as baking",
+          "When:     Saturday 09:12",
+          "Order:    52",
+          "Steps:    open the app, open order 52",
+          "Expected: Ready",
+          "Saw:      Baking",
+          "",
+          "Request:  GET /orders/52",
+          "Response: 200",
+          "Content:  { \"status\": \"baking\" }" ],
+        "steps": [
+          { "lines": [1, 5, 6], "note": "What you expected and what you saw. Without both, nobody can tell what is wrong.", "output": "Could be: phone, server or tablet" },
+          { "lines": [2, 3, 4], "note": "The time, order number and steps let Tomas find this exact moment in the server's records.", "output": "Could be: phone, server or tablet" },
+          { "lines": [8], "note": "GET means \"please send me\". The phone asked for order 52, so it asked the right question.", "output": "The phone asked correctly" },
+          { "lines": [9], "note": "The code starts with 2, so the server answered without failing.", "output": "The server did not crash" },
+          { "lines": [10], "note": "The server itself said \"baking\". The phone only showed what it was told.", "output": "Look next: did the baker's tap reach the server?" }
+        ] } },
+    { "id": "size", "heading": "Small on screen, big behind it", "text": "You have four wishes for the order page. Turn the dial and compare what customers would see with what Tomas would have to build. Numbers run from 0 to 5.",
+      "figure": { "kind": "dial", "prompt": "Which wish is bigger than it looks?", "input": "Your wish", "outputs": [ { "label": "Change you can see", "unit": "of 5", "max": 5 }, { "label": "Work behind the screen", "unit": "of 5", "max": 5 } ],
+        "stops": [
+          { "label": "Change \"Baking\" to \"In the oven\"", "values": [1, 0], "note": "Only a word on the screen changes. The server keeps the same information." },
+          { "label": "Give the page a new design", "values": [5, 1], "note": "Everything looks different, but the page still shows information the server already has." },
+          { "label": "Show \"Ready\" on the page", "values": [1, 3], "note": "One small word. But the tablet needs a button, and the server must save and send something new." },
+          { "label": "Alert Lena when the app is closed", "values": [1, 5], "note": "The phone is not asking now. Alerts need Lena's permission and a separate delivery service. Ask Tomas what must change that you can't see." }
+        ] } },
+    { "id": "c2", "check": { "q": "A customer taps Order and gets an error with code 500. What can you fairly tell the team?", "answer": 2, "teaches": "codes",
+      "options": [
+        { "text": "The customer typed something wrong", "why": "That would normally give a code starting with 4. Do not blame the customer here." },
+        { "text": "The order went through, but slowly", "why": "A 500 means the server failed. You cannot assume the order was saved." },
+        { "text": "The server failed; here are the time and the steps", "why": "Right. You say what the code shows, and add what helps an engineer find the cause." }
+      ] } }
+  ],
+  "recap": [ "Apps send requests to a server, and the server sends back responses.", "Anything shared between people or devices must be kept on the server.", "A code starting with 4 points to the request, and one starting with 5 points to the server." ]
+},
+{
+  "id": "pm-user-stories",
+  "promise": "Turn a need into a piece of work your team can build and check.",
+  "beats": [
+    { "id": "why", "heading": "Built exactly as you asked", "text": "Lena does not know when to leave home to collect the bread. You ask Tomas, the engineer, for a \"Ready\" label on Crumb's order page. Send the messages and see what happens.",
+      "figure": { "kind": "flow", "nodes": [ { "id": "y", "label": "You" }, { "id": "t", "label": "Tomas, engineer" }, { "id": "l", "label": "Lena" } ],
+        "steps": [
+          { "from": "y", "to": "t", "label": "Add a Ready label", "note": "You say what to build. You do not say why." },
+          { "from": "t", "to": "l", "label": "The new label", "note": "Tomas builds exactly what you asked for." },
+          { "from": "l", "to": "y", "label": "I still phone them", "note": "The label only helps if Lena keeps opening the app to look. Phoning is easier." },
+          { "from": "y", "to": "t", "label": "Lena must know when to leave", "note": "This time you share the need." },
+          { "from": "t", "to": "y", "label": "Then let's send an alert", "note": "Once Tomas knows the reason, a better answer appears than the one you asked for." }
+        ] } },
+    { "id": "story", "heading": "Who, what, why", "text": "A user story puts a need in one sentence: who has it, what they want, and why. It does not hold every detail. It starts a talk with the team. Build one for Lena.",
+      "figure": { "kind": "compose", "prompt": "Write the story from Lena's side", "template": "As {who}, I want {want}, so that {why}.",
+        "slots": [
+          { "id": "who", "options": [
+            { "text": "a user", "good": false, "note": "A baker is a user too. The team cannot picture anyone." },
+            { "text": "a customer who ordered ahead", "good": true, "note": "One clear person in one clear situation." },
+            { "text": "the Crumb team", "good": false, "note": "Tell the story from the side of the person who needs help." } ] },
+          { "id": "want", "options": [
+            { "text": "to know when my bread is ready", "good": true, "note": "This is a need. An alert, a text message or a call could all meet it." },
+            { "text": "a green alert with a bread picture", "good": false, "note": "This is a hidden solution. Ines and Tomas have nothing left to improve." },
+            { "text": "a better pickup", "good": false, "note": "Better how? The team would have to guess." } ] },
+          { "id": "why", "options": [
+            { "text": "I can see that it is ready", "good": false, "note": "This says the want again. It gives the team no reason." },
+            { "text": "Crumb gets more orders", "good": false, "note": "That is Crumb's reason, not Lena's." },
+            { "text": "I can leave home at the right time", "good": true, "note": "Now the team can judge every idea: does it help Lena leave on time?" } ] }
+        ] } },
+    { "id": "done", "heading": "When is it finished?", "text": "Tomas says it is done. Ines says it is not. To avoid this, agree on acceptance criteria first: conditions that must be true when the work is done. Two people checking should reach the same answer.",
+      "figure": { "kind": "sort", "prompt": "Would two people give the same answer?", "buckets": [ { "id": "c", "label": "Anyone can check it" }, { "id": "a", "label": "People will argue" } ],
+        "items": [
+          { "label": "The alert arrives quickly", "bucket": "a", "why": "Is ten seconds quick? Is five minutes? Everyone has a different number in mind." },
+          { "label": "The alert arrives within one minute of the baker's tap", "bucket": "c", "why": "Use a clock. It is yes or no." },
+          { "label": "The alert names the bakery and the order", "bucket": "c", "why": "Read the alert. Both are there, or they are not." },
+          { "label": "The alert feels friendly", "bucket": "a", "why": "A fine goal, but people feel differently. Agree on the exact words instead." },
+          { "label": "If the order is cancelled, no Ready alert is sent", "bucket": "c", "why": "Cancel one and watch. Criteria can also say what must not happen." },
+          { "label": "It works well on old phones", "bucket": "a", "why": "How old, and what is \"well\"? Name the phones and the result you expect." }
+        ] } },
+    { "id": "c1", "check": { "q": "Next story: cancelling an order. Which condition can anyone check?", "answer": 0, "teaches": "done",
+      "options": [
+        { "text": "After cancelling, both customer and baker see \"Cancelled\"", "why": "Right. Cancel an order, look at both screens, and you have your answer." },
+        { "text": "Cancelling is simple and clear", "why": "Simple for whom? Two people could test it and disagree." },
+        { "text": "Cancelled orders are handled correctly", "why": "It sounds exact, but it never says what \"correctly\" means." }
+      ] } },
+    { "id": "whatif", "heading": "Tomas asks: what if?", "text": "Your first draft had only two conditions, for a day when everything goes well. Then you talked it through with Tomas. Step through the questions Tomas asked and see which line answers each one.",
+      "figure": { "kind": "code", "lang": "text", "lines": [
+          "As a customer who ordered ahead,",
+          "I want to know when my bread is ready,",
+          "so that I can leave home at the right time.",
+          "Done when:",
+          "- I get an alert within 1 minute of the baker's tap",
+          "- The alert names the bakery and the order",
+          "- If I turned alerts off, the order page says Ready",
+          "- If my phone was offline, the alert comes when it is back",
+          "- If the order is cancelled, I get no Ready alert" ],
+        "steps": [
+          { "lines": [5, 6], "note": "A normal Saturday. The baker taps, Lena gets the alert and leaves home.", "output": "Works from the first draft" },
+          { "lines": [7], "note": "\"What if Lena turned alerts off?\" In your first draft, Lena would hear nothing at all.", "output": "New line added" },
+          { "lines": [8], "note": "\"What if Lena's phone has no connection?\" The message cannot reach the phone, so you agree what happens later.", "output": "New line added" },
+          { "lines": [9], "note": "\"What if the order was cancelled?\" Without this line, Lena could walk to the bakery for nothing.", "output": "New line added" },
+          { "lines": [1, 2, 3], "note": "Three of the five conditions came from talking. That is why a story starts a talk and does not replace it.", "output": "Ready to build" }
+        ] } },
+    { "id": "slice", "heading": "Cut it so each piece helps", "text": "The whole idea is too big to build at once. Many beginners cut it by type of work: first server, then design. Instead, cut pieces that already help someone. Which pieces do?",
+      "figure": { "kind": "sort", "prompt": "If we stopped after this piece, would anyone be helped?", "buckets": [ { "id": "y", "label": "Helps someone now" }, { "id": "n", "label": "Helps nobody yet" } ],
+        "items": [
+          { "label": "The server can save \"Ready\", but no screen shows it", "bucket": "n", "why": "It is real work, but Lena sees no difference." },
+          { "label": "Customers of one bakery get the alert", "bucket": "y", "why": "Few people, but complete for them. You learn if it works before doing more." },
+          { "label": "All alert screens are drawn", "bucket": "n", "why": "Drawings help the team, not Lena. Nothing works yet." },
+          { "label": "A simple text-only alert, with no settings", "bucket": "y", "why": "Plain, but Lena can leave home on time today. The rest can follow." },
+          { "label": "The baker gets a Ready button that does nothing yet", "bucket": "n", "why": "Worse than nothing: bakers do extra work and customers get no news." }
+        ] } },
+    { "id": "road", "heading": "The whole road", "text": "Look back at Crumb. You went from \"please add stamps\" to an alert that Lena needs. Put the steps in order, and notice where the road ends.",
+      "figure": { "kind": "order", "prompt": "From first clue to real change", "items": [ "Notice that regular customers are leaving", "Hear stories about their last order", "Agree on the problem, with no solution in it", "Write a story and how to check it", "Build and release one small piece", "See if fewer people phone the bakery" ], "why": "Releasing is not the end. The road starts with people and ends by checking that something changed for them." } },
+    { "id": "c2", "check": { "q": "The alert is released. What tells you that it really helped?", "answer": 1, "teaches": "road",
+      "options": [
+        { "text": "Every acceptance criterion passed", "why": "That shows it was built as agreed. It does not show that it helped anyone." },
+        { "text": "Fewer customers phone the bakery or wait at the counter", "why": "Right. People do something different now. That is the outcome you wanted from the start." },
+        { "text": "Customers say the alert is a lovely idea", "why": "Praise is a weak clue. Look at what people do on Saturday." }
+      ] } }
+  ],
+  "recap": [ "A user story says who needs something, what they want, and why.", "Acceptance criteria are conditions that two people would check the same way.", "I cut work into small pieces that each help someone, then look for a real change." ]
+}
+] }

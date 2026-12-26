@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill map</title>
+<!-- PROTOTYPE A: the home screen is an orienteering map. Green thicket opens into yellow ground as you learn;
+     the magenta line is today's course; blue-hatched ground is the hard skills track. -->
+<style>
+:root{--ink:#1c1f1b;--course:#b00a62;--water:#0b5f8f;--open:#ffd04a;--wood:#bcdcb6;--line:#c9cec6;--soft:#4c544a}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template:auto 1fr/1fr 410px;grid-template-areas:"top top" "map panel";color:var(--ink);background:#fff;font:17px/1.45 "Gill Sans","Gill Sans MT","Trebuchet MS",sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #0047c2;outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+header{grid-area:top;display:flex;align-items:center;gap:6px 18px;padding:9px 18px;border-bottom:2px solid var(--ink)}
+header strong{font-size:20px;line-height:1.15}
+header span{color:var(--soft)}
+header button{margin-left:auto;white-space:nowrap}
+#map{grid-area:map;overflow:auto;position:relative;background:var(--wood);min-width:0}
+#land{position:relative;overflow:hidden;min-width:840px;height:100%;min-height:400px}
+#land svg{position:absolute;inset:0;width:100%;height:100%}
+.clear{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.2,.8,.3,1)}
+.lv{position:absolute;top:12px;font-weight:600;transform:translateX(-50%);white-space:nowrap}
+.lv.now{color:var(--course)}
+.lv.now::before{content:"";display:inline-block;width:15px;height:13px;margin-right:6px;background:var(--course);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.track{position:absolute;left:12px;color:var(--water);font-weight:600}
+.node{position:absolute;width:132px;margin-left:-66px;margin-top:-22px;padding:0;border:0;background:none;text-align:center;line-height:1.15;font-size:15px;transition:opacity .3s}
+.node:focus-visible{outline-offset:5px}
+.sym{position:relative;display:grid;place-items:center;width:44px;height:44px;margin:0 auto 7px;border-radius:50%;font-size:13px;font-weight:600;background:radial-gradient(#fff 0 15.5px,transparent 16px),conic-gradient(var(--ink) calc(var(--m)*1%),#fff 0);box-shadow:0 0 0 1.5px var(--ink)}
+.hard .sym{border-radius:4px;background:linear-gradient(#fff,#fff) center/31px 31px no-repeat,conic-gradient(var(--water) calc(var(--m)*1%),#fff 0);box-shadow:0 0 0 2px var(--water)}
+.known .sym{background:var(--ink);color:#fff}
+.hard.known .sym{background:var(--water)}
+.shut .sym{box-shadow:none;outline:2px dashed #5d665a;outline-offset:-1px;color:var(--soft)}
+.nm{display:inline;padding:1px 4px;border-radius:2px;background:#fffffff0;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.35}
+.node:hover .nm{background:#fff;text-decoration:underline}
+.today .sym::before{content:"";position:absolute;inset:-9px;border:3px solid var(--course);border-radius:50%}
+.no{position:absolute;right:-19px;top:-17px;width:24px;height:24px;border-radius:50%;background:var(--course);color:#fff;font-size:15px;line-height:24px}
+.on .nm{background:var(--ink);color:#fff}
+.dim{filter:contrast(.4) brightness(1.35)}
+.pips{position:absolute;left:50%;top:-31px;transform:translateX(-50%);display:flex;gap:3px;padding:3px;background:#fff}
+.pips i{width:8px;height:8px;border:1.5px solid var(--water)}.pips .d{background:var(--water)}
+.fin{position:absolute;width:104px;margin-left:-52px;margin-top:-20px;text-align:center;font-size:14px;line-height:1.25}
+.fin i{display:block;width:40px;height:40px;margin:0 auto 6px;border-radius:50%;border:3px solid var(--course);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px var(--course);background:#fff}
+.fin b,.fin span{background:#ffffffd9;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#panel{grid-area:panel;overflow:auto;border-left:2px solid var(--ink);padding:0 20px 96px;min-width:0;overflow-wrap:break-word}
+.tabs{position:sticky;top:0;z-index:2;display:flex;margin:0 -20px 16px;background:#fff;border-bottom:1px solid var(--ink)}
+.tabs button{flex:1;padding:11px 2px;border:0;border-right:1px solid var(--line);background:none;white-space:nowrap}
+.tabs button:last-child{border:0}
+.tabs button:hover{background:#eef3ec}
+.tabs button:focus-visible{outline-offset:-4px}
+.tabs [aria-current]{background:var(--ink)!important;color:#fff}
+h1,h2{font-size:25px;line-height:1.15;margin:0 0 8px;font-weight:600;text-wrap:balance}
+h3{font-size:17px;margin:20px 0 4px}
+p{margin:0 0 12px}
+.meta{color:var(--soft);font-size:15px}
+.btn{padding:9px 16px;border:1.5px solid var(--ink);border-radius:3px;background:#fff}
+.btn:hover{background:#eef3ec}
+.main{background:var(--ink);color:#fff}.main:hover{background:#3b4139}
+.go{background:var(--course);border-color:var(--course);color:#fff}.go:hover{background:#8a064b}
+.btn:disabled{background:#e4e7e2;border-color:#9aa196;color:#565d53;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.sheet{list-style:none;margin:14px 0;padding:0;border:1.5px solid var(--ink)}
+.sheet li+li{border-top:1px solid var(--ink)}
+.sheet button{display:grid;grid-template-columns:46px 1fr auto;width:100%;padding:0;border:0;background:none;text-align:left}
+.sheet button:hover{background:#eef3ec}
+.sheet button:focus-visible{outline-offset:-4px}
+.sheet button>*{padding:10px}
+.sheet .n{display:grid;place-items:center;border-right:1px solid var(--ink);color:var(--course);font-size:21px;font-weight:600;padding:0}
+.sheet .n.w{color:var(--water);font-size:14px}
+.sheet b,.sheet small{display:block}.sheet small{font-size:15px;color:var(--soft);line-height:1.35}
+.sheet .t{font-size:14px;color:var(--soft);white-space:nowrap}
+.moved{border-left:5px solid var(--open);padding:4px 0 4px 11px;margin:14px 0}
+fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}legend{padding:0;margin-bottom:8px;font-weight:600}
+.opt{display:block;width:100%;margin:0 0 7px;padding:10px 12px;border:1px solid #7d857a;border-radius:3px;background:#fff;text-align:left}
+.opt:not(:disabled):hover{background:#eef3ec}
+.opt:disabled{color:var(--soft);cursor:default}
+.opt small{display:block;color:var(--soft)}
+.opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 7px 0 var(--ink);padding-left:20px;background:#fff6d8}
+.opt.right{border-color:#17632f;box-shadow:inset 7px 0 #17632f;padding-left:20px;color:var(--ink);background:#e8f4e8}
+.opt.wrong{border-color:#a3230f;box-shadow:inset 7px 0 #a3230f;padding-left:20px;color:var(--ink);background:#fbebe7}
+.code{font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+pre{margin:0 0 12px;padding:11px;background:#eaf2f7;border-left:4px solid var(--water);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.reply{background:#f1f3ef;border-color:var(--ink)}
+.steps{display:flex;gap:4px;margin:0 0 14px;padding:0;list-style:none}
+.steps li{flex:1}
+.steps button{width:100%;height:32px;padding:0;border:1.5px solid var(--water);background:#fff;color:var(--water)}
+.steps .d{background:#cfe4f0}.steps [aria-current]{background:var(--water);color:#fff}
+.steps button:disabled{border-color:#a9b8c0;color:#5c6a72;cursor:default}
+input{width:100%;padding:10px;border:1.5px solid var(--ink);border-radius:3px;margin:4px 0 10px}
+.weather{border:1.5px solid var(--ink);padding:14px;margin:14px 0;background:var(--open)}
+.weather b{display:block;font-size:46px;line-height:1.1}
+.key{margin:26px 0 0;padding:14px 0 0;border-top:1px solid var(--line);font-size:15px;list-style:none}
+.key li{display:flex;gap:10px;align-items:center;margin:5px 0}.key i{flex:none;width:26px;height:18px;border:1px solid var(--ink)}
+@media(max-width:760px){
+ body{grid-template:auto 250px minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"top" "map" "panel"}
+ header{padding:8px 12px}header strong{font-size:18px}header .goal{display:none}header button{font-size:15px;padding:8px 10px}
+ body.first{grid-template-rows:auto 150px minmax(0,1fr)}
+ #panel{border-left:0;border-top:2px solid var(--ink);padding:0 14px 96px}.tabs{margin:0 -14px 14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<header id="top"></header>
+<main id="map" aria-label="Skill map" tabindex="-1"><div id="land"></div></main>
+<aside id="panel" aria-label="Details"></aside>
+<script src="data.js"></script>
+<script>
+const $ = id => document.getElementById(id), L = window.LMS;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c]);
+const cap = s => s[0].toUpperCase() + s.slice(1);
+// Hand-placed, as fractions of the land. Hard skills live below BAND.
+const BAND = .64, AT = {
+  d1:[.13,.25], d2:[.13,.8], d3:[.36,.4], d4:[.39,.8], d5:[.6,.2], d6:[.64,.47], d7:[.88,.2], d8:[.88,.48],
+  p1:[.1,.44], p2:[.15,.18], p3:[.38,.24], p4:[.37,.8], p5:[.62,.36], p6:[.63,.8], p7:[.88,.47], p8:[.87,.18],
+  e1:[.12,.32], e2:[.13,.8], e3:[.38,.22], e4:[.38,.8], e5:[.63,.4], e6:[.63,.8], e7:[.87,.3], e8:[.88,.8],
+};
+const S = { role:'dev', level:'beginner', started:false, view:'setup', open:null, log:[], quiz:null, set:null, moved:null, lab:{ at:0, done:[], pick:null, live:null, city:'' } };
+let drawn = {}, liveCall = 0;
+
+// Mastery = where your level puts you, then everything you did, replayed. So changing level never loses work.
+function mastery() {
+  let m = {};
+  const mine = L.levels.indexOf(S.level);
+  for (const c of L.concepts) {
+    const lv = L.levels.indexOf(c.level), sample = L.startMastery[c.id] ?? 0;
+    m[c.id] = lv < mine ? Math.max(.8, sample) : lv === mine && mine > 0 ? sample : 0;
+  }
+  for (const e of S.log) m = e.known ? { ...m, [e.c]: Math.max(.8, m[e.c]) } : L.answer(m, e.c, e.right);
+  return m;
+}
+const pct = v => Math.round(v * 100);
+const course = () => L.focus(S.role, mastery());
+const mine = () => L.concepts.filter(c => c.role === S.role);
+const role = () => L.roles.find(r => r.id === S.role);
+const qOf = id => L.questions.find(q => q.concept === id);
+
+// Do something that changes mastery, and note how today's course moved because of it.
+function record(entry) {
+  const a = course(), before = mastery()[entry.c];
+  S.log.push(entry);
+  const b = course(), has = (l, c) => l.some(x => x.id === c.id);
+  S.moved = { c: entry.c, from: pct(before), to: pct(mastery()[entry.c]), inn: b.filter(c => !has(a, c)), out: a.filter(c => !has(b, c)) };
+}
+
+/* ---------- map ---------- */
+function blob(cx, cy, rx, ry, seed, amp = .12) {
+  let d = '';
+  for (let i = 0; i < 48; i++) {
+    const t = i / 48 * Math.PI * 2, k = 1 + amp * (Math.sin(3 * t + seed) * .6 + Math.sin(5 * t + seed * 2.3) * .4);
+    d += (i ? 'L' : 'M') + (cx + Math.cos(t) * rx * k).toFixed(1) + ' ' + (cy + Math.sin(t) * ry * k).toFixed(1);
+  }
+  return d + 'Z';
+}
+function drawMap() {
+  const land = $('land'), W = land.clientWidth, full = land.clientHeight, H = innerWidth > 760 ? full - 70 : full;
+  const had = document.activeElement?.closest?.('.node')?.dataset.id;
+  const m = mastery(), today = S.started ? course() : [], cs = mine(), pos = id => [AT[id][0] * W * .88, AT[id][1] * H];
+  const fin = [W * .935, H * .36], band = BAND * H + 8;
+  const known = cs.filter(c => m[c.id] >= .8).length;
+  let s = `<defs><pattern id="hatch" width="34" height="9" patternUnits="userSpaceOnUse"><path d="M0 2H25M17 6.5H34" stroke="#0b5f8f" stroke-width="1" opacity=".42"/></pattern></defs>`;
+  const edge = `M0 ${band}C${W * .2} ${band - 16} ${W * .3} ${band + 14} ${W * .5} ${band}S${W * .85} ${band - 12} ${W} ${band + 6}`;
+  s += `<path d="${edge}V${full}H0Z" fill="#d5e9ee"/><path d="${edge}V${full}H0Z" fill="url(#hatch)"/>`;
+  // cleared ground, scaled by mastery; starts at the last drawn size so growth animates
+  cs.forEach((c, i) => { const [x, y] = pos(c.id);
+    s += [['#fff', 1.22], ['#ffd04a', 1]].map(([f, k]) => `<path class="clear" data-c="${c.id}" data-k="${k}" d="${blob(x, y + 12, 98 * k, 74 * k, i * 1.7)}" fill="${f}" style="transform:scale(${Math.sqrt(drawn[c.id] ?? 0)})"/>`).join(''); });
+  // contours rise towards the goal
+  for (let k = 1; k < 13; k++) s += `<path d="${blob(W * .99, H * .3, k * W * .088, k * H * .105, 1 + k * .16, .13)}" fill="none" stroke="#97531f" stroke-width="${k % 5 ? 1 : 2}" opacity=".5"/>`;
+  s += `<path d="${edge}" fill="none" stroke="#0b5f8f" stroke-width="2.5"/>`;
+  for (let i = 1; i < 5; i++) s += `<path d="M${W * .22 * i} 0V${full}" stroke="#1c1f1b" opacity=".3"/>`;
+  // paths = prerequisites
+  const path = (a, b, ok) => { const dx = (b[0] - a[0]) * .5; s += `<path d="M${a}C${a[0] + dx} ${a[1]} ${b[0] - dx} ${b[1]} ${b}" fill="none" stroke="#1c1f1b" stroke-width="${ok ? 3 : 2}" ${ok ? '' : 'stroke-dasharray="7 6"'}/>`; };
+  cs.forEach(c => c.needs.forEach(n => path(pos(n), pos(c.id), m[n] >= .3)));
+  cs.filter(c => !cs.some(x => x.needs.includes(c.id)) && c.level === 'advanced').forEach(c => path(pos(c.id), fin, m[c.id] >= .8));
+  // today's course: straight legs, trimmed at the control circles
+  today.slice(1).forEach((c, i) => { const a = pos(today[i].id), b = pos(c.id), d = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / d * 32, (b[1] - a[1]) / d * 32];
+    s += `<path d="M${a[0] + u[0]} ${a[1] + u[1]}L${b[0] - u[0]} ${b[1] - u[1]}" stroke="#b00a62" stroke-width="3.5"/>`; });
+  let h = `<svg aria-hidden="true">${s}</svg>`;
+  L.levels.forEach((l, i) => h += `<div class="lv ${l === S.level ? 'now' : ''}" style="left:${W * .22 * (i + .5)}px">${cap(l)}${l === S.level ? ', your level' : ''}</div>`);
+  h += `<div class="track" style="top:${band + 10}px">Hard skills</div>`;
+  for (const c of cs) {
+    const n = today.findIndex(t => t.id === c.id) + 1, shut = !c.needs.every(k => m[k] >= .3), hard = c.kind === 'hard-skill', ok = m[c.id] >= .8, [x, y] = pos(c.id);
+    h += `<button class="node ${hard ? 'hard' : ''} ${ok ? 'known' : ''} ${shut && !m[c.id] ? 'shut' : ''} ${n ? 'today' : ''} ${S.open === c.id ? 'on' : ''} ${S.view === 'hard' && !hard ? 'dim' : ''}" style="left:${x}px;top:${y}px;--m:${pct(m[c.id])}" data-act="open" data-id="${c.id}" ${S.open === c.id ? 'aria-current="true"' : ''} aria-label="${esc(c.title)}, ${pct(m[c.id])}% known${n ? ', number ' + n + ' in today\'s focus' : ''}${hard ? ', hard skill' : ''}">
+      <span class="sym">${pct(m[c.id])}%${n ? `<span class="no">${n}</span>` : ''}${S.view === 'lab' && c.id === L.lab.concept ? `<span class="pips">${L.lab.steps.map((_, i) => `<i class="${S.lab.done.includes(i) ? 'd' : ''}"></i>`).join('')}</span>` : ''}</span><span class="nm">${esc(c.title)}</span></button>`;
+  }
+  h += `<div class="fin" style="left:${fin[0]}px;top:${fin[1]}px"><i></i><b>${known} of ${cs.length} known</b><br><span>${role().goal}</span></div>`;
+  land.innerHTML = h;
+  land.inert = !S.started;
+  if (had) land.querySelector(`[data-id=${had}]`)?.focus({ preventScroll: true });
+  land.getBoundingClientRect();
+  land.querySelectorAll('.clear').forEach(p => p.style.transform = `scale(${Math.sqrt(m[p.dataset.c])})`);
+  drawn = m;
+}
+function panTo(id) {
+  if (!id) return;
+  const n = $('land').querySelector(`[data-id=${id}]`), b = $('map');
+  if (n) b.scrollTo({ left: n.offsetLeft - b.clientWidth / 2, top: n.offsetTop - b.clientHeight / 2 + 40, behavior: 'smooth' });
+}
+
+/* ---------- panel ---------- */
+const btn = (act, text, cls = '', extra = '') => `<button class="btn ${cls}" data-act="${act}" ${extra}>${text}</button>`;
+const row = (c, n, small, w) => `<li><button data-act="open" data-id="${c.id}"><span class="n ${w ? 'w' : ''}">${n}</span><span><b>${esc(c.title)}</b><small>${esc(small)}</small></span><span class="t">${c.minutes} min</span></button></li>`;
+function movedNote() {
+  const v = S.moved; if (!v) return '';
+  const names = l => l.map(c => c.title).join(', ');
+  return `<div class="moved" role="status"><b>${esc(L.byId(v.c).title)}: ${v.from}% to ${v.to}%.</b> ${v.inn.length || v.out.length
+    ? `Today's focus changed.${v.inn.length ? ' Added: ' + esc(names(v.inn)) + '.' : ''}${v.out.length ? ' Dropped: ' + esc(names(v.out)) + '.' : ''}` : v.to === v.from ? 'No change on the map.' : v.to > v.from ? 'The ground around it opened up on the map.' : 'The ground around it closed in a little on the map.'}</div>`;
+}
+function question(q, z) {
+  const done = z.pick != null, ok = z.pick === q.answer;
+  return `<fieldset><legend>${esc(q.q)}</legend>${q.options.map((o, i) => `<button class="opt ${done && i === q.answer ? 'right' : done && i === z.pick ? 'wrong' : ''}" data-act="answer" data-i="${i}" ${done ? 'disabled' : ''}>${esc(o)}${done && i === q.answer ? '<small>Correct answer</small>' : done && i === z.pick ? '<small>Your answer</small>' : ''}</button>`).join('')}</fieldset>
+    ${done ? `<p role="status"><b>${ok ? 'Right.' : 'Not quite.'}</b> ${esc(q.why)}</p>${movedNote()}` : ''}`;
+}
+const views = {
+  setup: () => `<div style="height:20px"></div><h1 tabindex="-1">${S.started ? 'Change your goal or level' : 'Where are you headed?'}</h1>
+    <p>Pick a goal and your level. The map redraws as you choose.</p>
+    <fieldset><legend>I want to become a</legend>${L.roles.map(r => `<button class="opt" data-act="role" data-id="${r.id}" aria-pressed="${r.id === S.role}">${r.name}<small>${r.goal}</small></button>`).join('')}</fieldset>
+    <fieldset><legend>My level now</legend><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 7px">${L.levels.map(l => `<button class="opt" data-act="level" data-id="${l}" aria-pressed="${l === S.level}">${cap(l)}</button>`).join('')}</div>
+    <p class="meta">${S.level === 'rookie' ? 'You start from zero.' : 'Earlier levels count as known. Progress at your own level is sample data.'}</p></fieldset>
+    ${btn('start', S.started ? 'Back to my map' : 'Start on this map', 'main')}`,
+  today: () => { const f = course();
+    return `<h1 tabindex="-1">Today's focus</h1>${movedNote()}
+    ${f.length ? `<p>Follow the magenta line on the map. It is redrawn after every answer.</p><ol class="sheet">${f.map((c, i) => row(c, i + 1, c.reason)).join('')}</ol>${btn('practice', 'Practise these', 'go')}`
+      : `<p>Everything open to you is at 80% or more. Move up a level, or practise to keep it fresh.</p><div class="row">${btn('setup', 'Change level')}${btn('practice', 'Practise', 'go')}</div>`}
+    <ul class="key" aria-label="How to read the map"><li><i style="background:var(--open)"></i>Open ground: the more you know, the wider it gets</li><li><i style="background:var(--wood)"></i>Thicket: not explored yet</li><li><i style="background:repeating-linear-gradient(#d5e9ee 0 3px,#6fa3bd 3px 4px)"></i>Hard skills, with square markers</li><li><i style="border:0;height:0;border-top:3px solid var(--course)"></i>Today's focus, in order</li><li><i style="border:0;height:0;border-top:2px dashed var(--ink)"></i>Not open yet: learn 30% of the step before</li></ul>`; },
+  concept: () => { const c = L.byId(S.open), m = mastery(), les = L.lessons[c.id], q = qOf(c.id), next = L.concepts.filter(x => x.needs.includes(c.id)), short = c.needs.filter(n => m[n] < .3), f = course().find(x => x.id === c.id);
+    const link = x => btn('open', `${esc(x.title)}, ${pct(m[x.id])}%`, '', `data-id="${x.id}"`);
+    return `<h1 tabindex="-1">${esc(c.title)}</h1><p class="meta">${cap(c.kind.replace('-', ' '))}, ${c.level}, ${c.minutes} min. You know ${pct(m[c.id])}%.</p><p>${esc(c.summary)}</p>
+    ${f ? `<p class="moved" style="border-color:var(--course)"><b>In today's focus.</b> ${f.reason}</p>` : ''}
+    ${short.length ? `<p class="moved">Best after ${short.map(n => esc(L.byId(n).title)).join(' and ')}. You can still look around.</p>` : ''}
+    ${c.id === L.lab.concept ? `<div class="row">${btn('lab', S.lab.done.length ? 'Continue the lab' : 'Start the 7-step lab', 'main')}</div>` : ''}
+    ${les ? les.sections.map(s => `<h3>${esc(s.h)}</h3>${s.p ? `<p>${esc(s.p)}</p>` : ''}${s.code ? `<pre class="code">${esc(s.code)}</pre>` : ''}`).join('') + `<p class="meta">Source: ${esc(les.source.title)}, ${esc(les.source.publisher)}</p>` : `<p class="meta">This sample has no full lesson for this one, only the summary.</p>`}
+    <h3>Check yourself</h3>${q ? question(q, S.quiz) + (S.quiz.pick != null ? `<div class="row">${btn('today', 'See today\'s focus', 'main')}${btn('again', 'Answer again')}</div>` : '')
+      : m[c.id] >= .8 ? `${movedNote()}<p>You already count this as known.</p>` : `<p>This sample has no question for it. If you know it, say so and the map will update.</p>${btn('known', 'I know this')}`}
+    ${c.needs.length ? `<h3>Comes after</h3><div class="row">${c.needs.map(n => link(L.byId(n))).join('')}</div>` : ''}${next.length ? `<h3>Leads to</h3><div class="row">${next.map(link).join('')}</div>` : ''}`; },
+  practice: () => { const p = S.set;
+    if (p.i >= p.qs.length) return `<h1 tabindex="-1">Practice done</h1><p>You got ${p.right} of ${p.qs.length} right.</p>
+      <ol class="sheet">${p.qs.map((q, i) => row(L.byId(q.concept), p.res[i] ? 'Right' : 'Wrong', `Now at ${pct(mastery()[q.concept])}%`, 1)).join('')}</ol><div class="row">${btn('today', 'See today\'s focus', 'main')}${btn('practice', 'Practise again')}</div>`;
+    const q = p.qs[p.i], c = L.byId(q.concept);
+    return `<h1 tabindex="-1">Practice, ${p.i + 1} of ${p.qs.length}</h1><p class="meta">${p.fallback ? 'Your focus concepts have no questions in this sample, so these come from the rest of your map.' : 'From today\'s focus.'} This one: ${esc(c.title)}.</p>
+      ${question(q, S.quiz)}${S.quiz.pick != null ? btn('next', p.i + 1 < p.qs.length ? 'Next question' : 'Finish', 'main') : ''}`; },
+  hard: () => { const m = mastery(), h = mine().filter(c => c.kind === 'hard-skill');
+    return `<h1 tabindex="-1">Hard skills</h1><p>The technical work you do with your own hands. These are the square markers on the blue ground.</p>
+      <ol class="sheet">${h.map(c => row(c, pct(m[c.id]) + '%', `${cap(c.level)}. ${c.summary}`, 1)).join('')}</ol>
+      <h3>Hands-on lab</h3>${S.role === 'dev' ? `<p>${esc(L.lab.title)}. ${esc(L.lab.outcome)}</p>${btn('lab', S.lab.done.length ? 'Continue the lab' : 'Start the lab', 'main')}` : `<p>The ${role().name.toLowerCase()} lab isn't in this sample.</p>`}`; },
+  lab: () => {
+    if (S.role !== 'dev') return `<h1 tabindex="-1">Lab</h1><p>The ${role().name.toLowerCase()} lab isn't in this sample. Only the software developer goal has one: a weather API integration in 7 steps.</p><div class="row">${btn('hard', 'See your hard skills', 'main')}${btn('setup', 'Change goal')}</div>`;
+    const b = S.lab, n = L.lab.steps.length, s = L.lab.steps[b.at], done = b.done.includes(b.at), v = b.live;
+    let body = `<p>${esc(s.do)}</p>${s.code ? `<pre class="code">${esc(s.code)}</pre>` : ''}`;
+    if (s.live) body += `<form data-form="live"><label for="city">City</label><input id="city" value="${esc(b.city)}" placeholder="Delhi" autocomplete="off" required><button class="btn main" ${v?.state === 'loading' ? 'disabled' : ''}>${v?.state === 'loading' ? 'Calling the API' : s.action}</button></form><div role="status">${
+      !v ? '' : v.state === 'loading' ? `<p class="moved">Asking for ${esc(b.city)}. Two real requests are on their way.</p>`
+      : v.state === 'error' ? `<p class="moved" style="border-color:#a3230f"><b>The call failed.</b> ${esc(v.msg)}. Check your connection or try again in a moment.</p>`
+      : v.state === 'none' ? `<p class="moved"><b>City not found.</b> The API has no match for ${esc(b.city)}. That is your step 6 guard at work. Check the spelling or try another city.</p>`
+      : `<div class="weather">${esc(v.r.city)}${v.r.country ? ', ' + esc(v.r.country) : ''}<b>${v.r.temperature}°C</b>Wind ${v.r.wind} km/h, live from the API</div>`}</div>${done ? `<p><b>Lab complete.</b> You integrated a real API.</p>${movedNote()}${btn('today', 'See today\'s focus', 'main')}` : ''}`;
+    else if (s.choices) body += `<fieldset><legend>Pick one</legend>${s.choices.map((c, i) => `<button class="opt code ${done && i === s.correct ? 'right' : ''}" data-act="pick" data-i="${i}" aria-pressed="${b.pick === i}" ${done ? 'disabled' : ''}>${esc(c)}</button>`).join('')}</fieldset>${b.miss ? '<p class="moved" role="status" style="border-color:#a3230f"><b>That would still crash.</b> In step 5 the reply was 200 OK, but it had no results in it.</p>' : ''}${done ? '' : btn('do', s.action, 'main', b.pick == null ? 'disabled' : '')}`;
+    else if (!done) body += btn('do', s.action, 'main');
+    if (done && !s.live) body += `<pre class="reply code" role="status">${esc(s.reply)}</pre>${btn('step', 'Next step', 'main', `data-i="${b.at + 1}"`)}`;
+    return `<p class="meta">${esc(L.lab.title)}</p><ol class="steps">${L.lab.steps.map((x, i) => `<li><button data-act="step" data-i="${i}" class="${b.done.includes(i) ? 'd' : ''}" ${i === b.at ? 'aria-current="step"' : ''} ${i && !b.done.includes(i - 1) ? 'disabled' : ''} aria-label="Step ${i + 1}: ${esc(x.t)}${b.done.includes(i) ? ', done' : ''}">${i + 1}</button></li>`).join('')}</ol><h1 tabindex="-1">${esc(s.t)}</h1>${body}`; },
+};
+function drawPanel(fresh) {
+  const y = $('panel').scrollTop, tab = S.view === 'concept' ? '' : S.view;
+  $('top').innerHTML = S.started ? `<div><strong>${role().name}</strong> <span class="goal">from ${S.level} to advanced</span></div>${btn('setup', 'Change goal or level')}` : '<strong>Skill map</strong>';
+  $('panel').innerHTML = (S.started ? `<nav class="tabs" aria-label="Sections">${[['today', 'Today'], ['practice', 'Practice'], ['hard', 'Hard skills'], ['lab', 'Lab']].map(([a, t]) => `<button data-act="${a}" ${tab === a ? 'aria-current="page"' : ''}>${t}</button>`).join('')}</nav>` : '') + views[S.view]();
+  $('panel').scrollTop = fresh ? 0 : y;
+  if (fresh) $('panel').querySelector('h1').focus({ preventScroll: true });
+}
+function draw(fresh) { document.body.classList.toggle('first', S.view === 'setup'); drawMap(); drawPanel(fresh); if (fresh) panTo(S.open || (S.view === 'hard' ? mine().find(c => c.kind === 'hard-skill').id : S.started && course()[0]?.id)); }
+function go(view, open = null) { S.view = view; S.open = open; draw(true); }
+const freshQuiz = () => S.quiz = { pick: null };
+
+const acts = {
+  role(d) { S.role = d.id; S.moved = null; draw(); refocus(d); },
+  level(d) { S.level = d.id; S.moved = null; draw(); refocus(d); },
+  start() { S.started = true; go('today'); },
+  setup() { go('setup'); },
+  today() { go('today'); },
+  hard() { go('hard'); },
+  lab() { S.moved = null; go('lab', S.role === 'dev' ? L.lab.concept : null); },
+  open(d) { S.moved = null; freshQuiz(); go('concept', d.id); },
+  known() { record({ c: S.open, known: true }); draw(); toStatus(); },
+  again() { S.moved = null; freshQuiz(); draw(); $('panel').querySelector('.opt').focus(); },
+  practice() {
+    const f = course(), hit = f.map(c => qOf(c.id)).filter(Boolean), rest = L.questions.filter(q => L.byId(q.concept).role === S.role);
+    S.set = { qs: hit.length ? hit : rest, fallback: !hit.length, i: 0, right: 0, res: [] };
+    S.moved = null; freshQuiz(); go('practice', S.set.qs[0].concept);
+  },
+  answer(d) {
+    const q = S.view === 'practice' ? S.set.qs[S.set.i] : qOf(S.open), right = +d.i === q.answer;
+    S.quiz.pick = +d.i; record({ c: q.concept, right });
+    if (S.view === 'practice') { S.set.res.push(right); S.set.right += right; }
+    draw(); toStatus();
+  },
+  next() { S.set.i++; S.moved = null; freshQuiz(); go('practice', S.set.qs[S.set.i]?.concept ?? null); },
+  step(d) { S.lab.at = +d.i; S.lab.miss = false; draw(true); },
+  pick(d) { S.lab.pick = +d.i; S.lab.miss = false; draw(); $('panel').querySelector('[aria-pressed=true]').focus(); },
+  do() {
+    const b = S.lab, s = L.lab.steps[b.at];
+    b.miss = !!s.choices && b.pick !== s.correct;
+    if (!b.miss) b.done.push(b.at);
+    draw(); toStatus();
+  },
+};
+const refocus = d => $('panel').querySelector(`[data-act="${d.act}"][data-id="${d.id}"]`).focus();
+// After acting, bring the result into view and move on to the next button.
+function toStatus() {
+  const st = [...$('panel').querySelectorAll('[role=status]')].pop(); if (!st) return;
+  let n = st; while (n && !n.matches('button,.row')) n = n.nextElementSibling;
+  (n?.matches('.row') ? n.querySelector('button') : n)?.focus({ preventScroll: true });
+  (n || st).scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) acts[b.dataset.act](b.dataset); });
+document.addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = S.lab, city = $('city').value.trim(), call = ++liveCall;
+  if (!city) return;
+  b.city = city; b.live = { state: 'loading' }; S.moved = null; drawPanel();
+  try { const r = await L.liveWeather(city); if (call !== liveCall) return; b.live = r.found ? { state: 'ok', r } : { state: 'none' }; }
+  catch (err) { if (call !== liveCall) return; b.live = { state: 'error', msg: err.message }; }
+  if (b.live.state === 'ok' && !b.done.includes(6)) { b.done.push(6); record({ c: L.lab.concept, known: true }); }
+  if (S.view !== 'lab') return drawMap();
+  draw(); if (b.at === 6) $('panel').querySelector('.weather,.moved')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+});
+addEventListener('resize', drawMap);
+draw();
+</script>
+</html>

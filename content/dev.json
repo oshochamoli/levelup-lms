@@ -1,0 +1,1501 @@
+{
+  "role": "dev",
+  "researched": "2026-12-26",
+  "trends": [
+    {
+      "topic": "Coding agents are part of everyday development",
+      "claim": "Most developers who use coding assistants or agents use them daily, and by September 2026 more than 40% of GitHub pull requests started as an agent's first draft.",
+      "sources": [
+        {
+          "title": "The results of the 2026 Developer Survey are here!",
+          "publisher": "Stack Overflow",
+          "url": "https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/",
+          "published": "2026-10-06"
+        },
+        {
+          "title": "Octoverse: Commits, pushes, reach new highs in 2026 as developers build with agents",
+          "publisher": "GitHub",
+          "url": "https://blog.github.com/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+          "published": "2026-10-28"
+        }
+      ]
+    },
+    {
+      "topic": "Review and verification are now the slow part",
+      "claim": "Teams report that writing code got faster, so the pressure moved to reviewing, testing and merging it, which calls for smaller changes, automated checks and clear risk notes.",
+      "sources": [
+        {
+          "title": "When AI writes the code, who reviews it?",
+          "publisher": "Google Cloud",
+          "url": "https://cloud.google.com/transform/when-ai-writes-the-code-who-reviews-it-cto-google-cloud",
+          "published": "2026-04-29"
+        },
+        {
+          "title": "Harness engineering: leveraging Codex in an agent-first world",
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/harness-engineering/",
+          "published": "2026-02-11"
+        }
+      ]
+    },
+    {
+      "topic": "Harness and context engineering",
+      "claim": "Developers are expected to shape what a coding agent reads and what checks its work: short instruction files, docs in the repository, tests and linters.",
+      "sources": [
+        {
+          "title": "Harness engineering: leveraging Codex in an agent-first world",
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/harness-engineering/",
+          "published": "2026-02-11"
+        },
+        {
+          "title": "Harness engineering for coding agent users",
+          "publisher": "martinfowler.com (Birgitta Böckeler)",
+          "url": "https://martinfowler.com/articles/harness-engineering.html",
+          "published": "2026-04-02"
+        }
+      ]
+    },
+    {
+      "topic": "Software supply chain security",
+      "claim": "After package compromises such as the Axios one, teams are told to block install scripts and delay very new releases; npm v12 blocks dependency install scripts by default.",
+      "sources": [
+        {
+          "title": "Supply Chain Compromise Impacts Axios Node Package Manager",
+          "publisher": "CISA",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/04/20/supply-chain-compromise-impacts-axios-node-package-manager",
+          "published": "2026-04-20"
+        },
+        {
+          "title": "npm install-time security and GAT bypass2fa deprecation",
+          "publisher": "GitHub Changelog",
+          "url": "https://blog.github.com/changelog/2026-07-08-npm-install-time-security-and-gat-bypass2fa-deprecation/",
+          "published": "2026-07-08"
+        }
+      ]
+    },
+    {
+      "topic": "Interviews and job posts now expect AI tool use",
+      "claim": "Google announced a pilot interview round where candidates may use an AI assistant, and some job posts ask for daily use of AI coding tools plus judgement about their output.",
+      "sources": [
+        {
+          "title": "Google pilots AI assistants in software engineering interviews (syndicated article)",
+          "publisher": "Moneywise on Yahoo Finance",
+          "url": "https://finance.yahoo.com/sectors/technology/articles/asking-kid-math-test-without-151500986.html",
+          "published": "2026-05-14"
+        },
+        {
+          "title": "Distinguished Software Engineer, AI (job post)",
+          "publisher": "SecurityScorecard",
+          "url": "https://job-boards.greenhouse.io/securityscorecard/jobs/8324966",
+          "published": "2026-10-26"
+        },
+        {
+          "title": "Applied AI Engineer (job post)",
+          "publisher": "Talkdesk",
+          "url": "https://job-boards.greenhouse.io/talkdesk2/jobs/8400416",
+          "published": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "topic": "Building LLM features needs evals",
+      "claim": "Developers building AI features are asked to test model behaviour with repeatable task sets and graders, not only by trying it by hand.",
+      "sources": [
+        {
+          "title": "Demystifying evals for AI agents",
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+          "published": "2026-01-09"
+        },
+        {
+          "title": "Applied AI Engineer (job post)",
+          "publisher": "Talkdesk",
+          "url": "https://job-boards.greenhouse.io/talkdesk2/jobs/8400416",
+          "published": "2026-12-01"
+        },
+        {
+          "title": "Distinguished Software Engineer, AI (job post)",
+          "publisher": "SecurityScorecard",
+          "url": "https://job-boards.greenhouse.io/securityscorecard/jobs/8324966",
+          "published": "2026-10-26"
+        }
+      ]
+    },
+    {
+      "topic": "MCP as a common way to connect agents to tools",
+      "claim": "The July 2026 version of the Model Context Protocol made servers stateless, and platform vendors added support, so ordinary web hosting can run them.",
+      "sources": [
+        {
+          "title": "The 2026-07-28 Specification",
+          "publisher": "Model Context Protocol",
+          "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/",
+          "published": "2026-07-28"
+        },
+        {
+          "title": "The next generation of MCP",
+          "publisher": "Cloudflare",
+          "url": "https://blog.cloudflare.com/mcp-v2",
+          "published": "2026-08-06"
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "dev-how-the-web-works",
+      "title": "How the web works",
+      "level": "rookie",
+      "kind": "concept",
+      "summary": "What happens between typing an address and seeing a page.",
+      "minutes": 15,
+      "weight": 4,
+      "needs": [],
+      "trending": false,
+      "sections": [
+        {
+          "h": "Two computers talking",
+          "p": "When you type an address and press Enter, your browser (the client) asks another computer (the server) for something. The server sends back an answer. Almost everything on the web is this pair: a request and a response."
+        },
+        {
+          "h": "Finding the server",
+          "p": "Computers reach each other by number, called an IP address. People prefer names. A system called DNS turns a name such as example.com into an address. Then the browser opens a connection, usually an encrypted one (HTTPS), so others on the network cannot read or change what you send."
+        },
+        {
+          "h": "One page, many requests",
+          "p": "The first response is usually HTML, which describes the content of the page. While reading it, the browser finds more things it needs: CSS for the look, JavaScript for behaviour, images and data. It asks for each one. This is why a page can half work: the text appears, but one image or script is missing."
+        },
+        {
+          "h": "Look for yourself",
+          "code": "curl -i https://example.com\n# The first line is the status. Then headers. Then an empty line. Then the body."
+        },
+        {
+          "h": "When something breaks",
+          "p": "Ask where the chain stopped. Did the name resolve? Did the connection open? What status did the server send? Open the Network tab of your browser developer tools: it lists every request with its status and time. Looking there is faster than guessing."
+        }
+      ],
+      "questions": [
+        {
+          "q": "A page shows its text but has no styling. What is the most likely reason?",
+          "options": [
+            "The domain name did not resolve",
+            "The request for the CSS file failed",
+            "The server is completely down",
+            "The browser cannot read HTML"
+          ],
+          "answer": 1,
+          "why": "The HTML arrived, so the name and server work. A page is built from many requests and one of them can fail alone."
+        },
+        {
+          "q": "Your site works on your laptop at localhost. A friend opens the same localhost address and sees nothing. Why?",
+          "options": [
+            "Your friend needs the same browser",
+            "localhost only works with HTTPS",
+            "The DNS record has not spread yet",
+            "localhost always means the computer the browser is running on"
+          ],
+          "answer": 3,
+          "why": "On the friend's computer, localhost points to their own machine, where your server is not running. You need to deploy it or share a network address."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Overview of HTTP",
+          "publisher": "MDN",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "published": null
+        }
+      ]
+    },
+    {
+      "id": "dev-git-basics",
+      "title": "Git and pull requests",
+      "level": "rookie",
+      "kind": "hard-skill",
+      "summary": "Save your work in steps, try ideas on a branch, and ask for review.",
+      "minutes": 30,
+      "weight": 5,
+      "needs": [],
+      "trending": false,
+      "sections": [
+        {
+          "h": "Why Git",
+          "p": "Git keeps the history of your project. Each saved step is a commit: a picture of your files with a short message. If you break something, you can compare with an earlier commit or go back to it."
+        },
+        {
+          "h": "Branches",
+          "p": "A branch is a small movable name that points to a commit. Creating one costs almost nothing. You keep main in a working state and do each task on its own branch. When the work is ready, you open a pull request: a page that shows your changes so a teammate can read and comment before they join main."
+        },
+        {
+          "h": "The daily loop",
+          "code": "git switch -c add-search      # new branch\ngit status                    # what changed?\ngit diff                      # read your own change\ngit add search.js\ngit commit -m \"Add search by title\"\ngit push -u origin add-search # then open a pull request"
+        },
+        {
+          "h": "Good habits",
+          "p": "Commit small steps, and write what changed and why. Read git diff before each commit: you will find leftover debug lines and files you did not mean to include. Never commit passwords or keys. A later commit that removes them does not erase the history."
+        },
+        {
+          "h": "When two people edit the same line",
+          "p": "Git stops and asks you to choose. This is called a merge conflict. It is normal. Open the file, keep the right text, remove the marker lines, run the program, then commit."
+        }
+      ],
+      "questions": [
+        {
+          "q": "You want to try a risky change without disturbing the working version. What do you do?",
+          "options": [
+            "Create a branch and commit there",
+            "Copy the project folder and rename it",
+            "Comment out the old code and push to main",
+            "Delete the last commit first"
+          ],
+          "answer": 0,
+          "why": "A branch is cheap and leaves main as it was. You can merge it or throw it away."
+        },
+        {
+          "q": "You committed an API key and pushed it. You then delete the line in a new commit. Is the key safe?",
+          "options": [
+            "Yes, the newest version no longer has it",
+            "Yes, if the branch is merged quickly",
+            "No. It is still in history, so replace the key with a new one",
+            "No, but deleting the branch is always enough"
+          ],
+          "answer": 2,
+          "why": "Git keeps old commits, and others may already have copied them. Treat any pushed secret as leaked."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Git Branching - Branches in a Nutshell",
+          "publisher": "Pro Git book",
+          "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+          "published": null
+        }
+      ]
+    },
+    {
+      "id": "dev-programming-basics",
+      "title": "Write a small program",
+      "level": "rookie",
+      "kind": "hard-skill",
+      "summary": "Variables, functions, lists and objects in one language, such as JavaScript or TypeScript.",
+      "minutes": 60,
+      "weight": 5,
+      "needs": [],
+      "trending": false,
+      "sections": [],
+      "questions": [
+        {
+          "q": "The same five lines that calculate tax appear in three places. What is the best next step?",
+          "options": [
+            "Add a comment above each copy",
+            "Put the three copies in separate files",
+            "Move them into one function and call it three times",
+            "Rename the variables in each copy"
+          ],
+          "answer": 2,
+          "why": "With one function, a fix happens once. Comments and new files leave three copies to keep in step."
+        },
+        {
+          "q": "A function receives a price as the text \"20\" and returns \"205\" after adding 5. What should you fix?",
+          "options": [
+            "Convert the input to a number and reject input that is not one",
+            "Add the 5 first and the price second",
+            "Return the result with fewer digits",
+            "Wrap the addition in a loop"
+          ],
+          "answer": 0,
+          "why": "Adding text joins it. Check and convert data where it enters your program."
+        }
+      ],
+      "sources": [
+        {
+          "title": "TypeScript Handbook: The Basics",
+          "publisher": "TypeScript",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/basic-types.html",
+          "published": null
+        },
+        {
+          "title": "What went wrong? Troubleshooting JavaScript",
+          "publisher": "MDN",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_went_wrong",
+          "published": null
+        }
+      ]
+    },
+    {
+      "id": "dev-debugging",
+      "title": "Read errors and debug",
+      "level": "rookie",
+      "kind": "skill",
+      "summary": "Find the real cause of a failure by reading the message and testing one idea at a time.",
+      "minutes": 25,
+      "weight": 5,
+      "needs": [
+        "dev-programming-basics"
+      ],
+      "trending": false,
+      "sections": [],
+      "questions": [
+        {
+          "q": "An error points to line 40, but line 40 looks correct. What now?",
+          "options": [
+            "Rewrite the whole file",
+            "Delete line 40 and see if the error goes",
+            "Restart the computer and try again",
+            "Check the values used on line 40 and where they were set earlier"
+          ],
+          "answer": 3,
+          "why": "The line where a program fails is often not where the mistake began. A bad value can travel."
+        },
+        {
+          "q": "A bug happens only sometimes. What is the most useful first move?",
+          "options": [
+            "Add error hiding around the whole program",
+            "Find steps or input that make it happen every time",
+            "Change several likely things at once",
+            "Wait until a user reports it again"
+          ],
+          "answer": 1,
+          "why": "Without a way to repeat it, you cannot know whether a change fixed it."
+        }
+      ],
+      "sources": [
+        {
+          "title": "What went wrong? Troubleshooting JavaScript",
+          "publisher": "MDN",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_went_wrong",
+          "published": null
+        }
+      ]
+    },
+    {
+      "id": "dev-ai-assistant",
+      "title": "Work with an AI coding assistant",
+      "level": "rookie",
+      "kind": "skill",
+      "summary": "Ask for small changes, read what comes back, and prove it works.",
+      "minutes": 20,
+      "weight": 4,
+      "needs": [
+        "dev-programming-basics",
+        "dev-git-basics"
+      ],
+      "trending": true,
+      "sections": [],
+      "questions": [
+        {
+          "q": "An assistant gives you code that uses a library function you have never seen. What should you do first?",
+          "options": [
+            "Trust it if the code looks tidy",
+            "Check the official documentation and run it on a small example",
+            "Ask the assistant whether it is sure",
+            "Ship it and watch for complaints"
+          ],
+          "answer": 1,
+          "why": "Assistants can invent names or use old ones. The documentation and a real run are evidence; confidence is not."
+        },
+        {
+          "q": "Which request is likely to give the most useful result?",
+          "options": [
+            "Make my app better",
+            "Fix all the bugs",
+            "Rewrite everything in a modern style",
+            "Add a check for an empty title in createBook, and add one test for it"
+          ],
+          "answer": 3,
+          "why": "A small, clear goal can be read and tested. A vague one gives a large change you cannot judge."
+        }
+      ],
+      "sources": [
+        {
+          "title": "The results of the 2026 Developer Survey are here!",
+          "publisher": "Stack Overflow",
+          "url": "https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/",
+          "published": "2026-10-06"
+        },
+        {
+          "title": "2026 Developer Survey: AI",
+          "publisher": "Stack Overflow",
+          "url": "https://survey.stackoverflow.co/2026/ai",
+          "published": null
+        },
+        {
+          "title": "Google pilots AI assistants in software engineering interviews (syndicated article)",
+          "publisher": "Moneywise on Yahoo Finance",
+          "url": "https://finance.yahoo.com/sectors/technology/articles/asking-kid-math-test-without-151500986.html",
+          "published": "2026-05-14"
+        }
+      ]
+    },
+    {
+      "id": "dev-http-apis",
+      "title": "HTTP requests and responses",
+      "level": "beginner",
+      "kind": "concept",
+      "summary": "Methods, status codes, headers and bodies, and what each tells you.",
+      "minutes": 25,
+      "weight": 5,
+      "needs": [
+        "dev-how-the-web-works"
+      ],
+      "trending": false,
+      "sections": [
+        {
+          "h": "A request has four parts",
+          "p": "A method says what you want to do. A path says which thing. Headers carry extra facts, such as the type of data or who you are. Some requests also have a body, which is the data you send."
+        },
+        {
+          "h": "A request and its response",
+          "code": "POST /orders HTTP/1.1\nHost: shop.example\nContent-Type: application/json\n\n{\"amount\": 500}\n\nHTTP/1.1 201 Created\nContent-Type: application/json\n\n{\"id\": 1, \"amount\": 500}"
+        },
+        {
+          "h": "Methods",
+          "p": "GET reads. POST usually creates or starts something. PUT replaces, PATCH changes part, DELETE removes. A GET should not change data, because browsers and tools may repeat it."
+        },
+        {
+          "h": "Status codes",
+          "p": "Read the first digit. 2xx means it worked. 3xx means look somewhere else. 4xx means your request has a problem: 400 bad input, 401 not logged in, 403 not allowed, 404 not found, 429 too many. 5xx means the server failed. This tells you who has to change something."
+        },
+        {
+          "h": "No memory",
+          "p": "HTTP does not remember earlier requests. To stay logged in, the client sends a cookie or token every time. When you debug, look at the exact request that was sent, not the one you meant to send."
+        }
+      ],
+      "questions": [
+        {
+          "q": "An API replies 401. What should you check first?",
+          "options": [
+            "Whether you sent valid login details or a token",
+            "Whether the server has crashed",
+            "Whether the address has a spelling mistake",
+            "Whether you are sending too many requests"
+          ],
+          "answer": 0,
+          "why": "401 means the server does not know who you are. A missing page is 404, too many requests is 429, and a server failure is 5xx."
+        },
+        {
+          "q": "Your app sends a request to create an order and gets 500. Why not simply send it again at once?",
+          "options": [
+            "A 500 means the request body was wrong",
+            "Browsers block a second POST",
+            "The order may already have been created before the failure",
+            "The server will always answer 429 next"
+          ],
+          "answer": 2,
+          "why": "A server error does not tell you how far the work went. Retrying a create needs protection against doing it twice."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Overview of HTTP",
+          "publisher": "MDN",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+          "published": null
+        },
+        {
+          "title": "HTTP response status codes",
+          "publisher": "MDN",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+          "published": null
+        }
+      ]
+    },
+    {
+      "id": "dev-call-an-api",
+      "title": "Call an API end to end",
+      "level": "beginner",
+      "kind": "hard-skill",
+      "summary": "Send a request, check the reply, handle failure and show the result.",
+      "minutes": 45,
+      "weight": 5,
+      "needs": [
+        "dev-http-apis",
+        "dev-debugging"
+      ],
+      "trending": false,
+      "sections": [
+        {
+          "h": "The full path",
+          "p": "An integration is more than one successful request. It is: read the documentation, send a request, check the status, read the data you need, handle what goes wrong, and show something useful to a person."
+        },
+        {
+          "h": "fetch does not fail on 404",
+          "p": "In JavaScript, fetch only fails by itself when no reply arrives, for example when the network is down or you cancel. A 404 or 500 counts as a reply. Check response.ok."
+        },
+        {
+          "h": "A careful call",
+          "code": "async function getRelease(repo) {\n  const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {\n    signal: AbortSignal.timeout(5000),\n  })\n  if (!res.ok) throw new Error(`GitHub replied ${res.status}`)\n  return res.json()\n}"
+        },
+        {
+          "h": "Plan for bad days",
+          "p": "Set a time limit, or one slow service can freeze your page. Expect missing fields. Respect the rate limit: many APIs tell you in headers how many requests remain. Keep secret keys on your server, never in browser code."
+        },
+        {
+          "h": "Keep the outside world at the edge",
+          "p": "Put all calls to one service in one file. Turn its reply into your own small shape, with only the fields you use. If the service changes, you edit one place. You can also replace it with a fake during tests, so failures are easy to practise. Try the lab that goes with this lesson."
+        }
+      ],
+      "questions": [
+        {
+          "q": "A fetch call gets a 404 reply. What happens in JavaScript?",
+          "options": [
+            "The promise is rejected automatically",
+            "fetch tries the request again",
+            "The promise succeeds, and response.ok is false",
+            "response.json() returns null"
+          ],
+          "answer": 2,
+          "why": "fetch rejects for network problems or when you cancel it. You must check the status yourself."
+        },
+        {
+          "q": "Your page calls a paid API with a secret key. Where should the call be made?",
+          "options": [
+            "On your server, which keeps the key",
+            "In browser code, with the key hidden in a variable",
+            "In browser code, with the key in a separate script file",
+            "In the URL, so it is easy to change"
+          ],
+          "answer": 0,
+          "why": "Anything sent to a browser can be read by its user."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Using the Fetch API",
+          "publisher": "MDN",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+          "published": null
+        },
+        {
+          "title": "HTTP response status codes",
+          "publisher": "MDN",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+          "published": null
+        }
+      ]
+    },
+    {
+      "id": "dev-sql-data",
+      "title": "Data modelling and SQL",
+      "level": "beginner",
+      "kind": "hard-skill",
+      "summary": "Put data in tables, connect them, and ask questions with SQL.",
+      "minutes": 60,
+      "weight": 5,
+      "needs": [
+        "dev-programming-basics"
+      ],
+      "trending": false,
+      "sections": [],
+      "questions": [
+        {
+          "q": "Each order belongs to one customer. How should you store this?",
+          "options": [
+            "Copy the customer name and address into every order only",
+            "One customer column per order in the customers table",
+            "A single text field listing all orders",
+            "An orders table with a customer_id that references customers"
+          ],
+          "answer": 3,
+          "why": "A reference keeps customer facts in one place, and the database can refuse an order for a customer who does not exist."
+        },
+        {
+          "q": "A search box value is put into SQL by joining strings. What is the main fix?",
+          "options": [
+            "Limit the box to 20 characters",
+            "Pass the value as a query parameter",
+            "Check the value only in the browser",
+            "Put quotes around the value"
+          ],
+          "answer": 1,
+          "why": "Parameters keep data separate from the command, which stops SQL injection. Browser checks can be skipped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Foreign Keys (tutorial)",
+          "publisher": "PostgreSQL documentation",
+          "url": "https://www.postgresql.org/docs/current/tutorial-fk.html",
+          "published": null
+        },
+        {
+          "title": "The results of the 2026 Developer Survey are here!",
+          "publisher": "Stack Overflow",
+          "url": "https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/",
+          "published": "2026-10-06"
+        }
+      ]
+    },
+    {
+      "id": "dev-testing",
+      "title": "Automated tests",
+      "level": "beginner",
+      "kind": "skill",
+      "summary": "Write checks that run by themselves and fail when behaviour breaks.",
+      "minutes": 35,
+      "weight": 5,
+      "needs": [
+        "dev-programming-basics",
+        "dev-debugging"
+      ],
+      "trending": false,
+      "sections": [],
+      "questions": [
+        {
+          "q": "A test passes even after you delete the function body. What does this tell you?",
+          "options": [
+            "The function was not needed",
+            "The test does not really check the behaviour",
+            "The test runner is broken",
+            "The test is fast, so it is good"
+          ],
+          "answer": 1,
+          "why": "A useful test fails when the code is wrong. Try breaking the code to see it fail."
+        },
+        {
+          "q": "You need to check a discount rule with 30 input cases. Which test is the best choice?",
+          "options": [
+            "A browser test that clicks through checkout 30 times",
+            "A manual check before each release",
+            "A test against the live shop",
+            "A small test that calls the rule directly"
+          ],
+          "answer": 3,
+          "why": "Small tests are fast and give the same result each time. Use a few larger tests to check that the parts connect."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Software Engineering at Google, chapter 11: Testing Overview",
+          "publisher": "Google / O'Reilly",
+          "url": "https://abseil.io/resources/swe-book/html/ch11.html",
+          "published": null
+        }
+      ]
+    },
+    {
+      "id": "dev-web-security",
+      "title": "Web security basics",
+      "level": "beginner",
+      "kind": "concept",
+      "summary": "Check who is asking and never trust input.",
+      "minutes": 35,
+      "weight": 5,
+      "needs": [
+        "dev-http-apis"
+      ],
+      "trending": false,
+      "sections": [],
+      "questions": [
+        {
+          "q": "The page /invoices/17 shows an invoice. A logged-in user changes 17 to 18 and sees another person's invoice. What is missing?",
+          "options": [
+            "A server check that this user owns this invoice",
+            "A longer password rule",
+            "Hiding the invoice number in the page",
+            "HTTPS on that page"
+          ],
+          "answer": 0,
+          "why": "Being logged in is not the same as being allowed. The check must run on the server for every request."
+        },
+        {
+          "q": "How should a server store user passwords?",
+          "options": [
+            "Encrypted with a key kept beside the database",
+            "As plain text in a private table",
+            "As salted hashes made by a slow password hashing function",
+            "As a fast checksum of the password"
+          ],
+          "answer": 2,
+          "why": "A slow, salted hash makes stolen data much harder to turn back into passwords."
+        }
+      ],
+      "sources": [
+        {
+          "title": "OWASP Top 10:2025",
+          "publisher": "OWASP",
+          "url": "https://top10.owasp.org/2025",
+          "published": null
+        }
+      ]
+    },
+    {
+      "id": "dev-indexes",
+      "title": "Database indexes and query plans",
+      "level": "intermediate",
+      "kind": "hard-skill",
+      "summary": "Find out why a query is slow and fix it with the right index.",
+      "minutes": 40,
+      "weight": 4,
+      "needs": [
+        "dev-sql-data"
+      ],
+      "trending": false,
+      "sections": [],
+      "questions": [
+        {
+          "q": "A query is slow on a large table. What should you do before adding an index?",
+          "options": [
+            "Add an index to every column",
+            "Move the table to another database",
+            "Read the query plan to see how the database runs it",
+            "Cache the whole table in memory"
+          ],
+          "answer": 2,
+          "why": "The plan shows whether the database reads every row. Indexes cost space and slow writes, so add the one you need."
+        },
+        {
+          "q": "A table has a status column where 98% of rows are \"done\". Which query gains most from an index on status?",
+          "options": [
+            "Finding the rows with status \"failed\"",
+            "Finding the rows with status \"done\"",
+            "Counting all rows in the table",
+            "Reading every row for a backup"
+          ],
+          "answer": 0,
+          "why": "An index helps when it lets the database skip most rows."
+        }
+      ],
+      "sources": [
+        {
+          "title": "EXPLAIN QUERY PLAN",
+          "publisher": "SQLite",
+          "url": "https://sqlite.org/eqp.html",
+          "published": null
+        },
+        {
+          "title": "Multicolumn Indexes",
+          "publisher": "PostgreSQL documentation",
+          "url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html",
+          "published": null
+        }
+      ]
+    },
+    {
+      "id": "dev-retries-idempotency",
+      "title": "Retries and idempotency",
+      "level": "intermediate",
+      "kind": "strategy",
+      "summary": "Try again after a failure without doing the work twice.",
+      "minutes": 35,
+      "weight": 5,
+      "needs": [
+        "dev-call-an-api",
+        "dev-sql-data"
+      ],
+      "trending": false,
+      "sections": [
+        {
+          "h": "The unclear failure",
+          "p": "You ask a service to create a payment. The connection drops before the answer arrives. Did it happen? You cannot know. Giving up may lose the sale. Sending again may charge twice."
+        },
+        {
+          "h": "The idea",
+          "p": "An action is idempotent when doing it twice has the same effect as doing it once. Reading is usually like this. Creating is not. To make it so, the client sends a unique key with the request. The server saves the key with the result. When the same key returns, it sends the saved result and does no new work."
+        },
+        {
+          "h": "One key for all attempts",
+          "code": "const key = crypto.randomUUID()   // once per purchase\nfor (let attempt = 1; attempt <= 4; attempt++) {\n  try { return await pay(order, { key }) }\n  catch (err) { await sleep(Math.random() * 200 * 2 ** attempt) }\n}"
+        },
+        {
+          "h": "Server details that matter",
+          "p": "Save the work and the key in one database transaction, so one cannot exist without the other. Refuse a key that comes back with different data. Decide how long you keep keys."
+        },
+        {
+          "h": "Retry politely",
+          "p": "Retry only failures that can pass, such as timeouts or a busy server, not bad input. Wait longer each time and add randomness, so thousands of clients do not return at the same moment. Set a maximum. Too many retries can keep a sick service down."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Where should the client create an idempotency key for a payment?",
+          "options": [
+            "Inside the retry loop, for each attempt",
+            "Once for each user account",
+            "Only after the first attempt fails",
+            "Once for the purchase, before the first attempt"
+          ],
+          "answer": 3,
+          "why": "All attempts at one purchase must share a key. A new key each time looks like a new purchase."
+        },
+        {
+          "q": "Three layers of a system each try up to 4 times. The database is failing. What is the worst case for one user action?",
+          "options": [
+            "4 attempts reach the database",
+            "64 attempts reach the database",
+            "12 attempts reach the database",
+            "16 attempts reach the database"
+          ],
+          "answer": 1,
+          "why": "Retries multiply: 4 × 4 × 4. Retry at one layer and limit the total."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Idempotent requests",
+          "publisher": "Stripe API reference",
+          "url": "https://docs.stripe.com/api/idempotent_requests",
+          "published": null
+        },
+        {
+          "title": "Addressing Cascading Failures (Site Reliability Engineering)",
+          "publisher": "Google",
+          "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+          "published": null
+        }
+      ]
+    },
+    {
+      "id": "dev-code-review",
+      "title": "Review code, human or AI",
+      "level": "intermediate",
+      "kind": "skill",
+      "summary": "Read a change for correctness, design and risk before it reaches main.",
+      "minutes": 35,
+      "weight": 5,
+      "needs": [
+        "dev-git-basics",
+        "dev-testing"
+      ],
+      "trending": true,
+      "sections": [
+        {
+          "h": "What review is for",
+          "p": "A review asks whether the change should become part of the product. Writing code has become quicker with AI tools, so more time now goes into checking it. Your judgement is the scarce part."
+        },
+        {
+          "h": "Read in this order",
+          "p": "First, the description: what problem is this solving? Second, the tests: do they describe the right behaviour? Third, the design: does this belong here? Then the details: edge cases, errors, names, and anything that touches money, login or private data."
+        },
+        {
+          "h": "Traps in generated code",
+          "p": "It often looks neat and confident. Watch for a function or setting that does not exist, a check that was removed to make a test pass, errors that are caught and ignored, new dependencies nobody asked for, and a second copy of logic the project already has."
+        },
+        {
+          "h": "Ask of every change",
+          "code": "What happens with empty input?\nWhat happens if this call fails halfway?\nWho is allowed to do this?\nWould a test fail if this line were wrong?"
+        },
+        {
+          "h": "Let machines do the boring part",
+          "p": "Formatting, types and tests should run automatically before a person looks. Then you spend attention on meaning. Be kind and specific: say what could go wrong and suggest a fix. Mark small preferences as optional."
+        }
+      ],
+      "questions": [
+        {
+          "q": "A pull request changes 40 files: a new feature mixed with renaming and formatting. What is the best response?",
+          "options": [
+            "Approve it because the tests pass",
+            "Ask for it to be split so the behaviour change can be read alone",
+            "Review only the first ten files",
+            "Comment on every formatting choice"
+          ],
+          "answer": 1,
+          "why": "Mixed, large changes hide real problems. Smaller ones can be understood."
+        },
+        {
+          "q": "An agent wrote both the code and its tests, and all tests pass. What does that prove?",
+          "options": [
+            "That the requirement is met",
+            "That there are no security holes",
+            "That no human review is needed",
+            "Only that the code and tests agree with each other"
+          ],
+          "answer": 3,
+          "why": "Both can share one wrong assumption. Check the tests against the requirement yourself."
+        }
+      ],
+      "sources": [
+        {
+          "title": "When AI writes the code, who reviews it?",
+          "publisher": "Google Cloud",
+          "url": "https://cloud.google.com/transform/when-ai-writes-the-code-who-reviews-it-cto-google-cloud",
+          "published": "2026-04-29"
+        },
+        {
+          "title": "Harness engineering: leveraging Codex in an agent-first world",
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/harness-engineering/",
+          "published": "2026-02-11"
+        },
+        {
+          "title": "What to look for in a code review",
+          "publisher": "Google Engineering Practices",
+          "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+          "published": null
+        }
+      ]
+    },
+    {
+      "id": "dev-supply-chain",
+      "title": "Dependency and supply chain safety",
+      "level": "intermediate",
+      "kind": "skill",
+      "summary": "Know what you install, lock versions and limit what a bad package can do.",
+      "minutes": 25,
+      "weight": 4,
+      "needs": [
+        "dev-git-basics",
+        "dev-web-security"
+      ],
+      "trending": true,
+      "sections": [],
+      "questions": [
+        {
+          "q": "A package you use published a new version one hour ago. It is not an urgent security fix. What is a sensible policy?",
+          "options": [
+            "Wait some days before installing very new releases",
+            "Install at once to stay current",
+            "Remove the lockfile so the newest is always used",
+            "Copy the package code into your repository by hand"
+          ],
+          "answer": 0,
+          "why": "Harmful releases are often found and removed quickly. A short delay avoids many of them."
+        },
+        {
+          "q": "A harmful package ran on your build server during install. What must you do besides removing it?",
+          "options": [
+            "Only run the build again",
+            "Rename the repository",
+            "Replace every secret that build could read",
+            "Only clear the package cache"
+          ],
+          "answer": 2,
+          "why": "The secrets may already be copied. Removing the package does not take them back."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Supply Chain Compromise Impacts Axios Node Package Manager",
+          "publisher": "CISA",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/04/20/supply-chain-compromise-impacts-axios-node-package-manager",
+          "published": "2026-04-20"
+        },
+        {
+          "title": "npm install-time security and GAT bypass2fa deprecation",
+          "publisher": "GitHub Changelog",
+          "url": "https://blog.github.com/changelog/2026-07-08-npm-install-time-security-and-gat-bypass2fa-deprecation/",
+          "published": "2026-07-08"
+        },
+        {
+          "title": "OWASP Top 10:2025",
+          "publisher": "OWASP",
+          "url": "https://top10.owasp.org/2025",
+          "published": null
+        }
+      ]
+    },
+    {
+      "id": "dev-ci-cd",
+      "title": "Automate tests and deployment",
+      "level": "intermediate",
+      "kind": "hard-skill",
+      "summary": "Run checks on every change and release the same way each time.",
+      "minutes": 45,
+      "weight": 4,
+      "needs": [
+        "dev-git-basics",
+        "dev-testing"
+      ],
+      "trending": false,
+      "sections": [],
+      "questions": [
+        {
+          "q": "Tests pass on your laptop but fail in the automated pipeline. What is the best approach?",
+          "options": [
+            "Turn off the failing tests",
+            "Run the pipeline again until it passes",
+            "Find what differs, such as versions, settings or missing files",
+            "Deploy from your laptop instead"
+          ],
+          "answer": 2,
+          "why": "The clean machine often shows a hidden dependency on your own setup."
+        },
+        {
+          "q": "A release causes errors for users. What is most valuable to have ready?",
+          "options": [
+            "A tested way to return to the previous version quickly",
+            "A long meeting before the next release",
+            "Manual file editing on the server",
+            "A rule against releasing on any day but one"
+          ],
+          "answer": 0,
+          "why": "Restore service first, then look for the cause."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Understanding GitHub Actions",
+          "publisher": "GitHub Docs",
+          "url": "https://docs.github.com/en/actions/get-started/understand-github-actions",
+          "published": null
+        }
+      ]
+    },
+    {
+      "id": "dev-system-design",
+      "title": "System design trade-offs",
+      "level": "advanced",
+      "kind": "framework",
+      "summary": "Turn a vague need into a design, and say what each choice costs.",
+      "minutes": 60,
+      "weight": 5,
+      "needs": [
+        "dev-indexes",
+        "dev-retries-idempotency"
+      ],
+      "trending": false,
+      "sections": [
+        {
+          "h": "Start with the need",
+          "p": "Before drawing boxes, ask: who uses this, what are the two or three main actions, how many requests and how much data, how fast must it be, and what would hurt most if it failed? Write rough numbers. A design for a hundred users is different from one for ten million."
+        },
+        {
+          "h": "Draw the simplest thing",
+          "p": "Begin with a client, one server and one database. Walk one request through it. Say what gets saved where. Add a part only when you can name the problem it solves."
+        },
+        {
+          "h": "Common parts and their price",
+          "p": "A cache makes reads faster but can show old data. A queue lets slow work happen later, but the user does not get the result at once, and a message may arrive twice. More servers add capacity, but they cannot keep private memory about users. Copies of a database add safety, and may lag behind."
+        },
+        {
+          "h": "A sentence worth practising",
+          "code": "I choose ___ because we need ___.\nThe cost is ___.\nI would change my mind if ___."
+        },
+        {
+          "h": "Plan for failure",
+          "p": "For every arrow, ask what happens if it is slow or gone. Set timeouts, limit retries, and decide what the user sees. Then name what you would measure, so you learn whether the design works. Interviews often test this way of thinking more than one correct picture."
+        }
+      ],
+      "questions": [
+        {
+          "q": "You are asked to design a photo sharing service. What should you do first?",
+          "options": [
+            "Choose a database",
+            "Draw many microservices",
+            "Pick a cloud provider",
+            "Ask who uses it, how much, and what must never fail"
+          ],
+          "answer": 3,
+          "why": "The needs and the size decide the design. Choosing tools first is guessing."
+        },
+        {
+          "q": "You add a cache for product prices. What new problem must you decide about?",
+          "options": [
+            "Which colour the price is shown in",
+            "How old a price may be before it is wrong",
+            "Whether HTTP has status codes",
+            "How to name the database columns"
+          ],
+          "answer": 1,
+          "why": "A cache is a second copy. You trade speed for the chance of stale data."
+        }
+      ],
+      "sources": [
+        {
+          "title": "AWS Well-Architected Framework",
+          "publisher": "AWS",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+          "published": null
+        },
+        {
+          "title": "Addressing Cascading Failures (Site Reliability Engineering)",
+          "publisher": "Google",
+          "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+          "published": null
+        },
+        {
+          "title": "Distinguished Software Engineer, AI (job post)",
+          "publisher": "SecurityScorecard",
+          "url": "https://job-boards.greenhouse.io/securityscorecard/jobs/8324966",
+          "published": "2026-10-26"
+        }
+      ]
+    },
+    {
+      "id": "dev-observability",
+      "title": "Reliability and observability",
+      "level": "advanced",
+      "kind": "concept",
+      "summary": "Decide what \"working\" means and see quickly when it is not.",
+      "minutes": 40,
+      "weight": 4,
+      "needs": [
+        "dev-ci-cd",
+        "dev-system-design"
+      ],
+      "trending": false,
+      "sections": [],
+      "questions": [
+        {
+          "q": "Average response time is 80 ms, yet some users complain of long waits. What should you look at?",
+          "options": [
+            "The average over a longer period",
+            "The slowest percentiles, such as the 99th",
+            "The number of servers",
+            "The total size of the code"
+          ],
+          "answer": 1,
+          "why": "An average can hide a slow minority. Percentiles show it."
+        },
+        {
+          "q": "Which alert should wake someone at night?",
+          "options": [
+            "One server uses 70% of its CPU",
+            "A single request returned 500",
+            "Disk use grew by 1% today",
+            "Many users cannot complete checkout"
+          ],
+          "answer": 3,
+          "why": "Page people for harm to users that needs action now. Other signals can wait on a dashboard."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Service Level Objectives (Site Reliability Engineering)",
+          "publisher": "Google",
+          "url": "https://sre.google/sre-book/service-level-objectives/",
+          "published": null
+        },
+        {
+          "title": "Monitoring Distributed Systems (Site Reliability Engineering)",
+          "publisher": "Google",
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+          "published": null
+        }
+      ]
+    },
+    {
+      "id": "dev-harness-engineering",
+      "title": "Context and harness engineering",
+      "level": "advanced",
+      "kind": "strategy",
+      "summary": "Set up instructions, docs and automatic checks so coding agents do good work.",
+      "minutes": 40,
+      "weight": 4,
+      "needs": [
+        "dev-code-review",
+        "dev-ci-cd",
+        "dev-ai-assistant"
+      ],
+      "trending": true,
+      "sections": [
+        {
+          "h": "Two ideas",
+          "p": "Context is what the model can see while it works: your request, files, tool results. A harness is what you build around a coding agent to guide it and to check it. Good results depend on both, not only on the model."
+        },
+        {
+          "h": "Give a map",
+          "p": "A very long instruction file uses space the task needs, and rules get lost. Keep a short file that says how to build and test, what must never happen, and where to read more. Keep the details in documents inside the repository."
+        },
+        {
+          "h": "A short instruction file",
+          "code": "# AGENTS.md\n- Run tests: node --test\n- Never edit files in migrations/ that are already released\n- API rules: see docs/api.md\n- Data model: see docs/data.md"
+        },
+        {
+          "h": "Guides and sensors",
+          "p": "A guide steers before the work: instructions, examples, clear module boundaries. A sensor observes after it: types, linters, tests, a review by another model. Cheap and exact checks should run first and often. Make their error messages say how to fix the problem."
+        },
+        {
+          "h": "Improve the system",
+          "p": "When an agent makes the same mistake twice, do not only correct the output. Ask what was missing: a fact, a tool or a check. Add it. People still decide what to build, and tests of behaviour still need human judgement."
+        }
+      ],
+      "questions": [
+        {
+          "q": "An agent keeps putting database calls in the user interface code. What is the strongest fix?",
+          "options": [
+            "An automatic check that fails on this and explains where the code should go",
+            "Repeating the warning in capital letters in each prompt",
+            "A much longer instruction file with every rule",
+            "Reviewing more slowly"
+          ],
+          "answer": 0,
+          "why": "A check runs every time and gives feedback the agent can act on. Text rules are easier to miss."
+        },
+        {
+          "q": "A team decision was made in a chat meeting. The agent keeps ignoring it. Why?",
+          "options": [
+            "The model is too small",
+            "Agents refuse team decisions",
+            "The agent cannot use what is not in the context or files it can read",
+            "The test suite is too fast"
+          ],
+          "answer": 2,
+          "why": "Write decisions into the repository, near the code they affect."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Harness engineering: leveraging Codex in an agent-first world",
+          "publisher": "OpenAI",
+          "url": "https://openai.com/index/harness-engineering/",
+          "published": "2026-02-11"
+        },
+        {
+          "title": "Harness engineering for coding agent users",
+          "publisher": "martinfowler.com (Birgitta Böckeler)",
+          "url": "https://martinfowler.com/articles/harness-engineering.html",
+          "published": "2026-04-02"
+        },
+        {
+          "title": "Effective context engineering for AI agents",
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+          "published": "2025-09-29"
+        }
+      ]
+    },
+    {
+      "id": "dev-llm-evals",
+      "title": "Build and evaluate an LLM feature",
+      "level": "advanced",
+      "kind": "hard-skill",
+      "summary": "Add a model to a product and measure whether its answers are good enough.",
+      "minutes": 60,
+      "weight": 4,
+      "needs": [
+        "dev-call-an-api",
+        "dev-testing",
+        "dev-system-design"
+      ],
+      "trending": true,
+      "sections": [],
+      "questions": [
+        {
+          "q": "You changed a prompt and the three examples you tried look better. What should you do before release?",
+          "options": [
+            "Release, since three of three improved",
+            "Ask the model to rate its own prompt",
+            "Run a saved set of cases, including ones that worked before",
+            "Try the same three examples again"
+          ],
+          "answer": 2,
+          "why": "A fix for some inputs can break others. A saved set shows both."
+        },
+        {
+          "q": "An agent says \"Your flight is booked\". What should the test check?",
+          "options": [
+            "That a booking record exists with the right details",
+            "That the reply sounds confident",
+            "That the agent used tools in one fixed order",
+            "That the reply contains the word booked"
+          ],
+          "answer": 0,
+          "why": "Grade the real outcome. What the model says can differ from what happened."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Demystifying evals for AI agents",
+          "publisher": "Anthropic",
+          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+          "published": "2026-01-09"
+        },
+        {
+          "title": "Applied AI Engineer (job post)",
+          "publisher": "Talkdesk",
+          "url": "https://job-boards.greenhouse.io/talkdesk2/jobs/8400416",
+          "published": "2026-12-01"
+        },
+        {
+          "title": "Distinguished Software Engineer, AI (job post)",
+          "publisher": "SecurityScorecard",
+          "url": "https://job-boards.greenhouse.io/securityscorecard/jobs/8324966",
+          "published": "2026-10-26"
+        }
+      ]
+    },
+    {
+      "id": "dev-mcp-tools",
+      "title": "Give agents tools with MCP",
+      "level": "advanced",
+      "kind": "hard-skill",
+      "summary": "Expose your own data or actions to AI applications in a safe, standard way.",
+      "minutes": 60,
+      "weight": 3,
+      "needs": [
+        "dev-call-an-api",
+        "dev-web-security",
+        "dev-system-design"
+      ],
+      "trending": true,
+      "sections": [],
+      "questions": [
+        {
+          "q": "Your tool can delete customer records. Which design is safest?",
+          "options": [
+            "Tell the model in the description to be careful",
+            "Give it an unclear name so it is rarely used",
+            "Allow it for any caller who knows the address",
+            "Check permissions on the server and ask a person to confirm deletion"
+          ],
+          "answer": 3,
+          "why": "A model can be wrong or be tricked by text it reads. Enforce limits in code."
+        },
+        {
+          "q": "An agent must make five calls to collect facts about one customer, and often gets lost. What would help?",
+          "options": [
+            "Twenty smaller tools",
+            "One tool that returns the useful customer facts together",
+            "Returning every database column",
+            "A longer name for each tool"
+          ],
+          "answer": 1,
+          "why": "Tools shaped around the task use less context and leave less room for error."
+        }
+      ],
+      "sources": [
+        {
+          "title": "What is the Model Context Protocol (MCP)?",
+          "publisher": "Model Context Protocol",
+          "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+          "published": null
+        },
+        {
+          "title": "The 2026-07-28 Specification",
+          "publisher": "Model Context Protocol",
+          "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/",
+          "published": "2026-07-28"
+        },
+        {
+          "title": "The next generation of MCP",
+          "publisher": "Cloudflare",
+          "url": "https://blog.cloudflare.com/mcp-v2",
+          "published": "2026-08-06"
+        }
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "dev-lab-release-watcher",
+      "concept": "dev-call-an-api",
+      "title": "Integrate the GitHub API, end to end",
+      "minutes": 45,
+      "outcome": "A local web page that shows the latest release of any public GitHub repository, with errors handled and results cached. No account or key.",
+      "steps": [
+        {
+          "t": "Set up and check Node",
+          "do": "Make an empty folder, go into it, and check your Node version. You need Node 18 or newer. Run all later commands in this folder.",
+          "code": "mkdir release-watcher && cd release-watcher\nnode -v",
+          "expect": "v24.14.1 (any 18+ is fine)",
+          "check": "A version number of 18 or higher is printed."
+        },
+        {
+          "t": "Look at the raw API",
+          "do": "Ask GitHub for the latest release of Node.js. Without a key you get 60 requests an hour, counted by IP address, so others on your network share them.",
+          "code": "curl -i -s https://api.github.com/repos/nodejs/node/releases/latest | grep -iE '^(HTTP|content-type|x-ratelimit-(limit|remaining))'\ncurl -s https://api.github.com/repos/nodejs/node/releases/latest",
+          "expect": "HTTP/2 200\ncontent-type: application/json; charset=utf-8\nx-ratelimit-limit: 60\nx-ratelimit-remaining: 49\n\nThe second command prints a very long JSON reply that includes \"tag_name\":\"v27.0.0-alpha.0.5.0\" and \"published_at\":\"2026-12-23T15:34:14Z\". Your release and remaining count will differ.",
+          "check": "Find the tag name in the reply."
+        },
+        {
+          "t": "Call it from code",
+          "do": "Save this as hello.mjs and run: node hello.mjs",
+          "code": "// file: hello.mjs\nconst res = await fetch('https://api.github.com/repos/nodejs/node/releases/latest')\nconsole.log(res.status, res.headers.get('content-type'))\nconsole.log('requests left this hour:', res.headers.get('x-ratelimit-remaining'))\nconst data = await res.json()\nconsole.log(data.tag_name, data.published_at)",
+          "expect": "200 application/json; charset=utf-8\nrequests left this hour: 47\nv27.0.0-alpha.0.5.0 2026-12-23T15:34:14Z",
+          "check": "You see status 200, a tag and a date."
+        },
+        {
+          "t": "Handle what can go wrong",
+          "do": "Put the API call in its own file, github.mjs. It checks the repo name, sets a time limit, turns GitHub replies into clear errors and keeps only four fields. Save try.mjs too and run: node try.mjs",
+          "code": "// file: github.mjs\nconst BASE = process.env.API_BASE ?? 'https://api.github.com'\n\nexport class ApiError extends Error {\n  constructor(status, message) { super(message); this.status = status }\n}\n\nexport async function latestRelease(repo) {\n  if (!/^[\\w-]+\\/[\\w.-]+$/.test(repo) || /\\/\\.\\.?$/.test(repo)) throw new ApiError(400, 'Write the repo as owner/name')\n\n  let res\n  try {\n    res = await fetch(`${BASE}/repos/${repo}/releases/latest`, { signal: AbortSignal.timeout(5000) })\n  } catch (err) {\n    throw new ApiError(502, `Could not reach GitHub (${err.name})`)\n  }\n\n  if (res.status === 404) throw new ApiError(404, 'No such repo, or it has no release')\n  if (res.headers.get('x-ratelimit-remaining') === '0' && !res.ok) {\n    const at = new Date(res.headers.get('x-ratelimit-reset') * 1000).toISOString()\n    throw new ApiError(429, `Rate limit used up. Try again after ${at}`)\n  }\n  if (!res.ok) throw new ApiError(502, `GitHub replied ${res.status}`)\n\n  const d = await res.json()\n  return { repo, tag: d.tag_name, published: d.published_at, url: d.html_url }\n}\n\n// file: try.mjs\nimport { latestRelease } from './github.mjs'\n\nfor (const repo of ['nodejs/node', 'nodejs/no-such-repo-here', 'not a repo']) {\n  try {\n    console.log(await latestRelease(repo))\n  } catch (err) {\n    console.log(err.status, err.message)\n  }\n}",
+          "expect": "{\n  repo: 'nodejs/node',\n  tag: 'v27.0.0-alpha.0.5.0',\n  published: '2026-12-23T15:34:14Z',\n  url: 'https://github.com/nodejs/node/releases/tag/v27.0.0-alpha.0.5.0'\n}\n404 No such repo, or it has no release\n400 Write the repo as owner/name",
+          "check": "One success, one 404 and one 400, with no crash."
+        },
+        {
+          "t": "Practise a rate limit safely",
+          "do": "Do not use up your real limit. Save limited.mjs, a fake GitHub that always says the limit is used up. Start it in a second terminal with: node limited.mjs. Then run the command below in the first terminal. Stop the fake with Ctrl+C.",
+          "code": "// file: limited.mjs\nimport { createServer } from 'node:http'\n\ncreateServer((req, res) => {\n  res.writeHead(403, { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': '1800000000' })\n  res.end('{\"message\":\"API rate limit exceeded\"}')\n}).listen(4001, () => console.log('fake GitHub on 4001'))\n\n// run\n// API_BASE=http://localhost:4001 node try.mjs",
+          "expect": "429 Rate limit used up. Try again after 2027-01-15T08:00:00.000Z\n429 Rate limit used up. Try again after 2027-01-15T08:00:00.000Z\n400 Write the repo as owner/name",
+          "check": "Both valid names give 429 with a time."
+        },
+        {
+          "t": "Cache the answer",
+          "do": "Save cache.mjs and try-cache.mjs, then run: node try-cache.mjs. The second call should not use the network.",
+          "code": "// file: cache.mjs\nimport { latestRelease } from './github.mjs'\n\nconst cache = new Map()\nconst TTL_MS = 5 * 60 * 1000\n\nexport async function cachedRelease(repo) {\n  const hit = cache.get(repo)\n  if (hit && Date.now() - hit.at < TTL_MS) return { ...hit.value, cached: true }\n  const value = await latestRelease(repo)\n  cache.set(repo, { value, at: Date.now() })\n  return { ...value, cached: false }\n}\n\n// file: try-cache.mjs\nimport { cachedRelease } from './cache.mjs'\n\nfor (const n of [1, 2]) {\n  console.time(`call${n}`)\n  const r = await cachedRelease('nodejs/node')\n  console.log(r.tag, r.cached)\n  console.timeEnd(`call${n}`)\n}",
+          "expect": "v27.0.0-alpha.0.5.0 false\ncall1: 161.753ms\nv27.0.0-alpha.0.5.0 true\ncall2: 0.041ms\n\nYour times will differ.",
+          "check": "The second line pair says true and is far faster."
+        },
+        {
+          "t": "Put your own API in front",
+          "do": "Save server.mjs and run: node server.mjs. In a second terminal, run the curl commands below.",
+          "code": "// file: server.mjs\nimport { createServer } from 'node:http'\nimport { readFile } from 'node:fs/promises'\nimport { cachedRelease } from './cache.mjs'\n\ncreateServer(async (req, res) => {\n  const url = new URL(req.url, 'http://localhost')\n  const send = (status, type, body) => { res.writeHead(status, { 'content-type': type }); res.end(body) }\n\n  if (url.pathname === '/') return send(200, 'text/html', await readFile('index.html'))\n  if (url.pathname !== '/api/release') return send(404, 'application/json', '{\"error\":\"Not found\"}')\n\n  try {\n    const release = await cachedRelease(url.searchParams.get('repo') ?? '')\n    send(200, 'application/json', JSON.stringify(release))\n  } catch (err) {\n    console.error(err.message)\n    send(err.status ?? 500, 'application/json', JSON.stringify({ error: err.status ? err.message : 'Something broke' }))\n  }\n}).listen(3000, () => console.log('http://localhost:3000'))\n\n// run\n// for q in nodejs/node nodejs/node oops nodejs/no-such-repo-here; do curl -s -w '  [%{http_code}]\\n' \"http://localhost:3000/api/release?repo=$q\"; done",
+          "expect": "{\"repo\":\"nodejs/node\",\"tag\":\"v27.0.0-alpha.0.5.0\",...,\"cached\":false}  [200]\n{\"repo\":\"nodejs/node\",\"tag\":\"v27.0.0-alpha.0.5.0\",...,\"cached\":true}  [200]\n{\"error\":\"Write the repo as owner/name\"}  [400]\n{\"error\":\"No such repo, or it has no release\"}  [404]",
+          "check": "The statuses are 200, 200, 400 and 404. The server terminal prints the two error messages."
+        },
+        {
+          "t": "Show it to a person",
+          "do": "Save index.html, keep the server running, open http://localhost:3000 and press Check. Then try another repository, such as nodejs/undici, and a wrong name.",
+          "code": "// file: index.html\n<!doctype html>\n<meta charset=\"utf-8\">\n<title>Release watcher</title>\n<h1>Release watcher</h1>\n<form><input name=\"repo\" value=\"nodejs/node\" aria-label=\"Repository\"> <button>Check</button></form>\n<p id=\"out\"></p>\n<script>\n  const form = document.querySelector('form'), out = document.querySelector('#out')\n  form.onsubmit = async (e) => {\n    e.preventDefault()\n    out.textContent = 'Loading...'\n    try {\n      const res = await fetch('/api/release?repo=' + encodeURIComponent(form.repo.value))\n      const data = await res.json()\n      out.textContent = res.ok ? `${data.tag} released ${data.published.slice(0, 10)}` : data.error\n    } catch {\n      out.textContent = 'Could not reach your server'\n    }\n  }\n</script>",
+          "expect": "For nodejs/node the page showed: v27.0.0-alpha.0.5.0 released 2026-12-23",
+          "check": "You see a tag and a date from the live API, and a readable message for a wrong name."
+        }
+      ]
+    },
+    {
+      "id": "dev-lab-safe-orders",
+      "concept": "dev-retries-idempotency",
+      "title": "Build an orders API that is safe to retry",
+      "minutes": 60,
+      "outcome": "A small API with a database that creates one order even when the client retries, with passing tests and a faster query. Uses only Node 24, with no packages.",
+      "steps": [
+        {
+          "t": "Create the database",
+          "do": "Make an empty folder and save db.mjs. Node 24.2 or newer is needed. Run: node -e \"import('./db.mjs').then(m => m.openDb())\"",
+          "code": "// file: db.mjs\nimport { DatabaseSync } from 'node:sqlite'\n\nexport function openDb(file = 'shop.db') {\n  const db = new DatabaseSync(file)\n  db.exec(`\n    CREATE TABLE IF NOT EXISTS orders (\n      id INTEGER PRIMARY KEY,\n      customer TEXT NOT NULL,\n      amount INTEGER NOT NULL\n    )\n  `)\n  return db\n}",
+          "expect": "Node 24.14.1 printed only an ExperimentalWarning saying SQLite is experimental.",
+          "check": "A file named shop.db now exists."
+        },
+        {
+          "t": "Build the first version",
+          "do": "Save app.mjs and run: node app.mjs. Leave it running.",
+          "code": "// file: app.mjs\nimport { createServer } from 'node:http'\nimport { openDb } from './db.mjs'\n\nexport function createApp(db) {\n  return createServer(async (req, res) => {\n    const send = (status, body) => {\n      res.writeHead(status, { 'content-type': 'application/json' })\n      res.end(JSON.stringify(body))\n    }\n    if (req.method !== 'POST' || req.url !== '/orders') return send(404, { error: 'Not found' })\n\n    let text = ''\n    for await (const chunk of req) text += chunk\n    let input\n    try { input = JSON.parse(text) } catch { return send(400, { error: 'Body is not JSON' }) }\n    if (typeof input?.customer !== 'string' || !Number.isInteger(input.amount) || input.amount <= 0) {\n      return send(400, { error: 'Need customer (text) and amount (positive whole number)' })\n    }\n\n    const row = db.prepare('INSERT INTO orders (customer, amount) VALUES (?, ?) RETURNING *')\n      .get(input.customer, input.amount)\n    send(201, row)\n  })\n}\n\nif (import.meta.main) createApp(openDb()).listen(3001, () => console.log('http://localhost:3001'))",
+          "expect": "http://localhost:3001",
+          "check": "The address is printed."
+        },
+        {
+          "t": "See the problem",
+          "do": "In a second terminal, send the same order twice, as a client would after losing the reply. Then send two bad requests.",
+          "code": "for body in '{\"customer\":\"asha\",\"amount\":500}' '{\"customer\":\"asha\",\"amount\":500}' '{\"customer\":\"asha\",\"amount\":-5}' 'hello'; do\n  curl -s -w '  [%{http_code}]\\n' -X POST localhost:3001/orders -d \"$body\"\ndone",
+          "expect": "{\"id\":1,\"customer\":\"asha\",\"amount\":500}  [201]\n{\"id\":2,\"customer\":\"asha\",\"amount\":500}  [201]\n{\"error\":\"Need customer (text) and amount (positive whole number)\"}  [400]\n{\"error\":\"Body is not JSON\"}  [400]",
+          "check": "There are two orders, with ids 1 and 2, for one intention."
+        },
+        {
+          "t": "Add an idempotency key",
+          "do": "Stop the server. Delete shop.db. Replace db.mjs and app.mjs with these versions, then start the server again. The order and its key are saved in one transaction.",
+          "code": "// file: db.mjs\nimport { DatabaseSync } from 'node:sqlite'\n\nexport function openDb(file = 'shop.db') {\n  const db = new DatabaseSync(file)\n  db.exec(`\n    CREATE TABLE IF NOT EXISTS orders (\n      id INTEGER PRIMARY KEY,\n      customer TEXT NOT NULL,\n      amount INTEGER NOT NULL\n    );\n    CREATE TABLE IF NOT EXISTS idempotency (\n      key TEXT PRIMARY KEY,\n      request TEXT NOT NULL,\n      order_id INTEGER NOT NULL REFERENCES orders(id)\n    )\n  `)\n  return db\n}\n\n// file: app.mjs\nimport { createServer } from 'node:http'\nimport { openDb } from './db.mjs'\n\nexport function createApp(db) {\n  return createServer(async (req, res) => {\n    const send = (status, body) => {\n      res.writeHead(status, { 'content-type': 'application/json' })\n      res.end(JSON.stringify(body))\n    }\n    if (req.method !== 'POST' || req.url !== '/orders') return send(404, { error: 'Not found' })\n\n    let text = ''\n    for await (const chunk of req) text += chunk\n    let input\n    try { input = JSON.parse(text) } catch { return send(400, { error: 'Body is not JSON' }) }\n    if (typeof input?.customer !== 'string' || !Number.isInteger(input.amount) || input.amount <= 0) {\n      return send(400, { error: 'Need customer (text) and amount (positive whole number)' })\n    }\n\n    const key = req.headers['idempotency-key']\n    if (!key) return send(400, { error: 'Send an Idempotency-Key header' })\n    const request = JSON.stringify([input.customer, input.amount])\n\n    const seen = db.prepare('SELECT * FROM idempotency WHERE key = ?').get(key)\n    if (seen) {\n      if (seen.request !== request) return send(422, { error: 'This key was used for a different order' })\n      return send(200, db.prepare('SELECT * FROM orders WHERE id = ?').get(seen.order_id))\n    }\n\n    // One transaction: the order and its key are saved together, or not at all.\n    db.exec('BEGIN')\n    try {\n      const row = db.prepare('INSERT INTO orders (customer, amount) VALUES (?, ?) RETURNING *')\n        .get(input.customer, input.amount)\n      db.prepare('INSERT INTO idempotency VALUES (?, ?, ?)').run(key, request, row.id)\n      db.exec('COMMIT')\n      send(201, row)\n    } catch (err) {\n      db.exec('ROLLBACK')\n      console.error(err.message)\n      send(500, { error: 'Could not save the order' })\n    }\n  })\n}\n\nif (import.meta.main) createApp(openDb()).listen(3001, () => console.log('http://localhost:3001'))",
+          "expect": "http://localhost:3001",
+          "check": "The server starts without errors."
+        },
+        {
+          "t": "Retry safely",
+          "do": "Send the same key twice, then the same key with a different amount, then no key.",
+          "code": "p() { curl -s -w '  [%{http_code}]\\n' -X POST localhost:3001/orders \"$@\"; }\np -H 'Idempotency-Key: order-1' -d '{\"customer\":\"asha\",\"amount\":500}'\np -H 'Idempotency-Key: order-1' -d '{\"customer\":\"asha\",\"amount\":500}'\np -H 'Idempotency-Key: order-1' -d '{\"customer\":\"asha\",\"amount\":900}'\np -d '{\"customer\":\"asha\",\"amount\":500}'",
+          "expect": "{\"id\":1,\"customer\":\"asha\",\"amount\":500}  [201]\n{\"id\":1,\"customer\":\"asha\",\"amount\":500}  [200]\n{\"error\":\"This key was used for a different order\"}  [422]\n{\"error\":\"Send an Idempotency-Key header\"}  [400]",
+          "check": "The retry returns order 1 again, not order 2. Stop the server afterwards."
+        },
+        {
+          "t": "Write a client that loses a reply",
+          "do": "Save client.mjs and run: node client.mjs. It throws away the first reply after the server has done the work, then retries with the same key.",
+          "code": "// file: client.mjs\nimport { randomUUID } from 'node:crypto'\nimport { createApp } from './app.mjs'\nimport { openDb } from './db.mjs'\n\nconst db = openDb(':memory:')\nconst app = createApp(db)\nawait new Promise((ready) => app.listen(0, ready))\nconst url = `http://localhost:${app.address().port}/orders`\n\nlet dropFirstReply = true\nasync function unreliableFetch(input, options) {\n  const res = await fetch(input, options)     // the server did the work...\n  if (dropFirstReply) { dropFirstReply = false; throw new TypeError('connection lost') } // ...but we never hear\n  return res\n}\n\nasync function placeOrder(order, tries = 4) {\n  const key = randomUUID()                    // once per order, not once per try\n  for (let attempt = 1; attempt <= tries; attempt++) {\n    try {\n      const res = await unreliableFetch(url, {\n        method: 'POST',\n        headers: { 'Idempotency-Key': key },\n        body: JSON.stringify(order),\n        signal: AbortSignal.timeout(2000),\n      })\n      if (res.status < 500) return { attempt, status: res.status, body: await res.json() }\n    } catch (err) {\n      console.log(`try ${attempt} failed: ${err.message}`)\n    }\n    const wait = Math.random() * 200 * 2 ** attempt // backoff with jitter\n    await new Promise((r) => setTimeout(r, wait))\n  }\n  throw new Error('Gave up')\n}\n\nconsole.log(await placeOrder({ customer: 'asha', amount: 500 }))\nconsole.log('orders saved:', db.prepare('SELECT COUNT(*) AS n FROM orders').get().n)\napp.close()",
+          "expect": "try 1 failed: connection lost\n{\n  attempt: 2,\n  status: 200,\n  body: { id: 1, customer: 'asha', amount: 500 }\n}\norders saved: 1",
+          "check": "Two attempts, one saved order."
+        },
+        {
+          "t": "Lock it in with tests",
+          "do": "Save app.test.mjs and run: node --test",
+          "code": "// file: app.test.mjs\nimport { test } from 'node:test'\nimport assert from 'node:assert/strict'\nimport { createApp } from './app.mjs'\nimport { openDb } from './db.mjs'\n\nasync function start() {\n  const db = openDb(':memory:')\n  const app = createApp(db)\n  await new Promise((ready) => app.listen(0, ready))\n  const post = (key, order) => fetch(`http://localhost:${app.address().port}/orders`, {\n    method: 'POST', headers: { 'Idempotency-Key': key }, body: JSON.stringify(order),\n  })\n  const count = () => db.prepare('SELECT COUNT(*) AS n FROM orders').get().n\n  return { app, post, count }\n}\n\ntest('the same key creates one order', async (t) => {\n  const { app, post, count } = await start()\n  t.after(() => app.close())\n  assert.equal((await post('a', { customer: 'asha', amount: 500 })).status, 201)\n  assert.equal((await post('a', { customer: 'asha', amount: 500 })).status, 200)\n  assert.equal(count(), 1)\n})\n\ntest('a reused key with a different order is refused', async (t) => {\n  const { app, post, count } = await start()\n  t.after(() => app.close())\n  await post('a', { customer: 'asha', amount: 500 })\n  assert.equal((await post('a', { customer: 'asha', amount: 900 })).status, 422)\n  assert.equal(count(), 1)\n})\n\ntest('a bad amount saves nothing', async (t) => {\n  const { app, post, count } = await start()\n  t.after(() => app.close())\n  assert.equal((await post('b', { customer: 'asha', amount: -1 })).status, 400)\n  assert.equal(count(), 0)\n})",
+          "expect": "✔ the same key creates one order\n✔ a reused key with a different order is refused\n✔ a bad amount saves nothing\nℹ tests 3\nℹ pass 3\nℹ fail 0",
+          "check": "All three pass. Then break the key check in app.mjs, watch a test fail, and undo it."
+        },
+        {
+          "t": "Make a query fast",
+          "do": "Save plan.mjs and run: node plan.mjs. It adds 200,000 orders in memory and times one search before and after an index.",
+          "code": "// file: plan.mjs\nimport { openDb } from './db.mjs'\n\nconst db = openDb(':memory:')\nconst insert = db.prepare('INSERT INTO orders (customer, amount) VALUES (?, ?)')\ndb.exec('BEGIN')\nfor (let i = 0; i < 200_000; i++) insert.run(`c${i % 5000}`, 100)\ndb.exec('COMMIT')\n\nconst sql = 'SELECT COUNT(*) AS n, SUM(amount) AS total FROM orders WHERE customer = ?'\n\nfunction measure(label) {\n  const plan = db.prepare('EXPLAIN QUERY PLAN ' + sql).all('c42').map((r) => r.detail)\n  const q = db.prepare(sql)\n  const t = performance.now()\n  for (let i = 0; i < 100; i++) q.get('c42')\n  console.log(label, plan, `${((performance.now() - t) / 100).toFixed(3)} ms per query`, { ...q.get('c42') })\n}\n\nmeasure('no index:  ')\ndb.exec('CREATE INDEX orders_by_customer ON orders (customer)')\nmeasure('with index:')",
+          "expect": "no index:   [ 'SCAN orders' ] 7.183 ms per query { n: 40, total: 4000 }\nwith index: [ 'SEARCH orders USING INDEX orders_by_customer (customer=?)' ] 0.008 ms per query { n: 40, total: 4000 }\n\nYour times will differ.",
+          "check": "SCAN becomes SEARCH, the time drops, and the answer stays the same."
+        }
+      ]
+    }
+  ]
+}

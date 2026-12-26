@@ -1,0 +1,1637 @@
+{
+ "role": "dev",
+ "lessons": [
+  {
+   "id": "dev-how-the-web-works",
+   "promise": "Say what happens between typing an address and seeing a page.",
+   "beats": [
+    {
+     "id": "ask",
+     "heading": "A page is a reply",
+     "text": "You want to see the menu of a small place called Moon Cafe. Its page is stored on another computer, called a server. Your browser has to ask for it. Send the messages yourself.",
+     "figure": {
+      "kind": "flow",
+      "nodes": [
+       {
+        "id": "b",
+        "label": "Your browser"
+       },
+       {
+        "id": "s",
+        "label": "Moon Cafe's server"
+       }
+      ],
+      "steps": [
+       {
+        "from": "b",
+        "to": "s",
+        "label": "Menu page, please",
+        "note": "This is a request. Until your browser sends one, the server sends nothing."
+       },
+       {
+        "from": "s",
+        "to": "b",
+        "label": "The menu page",
+        "note": "This is a response. The server's answer is what you see on screen."
+       },
+       {
+        "from": "b",
+        "to": "s",
+        "label": "Contact page, please",
+        "note": "You tapped a link. A new page means a new request."
+       },
+       {
+        "from": "s",
+        "to": "b",
+        "label": "The contact page",
+        "note": "The same pattern again: one request, one response."
+       }
+      ]
+     }
+    },
+    {
+     "id": "name",
+     "heading": "First, find the server",
+     "text": "You typed mooncafe.example. But computers find each other by number, called an IP address. So your browser first asks a system called DNS, which works like a contact list: name in, number out.",
+     "figure": {
+      "kind": "flow",
+      "nodes": [
+       {
+        "id": "d",
+        "label": "DNS"
+       },
+       {
+        "id": "b",
+        "label": "Your browser"
+       },
+       {
+        "id": "s",
+        "label": "Moon Cafe's server"
+       }
+      ],
+      "steps": [
+       {
+        "from": "b",
+        "to": "d",
+        "label": "mooncafe.example?",
+        "note": "Your browser knows the name but not the number."
+       },
+       {
+        "from": "d",
+        "to": "b",
+        "label": "192.0.2.7",
+        "note": "DNS gives the number. It does not have the page itself."
+       },
+       {
+        "from": "b",
+        "to": "s",
+        "label": "Menu page, please",
+        "note": "Only now does your browser know where to send the request."
+       },
+       {
+        "from": "s",
+        "to": "b",
+        "label": "The menu page",
+        "note": "The page comes from the server, not from DNS."
+       }
+      ]
+     }
+    },
+    {
+     "id": "many",
+     "heading": "The first reply is not everything",
+     "text": "The server's first reply is HTML: the page's text and structure, plus the names of other files it needs. Read it the way your browser does, and watch what it asks for.",
+     "figure": {
+      "kind": "code",
+      "lang": "html",
+      "lines": [
+       "<link rel=\"stylesheet\" href=\"style.css\">",
+       "<h1>Moon Cafe</h1>",
+       "<p>Tea, cake and quiet tables.</p>",
+       "<img src=\"cake.jpg\">"
+      ],
+      "steps": [
+       {
+        "lines": [
+         1,
+         2,
+         3,
+         4
+        ],
+        "note": "Your browser asked for one page and received these four lines. GET means \"please send me\".",
+        "output": "GET /menu.html"
+       },
+       {
+        "lines": [
+         1
+        ],
+        "note": "This line names a style file, which holds colours and layout. The browser must ask for it.",
+        "output": "GET /style.css"
+       },
+       {
+        "lines": [
+         2,
+         3
+        ],
+        "note": "The heading and the text are already here. No new request is needed."
+       },
+       {
+        "lines": [
+         4
+        ],
+        "note": "There is no picture here, only its file name. So the browser asks a third time.",
+        "output": "GET /cake.jpg"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c1",
+     "check": {
+      "q": "Moon Cafe's page shows its text, but no colours or layout. What most likely happened?",
+      "options": [
+       {
+        "text": "The server is switched off",
+        "why": "The text arrived, so the server did answer."
+       },
+       {
+        "text": "The request for the style file failed",
+        "why": "Right. Each file is its own request, so one can fail alone."
+       },
+       {
+        "text": "The name was not found",
+        "why": "Then nothing would arrive, not even the text."
+       }
+      ],
+      "answer": 1,
+      "teaches": "many"
+     }
+    },
+    {
+     "id": "status",
+     "heading": "Every reply carries a number",
+     "text": "A server also answers when something goes wrong. Each response starts with a status code, a number that says how it went. Send three requests and compare the answers.",
+     "figure": {
+      "kind": "flow",
+      "nodes": [
+       {
+        "id": "b",
+        "label": "Your browser"
+       },
+       {
+        "id": "s",
+        "label": "Moon Cafe's server"
+       }
+      ],
+      "steps": [
+       {
+        "from": "b",
+        "to": "s",
+        "label": "/menu.html",
+        "note": "You ask for a page that exists."
+       },
+       {
+        "from": "s",
+        "to": "b",
+        "label": "200 OK",
+        "note": "200 means it worked. The page comes with it."
+       },
+       {
+        "from": "b",
+        "to": "s",
+        "label": "/menuu.html",
+        "note": "One letter too many in the page name."
+       },
+       {
+        "from": "s",
+        "to": "b",
+        "label": "404 Not Found",
+        "note": "The server is working fine. It just has nothing with that name."
+       },
+       {
+        "from": "b",
+        "to": "s",
+        "label": "/order",
+        "note": "This time the cafe's own program crashes while preparing the answer."
+       },
+       {
+        "from": "s",
+        "to": "b",
+        "label": "500 Internal Server Error",
+        "note": "You asked correctly. The problem is on the server's side."
+       }
+      ]
+     }
+    },
+    {
+     "id": "where",
+     "heading": "Broken? Find where it stopped",
+     "text": "Now you know the whole trip: find the server, get its reply, fetch the extra files. When a page breaks, the symptom tells you which part to look at.",
+     "figure": {
+      "kind": "sort",
+      "prompt": "Where did the trip stop?",
+      "buckets": [
+       {
+        "id": "n",
+        "label": "Finding the server"
+       },
+       {
+        "id": "r",
+        "label": "The server's reply"
+       },
+       {
+        "id": "f",
+        "label": "An extra file"
+       }
+      ],
+      "items": [
+       {
+        "label": "Browser says \"server not found\"",
+        "bucket": "n",
+        "why": "The name did not turn into a number, so no request was sent."
+       },
+       {
+        "label": "\"404\" instead of the page",
+        "bucket": "r",
+        "why": "A 404 is an answer. The server was found, but not the page."
+       },
+       {
+        "label": "Text is there, one photo is missing",
+        "bucket": "f",
+        "why": "The page arrived. Only the request for that photo failed."
+       },
+       {
+        "label": "\"500\" instead of the page",
+        "bucket": "r",
+        "why": "The server was reached, then something failed inside it."
+       },
+       {
+        "label": "Text is there, but no colours",
+        "bucket": "f",
+        "why": "The style file is a separate request, and it did not arrive."
+       }
+      ]
+     }
+    },
+    {
+     "id": "c2",
+     "check": {
+      "q": "You open a link and see \"404\". What do you know for sure?",
+      "options": [
+       {
+        "text": "The server is down",
+        "why": "A server that is down cannot answer. This one did."
+       },
+       {
+        "text": "Your internet is not working",
+        "why": "The 404 travelled to you over the internet, so the connection works."
+       },
+       {
+        "text": "The server answered, but it has no such page",
+        "why": "Right. Check the address for a mistake, or the page may have moved."
+       }
+      ],
+      "answer": 2,
+      "teaches": "status"
+     }
+    }
+   ],
+   "recap": [
+    "A page is a server's reply to a browser's request.",
+    "The browser looks up the site's name before it asks for anything.",
+    "Every extra file is its own request, so each can fail alone."
+   ]
+  },
+  {
+   "id": "dev-git-basics",
+   "promise": "Save your work in steps, try ideas safely, and ask for a review.",
+   "beats": [
+    {
+     "id": "commit",
+     "heading": "Every save, kept",
+     "text": "You now look after Moon Cafe's menu page. Yesterday you deleted the cake by mistake. Git is a tool that keeps each saved step, called a commit. Turn back and find the cake.",
+     "figure": {
+      "kind": "dial",
+      "prompt": "Go back through your commits.",
+      "input": "Commit you are looking at",
+      "outputs": [
+       {
+        "label": "Items on the menu",
+        "unit": "",
+        "max": 2
+       },
+       {
+        "label": "Commits kept",
+        "unit": "",
+        "max": 4
+       }
+      ],
+      "stops": [
+       {
+        "label": "4: Tidy the menu",
+        "values": [
+         1,
+         4
+        ],
+        "note": "This is today. Only tea is left. The cake is gone."
+       },
+       {
+        "label": "3: Change the title",
+        "values": [
+         2,
+         4
+        ],
+        "note": "The cake is back! So now you also know that the \"Tidy\" commit removed it."
+       },
+       {
+        "label": "2: Add cake",
+        "values": [
+         2,
+         4
+        ],
+        "note": "This is the step where the cake first appeared. The file is exactly as it was then."
+       },
+       {
+        "label": "1: Add tea",
+        "values": [
+         1,
+         4
+        ],
+        "note": "The very first step. The later commits are still kept, so you can return."
+       }
+      ]
+     }
+    },
+    {
+     "id": "diff",
+     "heading": "Read your change before you save",
+     "text": "You add a price for tea. Before saving, you type git diff in the terminal, a window where you give the computer written commands. It shows what changed since your last save.",
+     "figure": {
+      "kind": "code",
+      "lang": "diff",
+      "lines": [
+       " <h1>Menu</h1>",
+       "-<p>Tea</p>",
+       "+<p>Tea 4</p>",
+       "+TEST delete me"
+      ],
+      "steps": [
+       {
+        "lines": [
+         1
+        ],
+        "note": "No sign in front: this line was already there. Git shows it so you know where you are."
+       },
+       {
+        "lines": [
+         2,
+         3
+        ],
+        "note": "A minus is the old version, a plus is the new one. So one changed line appears twice. This is the change you wanted."
+       },
+       {
+        "lines": [
+         4
+        ],
+        "note": "You forgot this test line. Customers would have seen it. Delete it before you save."
+       }
+      ]
+     }
+    },
+    {
+     "id": "add",
+     "heading": "You choose what gets saved",
+     "text": "You changed two files: menu.html, and notes.txt with private notes. Only the menu should be saved. So saving in Git takes two moves: choose, then commit.",
+     "figure": {
+      "kind": "flow",
+      "nodes": [
+       {
+        "id": "f",
+        "label": "Your files"
+       },
+       {
+        "id": "s",
+        "label": "Staging: chosen"
+       },
+       {
+        "id": "h",
+        "label": "History: saved"
+       }
+      ],
+      "steps": [
+       {
+        "from": "f",
+        "to": "s",
+        "label": "git add menu.html",
+        "note": "You choose only the menu. It waits in a place called staging. Nothing is saved in history yet."
+       },
+       {
+        "from": "s",
+        "to": "h",
+        "label": "git commit",
+        "note": "Now it is saved, with a short message such as \"Add tea price\". Your notes were not chosen, so they stayed behind."
+       }
+      ]
+     }
+    },
+    {
+     "id": "c1",
+     "check": {
+      "q": "You changed a file and typed git commit, but Git says there is nothing chosen to save. What did you miss?",
+      "options": [
+       {
+        "text": "Choosing the file with git add",
+        "why": "Right. A commit only saves what is waiting in staging."
+       },
+       {
+        "text": "Closing the file first",
+        "why": "Git does not mind if the file is open. It looks at what you chose."
+       },
+       {
+        "text": "Deleting the older commit",
+        "why": "Commits do not replace each other. Each new one is added to the history."
+       }
+      ],
+      "answer": 0,
+      "teaches": "add"
+     }
+    },
+    {
+     "id": "branch",
+     "heading": "Try ideas on a branch",
+     "text": "You want to try the cake again, but the real menu must keep working. A branch is a separate line of commits. The normal one is often called main. Watch the file when you switch.",
+     "figure": {
+      "kind": "code",
+      "lang": "shell",
+      "lines": [
+       "git switch -c add-cake",
+       "# now you add the cake to menu.html",
+       "git add menu.html",
+       "git commit -m \"Add cake\"",
+       "cat menu.html",
+       "git switch main",
+       "cat menu.html"
+      ],
+      "steps": [
+       {
+        "lines": [
+         1
+        ],
+        "note": "This creates a branch called add-cake and moves you onto it.",
+        "output": "Switched to a new branch 'add-cake'"
+       },
+       {
+        "lines": [
+         2,
+         3,
+         4
+        ],
+        "note": "You change the file and commit. The commit belongs to this branch only."
+       },
+       {
+        "lines": [
+         5
+        ],
+        "note": "The cat command prints a file. The cake is there.",
+        "output": "<h1>Menu</h1>\n<p>Tea 4</p>\n<p>Cake 6</p>"
+       },
+       {
+        "lines": [
+         6
+        ],
+        "note": "Now you go back to main.",
+        "output": "Switched to branch 'main'"
+       },
+       {
+        "lines": [
+         7
+        ],
+        "note": "Same file name, but no cake. Main never changed, and your work is safe on the other branch.",
+        "output": "<h1>Menu</h1>\n<p>Tea 4</p>"
+       }
+      ]
+     }
+    },
+    {
+     "id": "pr",
+     "heading": "Ask before it joins main",
+     "text": "The cake is ready. You send your branch to a website your team shares, such as GitHub. There you open a pull request: a page that shows your change and asks for a review.",
+     "figure": {
+      "kind": "flow",
+      "nodes": [
+       {
+        "id": "y",
+        "label": "You"
+       },
+       {
+        "id": "g",
+        "label": "Shared project"
+       },
+       {
+        "id": "m",
+        "label": "Mia, teammate"
+       }
+      ],
+      "steps": [
+       {
+        "from": "y",
+        "to": "g",
+        "label": "git push",
+        "note": "This uploads your branch. Main is still the old menu."
+       },
+       {
+        "from": "g",
+        "to": "m",
+        "label": "Pull request",
+        "note": "Mia sees only the lines you changed, so the review is quick."
+       },
+       {
+        "from": "m",
+        "to": "y",
+        "label": "\"Cake costs 7 now\"",
+        "note": "A second person finds a mistake before any customer does."
+       },
+       {
+        "from": "y",
+        "to": "g",
+        "label": "New commit: cake is 7",
+        "note": "You push again. The same pull request updates itself."
+       },
+       {
+        "from": "m",
+        "to": "g",
+        "label": "Approve and merge",
+        "note": "Merge means your branch joins main. Now the cake is on the real menu."
+       }
+      ]
+     }
+    },
+    {
+     "id": "loop",
+     "heading": "The whole loop",
+     "text": "Developers repeat this loop for almost every task. Put it in order, starting before you touch any file.",
+     "figure": {
+      "kind": "order",
+      "prompt": "You have a new task. What comes first?",
+      "items": [
+       "Create a branch",
+       "Change the file",
+       "Read the change with git diff",
+       "Choose it with git add",
+       "Save it with git commit",
+       "Push and open a pull request"
+      ],
+      "why": "Branch first, so main stays safe. Read before you save, so mistakes stay out of the history."
+     }
+    },
+    {
+     "id": "c2",
+     "check": {
+      "q": "You want to try a completely new menu design. The current one must keep working. What do you do?",
+      "options": [
+       {
+        "text": "Copy the folder and call it menu-new",
+        "why": "It works once. Soon you have many copies and cannot tell which one is right."
+       },
+       {
+        "text": "Create a branch and commit there",
+        "why": "Right. Main stays as it is, and you can merge the idea or drop it."
+       },
+       {
+        "text": "Change main and fix problems later",
+        "why": "Until you fix them, everyone who uses main has the broken version."
+       }
+      ],
+      "answer": 1,
+      "teaches": "branch"
+     }
+    }
+   ],
+   "recap": [
+    "A commit is a saved step I can return to.",
+    "I choose what goes into a commit, and I read it first.",
+    "A branch keeps my experiment away from the working version."
+   ]
+  },
+  {
+   "id": "dev-programming-basics",
+   "promise": "Read and build a small program that adds up a bill.",
+   "beats": [
+    {
+     "id": "name",
+     "heading": "Give a value a name",
+     "text": "Moon Cafe wants to work out bills. A program is a list of instructions, run from top to bottom. This one is in JavaScript. The word let creates a variable: a name for a value. Guess each result.",
+     "figure": {
+      "kind": "code",
+      "lang": "javascript",
+      "lines": [
+       "let price = 4;",
+       "let cups = 3;",
+       "let bill = price * cups;",
+       "cups = 5;",
+       "console.log(bill);",
+       "bill = price * cups;",
+       "console.log(bill);"
+      ],
+      "steps": [
+       {
+        "lines": [
+         1,
+         2
+        ],
+        "note": "Two names, two values. From now on, price means 4 and cups means 3."
+       },
+       {
+        "lines": [
+         3
+        ],
+        "note": "The star means multiply. The computer works it out now and stores only the answer, 12."
+       },
+       {
+        "lines": [
+         4
+        ],
+        "note": "The customer wants 5 cups. This line changes cups and nothing else."
+       },
+       {
+        "lines": [
+         5
+        ],
+        "note": "console.log shows a value. Still 12! The bill does not follow cups by itself.",
+        "output": "12"
+       },
+       {
+        "lines": [
+         6,
+         7
+        ],
+        "note": "Work it out again and the bill is right. The computer does only what a line tells it.",
+        "output": "20"
+       }
+      ]
+     }
+    },
+    {
+     "id": "text",
+     "heading": "\"20\" is not 20",
+     "text": "A customer types 20 into a box on the page. Whatever people type arrives as text, not as a number. In code, text has quotes around it. Add 5 and see.",
+     "figure": {
+      "kind": "code",
+      "lang": "javascript",
+      "lines": [
+       "let typed = \"20\";",
+       "console.log(typed + 5);",
+       "let price = Number(typed);",
+       "console.log(price + 5);"
+      ],
+      "steps": [
+       {
+        "lines": [
+         1
+        ],
+        "note": "The quotes tell you this is text: a 2 followed by a 0."
+       },
+       {
+        "lines": [
+         2
+        ],
+        "note": "With text, plus means \"join\". So 5 is placed after \"20\", and nobody warns you.",
+        "output": "205"
+       },
+       {
+        "lines": [
+         3
+        ],
+        "note": "Number() reads the text and gives back a real number."
+       },
+       {
+        "lines": [
+         4
+        ],
+        "note": "Now plus means \"add\".",
+        "output": "25"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c1",
+     "check": {
+      "q": "A price box contains \"7\". Your program adds 1 to it and shows 71. Why?",
+      "options": [
+       {
+        "text": "The computer calculated badly",
+        "why": "It did exactly what plus does when one side is text."
+       },
+       {
+        "text": "The variable has the wrong name",
+        "why": "Names help people. They do not change how plus works."
+       },
+       {
+        "text": "The 7 was text, so the 1 was joined to it",
+        "why": "Right. Turn it into a number first, then add."
+       }
+      ],
+      "answer": 2,
+      "teaches": "text"
+     }
+    },
+    {
+     "id": "func",
+     "heading": "Teach it once, use it often",
+     "text": "The cafe adds 2 for delivery to every bill. Instead of writing that rule again and again, put it in a function: named steps you can use whenever you need them.",
+     "figure": {
+      "kind": "code",
+      "lang": "javascript",
+      "lines": [
+       "function withDelivery(bill) {",
+       "  return bill + 2;",
+       "}",
+       "",
+       "console.log(withDelivery(10));",
+       "console.log(withDelivery(25));",
+       "console.log(withDelivery(0));"
+      ],
+      "steps": [
+       {
+        "lines": [
+         1,
+         2,
+         3
+        ],
+        "note": "This only describes the rule. Nothing has run yet, so nothing is shown."
+       },
+       {
+        "lines": [
+         5
+        ],
+        "note": "Writing the name with (10) calls the function: it runs now. Inside, bill is 10."
+       },
+       {
+        "lines": [
+         2,
+         5
+        ],
+        "note": "It adds 2, and return hands the answer back to the line that called.",
+        "output": "12"
+       },
+       {
+        "lines": [
+         6
+        ],
+        "note": "Same rule, new value. This time bill is 25.",
+        "output": "27"
+       },
+       {
+        "lines": [
+         7
+        ],
+        "note": "An empty order still pays for delivery! A function follows your rule, even when the rule is not good enough.",
+        "output": "2"
+       }
+      ]
+     }
+    },
+    {
+     "id": "list",
+     "heading": "Keep things together",
+     "text": "An order has several items, and each has a name and a price. Square brackets make a list. Curly brackets make an object, which keeps labelled values together. The word const makes a name you will not reassign.",
+     "figure": {
+      "kind": "code",
+      "lang": "javascript",
+      "lines": [
+       "const cart = [",
+       "  { name: \"Tea\", price: 4 },",
+       "  { name: \"Cake\", price: 6 },",
+       "];",
+       "console.log(cart[0].name);",
+       "console.log(cart[1].price);",
+       "console.log(cart.length);"
+      ],
+      "steps": [
+       {
+        "lines": [
+         1,
+         2,
+         3,
+         4
+        ],
+        "note": "One list called cart, with two objects in it: a tea and a cake."
+       },
+       {
+        "lines": [
+         5
+        ],
+        "note": "Number 0 is the first item. Lists count from 0, which surprises almost everyone at first.",
+        "output": "Tea"
+       },
+       {
+        "lines": [
+         6
+        ],
+        "note": "So 1 is the second item, the cake. The dot picks the value with that label.",
+        "output": "6"
+       },
+       {
+        "lines": [
+         7
+        ],
+        "note": "length counts the items. There are two, numbered 0 and 1.",
+        "output": "2"
+       }
+      ]
+     }
+    },
+    {
+     "id": "loop",
+     "heading": "Do it for every item",
+     "text": "Now add up the order. You do not know how long the next order will be, so you use a loop. It repeats the same steps for each item in the list.",
+     "figure": {
+      "kind": "code",
+      "lang": "javascript",
+      "lines": [
+       "const cart = [",
+       "  { name: \"Tea\", price: 4 },",
+       "  { name: \"Cake\", price: 6 },",
+       "];",
+       "let sum = 0;",
+       "for (const item of cart) {",
+       "  sum = sum + item.price;",
+       "  console.log(sum);",
+       "}"
+      ],
+      "steps": [
+       {
+        "lines": [
+         5
+        ],
+        "note": "Start with nothing added yet."
+       },
+       {
+        "lines": [
+         6
+        ],
+        "note": "Take the first object from the cart and call it item. This time it is the tea."
+       },
+       {
+        "lines": [
+         7,
+         8
+        ],
+        "note": "Old sum plus the tea's price: 0 + 4.",
+        "output": "4"
+       },
+       {
+        "lines": [
+         6
+        ],
+        "note": "Back up to the top! Now item is the cake."
+       },
+       {
+        "lines": [
+         7,
+         8
+        ],
+        "note": "The same lines run again with a new item: 4 + 6.",
+        "output": "10"
+       },
+       {
+        "lines": [
+         9
+        ],
+        "note": "No items left, so the loop ends. With 100 items, the code would be just as short."
+       }
+      ]
+     }
+    },
+    {
+     "id": "build",
+     "heading": "Now you build it",
+     "text": "Same order: a tea for 4 and a cake for 6. Choose the parts of the program, in plain words. Try the wrong ones too and see what they would do.",
+     "figure": {
+      "kind": "compose",
+      "prompt": "Make it show 10.",
+      "template": "Start sum at {start}. For each item in the cart, add {add} to sum. After the loop, show {show}.",
+      "slots": [
+       {
+        "id": "start",
+        "options": [
+         {
+          "text": "\"0\"",
+          "good": false,
+          "note": "The quotes make it text, so the prices are joined to it: 046."
+         },
+         {
+          "text": "0",
+          "good": true,
+          "note": "A real number, and nothing has been added yet."
+         },
+         {
+          "text": "1",
+          "good": false,
+          "note": "Every bill would be 1 too high: 11 instead of 10."
+         }
+        ]
+       },
+       {
+        "id": "add",
+        "options": [
+         {
+          "text": "item.name",
+          "good": false,
+          "note": "That is the text \"Tea\", so it gets joined: 0TeaCake."
+         },
+         {
+          "text": "item",
+          "good": false,
+          "note": "That is the whole object, not a number. Pick the one value you need."
+         },
+         {
+          "text": "item.price",
+          "good": true,
+          "note": "The dot picks the price from each item."
+         }
+        ]
+       },
+       {
+        "id": "show",
+        "options": [
+         {
+          "text": "sum",
+          "good": true,
+          "note": "The sum holds everything the loop added."
+         },
+         {
+          "text": "cart",
+          "good": false,
+          "note": "That shows the list you started with, not the total."
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "c2",
+     "check": {
+      "q": "You write a function called total, run the program, and nothing is shown. There is no error. What is the likely reason?",
+      "options": [
+       {
+        "text": "You described the function but never called it",
+        "why": "Right. A function waits until some line calls it by name."
+       },
+       {
+        "text": "Functions only work with lists",
+        "why": "A function can take any value. The delivery one took a plain number."
+       },
+       {
+        "text": "The function runs later by itself",
+        "why": "It never starts alone. Some line has to call it."
+       }
+      ],
+      "answer": 0,
+      "teaches": "func"
+     }
+    }
+   ],
+   "recap": [
+    "A variable keeps a value until a line changes it.",
+    "A function is described once and runs each time I call it.",
+    "A loop does the same steps for every item in a list."
+   ]
+  },
+  {
+   "id": "dev-debugging",
+   "promise": "Find the real cause of a bug instead of guessing.",
+   "beats": [
+    {
+     "id": "read",
+     "heading": "An error is a clue",
+     "text": "Your receipt program stops, and the terminal fills with text. It looks bad, but most of it answers two questions: what went wrong, and where? This is the message, shortened a little.",
+     "figure": {
+      "kind": "code",
+      "lang": "text",
+      "lines": [
+       "receipt.js:2",
+       "  return item.name.toUpperCase();",
+       "TypeError: Cannot read properties of undefined",
+       "  (reading 'toUpperCase')",
+       "  at label (receipt.js:2:20)",
+       "  at receipt.js:7:13"
+      ],
+      "steps": [
+       {
+        "lines": [
+         1,
+         2
+        ],
+        "note": "Where: the file receipt.js, line 2. Below it is the line that failed."
+       },
+       {
+        "lines": [
+         3,
+         4
+        ],
+        "note": "What: undefined means \"no value here\". The program tried to use toUpperCase on something that was not there."
+       },
+       {
+        "lines": [
+         5
+        ],
+        "note": "The program was inside the function label, on line 2, at character 20."
+       },
+       {
+        "lines": [
+         6
+        ],
+        "note": "And line 7 is what called label. This is the path that led to the crash."
+       }
+      ]
+     }
+    },
+    {
+     "id": "trace",
+     "heading": "The crash is not the mistake",
+     "text": "Here is the program. toUpperCase turns text into capital letters. The error points to line 2, but line 2 is written correctly. Follow the empty value back to where it began.",
+     "figure": {
+      "kind": "code",
+      "lang": "javascript",
+      "lines": [
+       "function label(item) {",
+       "  return item.name.toUpperCase();",
+       "}",
+       "",
+       "const tea = { nmae: \"Tea\", price: 4 };",
+       "",
+       "console.log(label(tea));"
+      ],
+      "steps": [
+       {
+        "lines": [
+         2
+        ],
+        "note": "The crash is here. So item.name has no value. Why not? Look at where item came from."
+       },
+       {
+        "lines": [
+         7
+        ],
+        "note": "This line called label and gave it tea. So item is tea."
+       },
+       {
+        "lines": [
+         5
+        ],
+        "note": "Here it is: nmae instead of name. No error on this line, because any label is allowed."
+       },
+       {
+        "lines": [
+         5,
+         7
+        ],
+        "note": "Correct the spelling on line 5 and run it again. Line 2 never needed a change.",
+        "output": "TEA"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c1",
+     "check": {
+      "q": "An error points to line 40. You read line 40 and it looks correct. What next?",
+      "options": [
+       {
+        "text": "Rewrite line 40 in another way",
+        "why": "If the value is already wrong when it arrives, new wording will not help."
+       },
+       {
+        "text": "Check the values line 40 uses, and where they were set",
+        "why": "Right. A bad value can travel far before something breaks."
+       },
+       {
+        "text": "Ignore the message, it must be wrong",
+        "why": "The message is right about where it failed. The cause can be earlier."
+       }
+      ],
+      "answer": 1,
+      "teaches": "trace"
+     }
+    },
+    {
+     "id": "silent",
+     "heading": "Some bugs say nothing",
+     "text": "You were lucky: that program stopped and told you. Others keep running and give a wrong answer, which is harder to notice. Which of these mistakes would stop the program?",
+     "figure": {
+      "kind": "sort",
+      "prompt": "Does it stop, or give a wrong answer?",
+      "buckets": [
+       {
+        "id": "e",
+        "label": "Stops with an error"
+       },
+       {
+        "id": "w",
+        "label": "Runs, but the answer is wrong"
+       }
+      ],
+      "items": [
+       {
+        "label": "A price is text: \"20\" + 5",
+        "bucket": "w",
+        "why": "It joins them and shows 205. For the computer, nothing is wrong."
+       },
+       {
+        "label": "You typed consle.log",
+        "bucket": "e",
+        "why": "Nothing is called consle, so the program stops at that line."
+       },
+       {
+        "label": "The sum starts at 1, not 0",
+        "bucket": "w",
+        "why": "Every bill is 1 too high. The computer cannot know what you wanted."
+       },
+       {
+        "label": "A closing bracket ) is missing",
+        "bucket": "e",
+        "why": "JavaScript cannot understand the line, so the program does not even start."
+       },
+       {
+        "label": "You used cart[1] to get the first item",
+        "bucket": "w",
+        "why": "Lists count from 0. You get the second item and no warning."
+       }
+      ]
+     }
+    },
+    {
+     "id": "look",
+     "heading": "Make the program show its work",
+     "text": "This bill should be 12, but it comes out as 462. There is no error to read. So print the sum after every step, and find the first moment it goes wrong.",
+     "figure": {
+      "kind": "code",
+      "lang": "javascript",
+      "lines": [
+       "const prices = [4, \"6\", 2];",
+       "let sum = 0;",
+       "for (const price of prices) {",
+       "  sum = sum + price;",
+       "  console.log(sum);",
+       "}"
+      ],
+      "steps": [
+       {
+        "lines": [
+         5
+        ],
+        "note": "This is the line you add. It shows the sum each time the loop goes round."
+       },
+       {
+        "lines": [
+         4,
+         5
+        ],
+        "note": "First price: 0 + 4 is 4. So far, so good.",
+        "output": "4"
+       },
+       {
+        "lines": [
+         4,
+         5
+        ],
+        "note": "Second price: you expected 10 and got 46. Stop here. This is where it goes wrong.",
+        "output": "46"
+       },
+       {
+        "lines": [
+         1
+        ],
+        "note": "Look at the second price: \"6\" has quotes. It is text, so it was joined, not added."
+       },
+       {
+        "lines": [
+         4,
+         5
+        ],
+        "note": "The third step only carried the damage on. Remove the quotes and the bill is 12.",
+        "output": "462"
+       }
+      ]
+     }
+    },
+    {
+     "id": "one",
+     "heading": "Change one thing at a time",
+     "text": "You have a few ideas for a fix. It is tempting to try them all at once. Suppose you do, and the bug is gone. How many explanations are there for what fixed it?",
+     "figure": {
+      "kind": "dial",
+      "prompt": "Make more changes before you test.",
+      "input": "Changes made at once",
+      "outputs": [
+       {
+        "label": "Possible explanations",
+        "unit": "",
+        "max": 15
+       }
+      ],
+      "stops": [
+       {
+        "label": "1",
+        "values": [
+         1
+        ],
+        "note": "It works now? Then this change did it. You learned something certain."
+       },
+       {
+        "label": "2",
+        "values": [
+         3
+        ],
+        "note": "The first, the second, or both together. Now you have to guess."
+       },
+       {
+        "label": "3",
+        "values": [
+         7
+        ],
+        "note": "Any one, any pair, or all three. Some of your changes may be useless."
+       },
+       {
+        "label": "4",
+        "values": [
+         15
+        ],
+        "note": "You may keep changes that do nothing, or even hide a new bug."
+       }
+      ]
+     }
+    },
+    {
+     "id": "loop",
+     "heading": "A calm way to hunt bugs",
+     "text": "Put it all together. This order works for a small typing mistake and for a strange bug in a big program.",
+     "figure": {
+      "kind": "order",
+      "prompt": "A customer says their bill was wrong. What comes first?",
+      "items": [
+       "Make the same bug happen again",
+       "Read the error or print the values",
+       "Pick one possible cause",
+       "Change that one thing",
+       "Run the same test again"
+      ],
+      "why": "If you cannot make the bug happen, you cannot tell whether your change removed it."
+     }
+    },
+    {
+     "id": "c2",
+     "check": {
+      "q": "A program shows the wrong total, with no error message. What helps you most?",
+      "options": [
+       {
+        "text": "Run it again and hope for an error",
+        "why": "The same code with the same prices gives the same wrong total."
+       },
+       {
+        "text": "Change several lines that look strange",
+        "why": "If it helps, you will not know which change mattered."
+       },
+       {
+        "text": "Print the sum at each step and find where it goes wrong",
+        "why": "Right. The first wrong value shows you where to look."
+       }
+      ],
+      "answer": 2,
+      "teaches": "look"
+     }
+    }
+   ],
+   "recap": [
+    "An error message tells me what failed and where to start looking.",
+    "A program can be wrong without any error, so I look at its values.",
+    "I change one thing, then run the same test again."
+   ]
+  },
+  {
+   "id": "dev-ai-assistant",
+   "promise": "Get useful code from an AI assistant and prove that it works.",
+   "beats": [
+    {
+     "id": "ask",
+     "heading": "Say exactly what you want",
+     "text": "An AI coding assistant writes code from your words. Moon Cafe wants a discount for larger bills. The assistant cannot read your mind: what you leave out, it fills with a guess.",
+     "figure": {
+      "kind": "compose",
+      "prompt": "Build a request you could check.",
+      "template": "{what}. {where}. {proof}.",
+      "slots": [
+       {
+        "id": "what",
+        "options": [
+         {
+          "text": "Make the prices better",
+          "good": false,
+          "note": "Better how? Lower, rounded, or a new design? It will have to guess."
+         },
+         {
+          "text": "Take 10% off bills over 20",
+          "good": true,
+          "note": "One clear rule. You can tell whether the result follows it."
+         }
+        ]
+       },
+       {
+        "id": "where",
+        "options": [
+         {
+          "text": "Change anything you need to",
+          "good": false,
+          "note": "You could get changes in ten files, and you would have to read them all."
+         },
+         {
+          "text": "Change only the discount function",
+          "good": true,
+          "note": "A small change is one you can read to the end."
+         }
+        ]
+       },
+       {
+        "id": "proof",
+        "options": [
+         {
+          "text": "Make sure it is perfect",
+          "good": false,
+          "note": "It may simply say \"yes, it is perfect\". That proves nothing."
+         },
+         {
+          "text": "Show the results for bills of 10, 20 and 30",
+          "good": true,
+          "note": "Now there is something to compare with your own answer."
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "hunt",
+     "heading": "Tidy code can be wrong",
+     "text": "The assistant replies in seconds: \"Done! 10% off bills over 20.\" Test it. Turn the bill and compare what you asked for with what its code gives.",
+     "figure": {
+      "kind": "dial",
+      "prompt": "Find the bill where they disagree.",
+      "input": "Bill",
+      "outputs": [
+       {
+        "label": "What you asked for",
+        "unit": "",
+        "max": 40
+       },
+       {
+        "label": "What the code gives",
+        "unit": "",
+        "max": 40
+       }
+      ],
+      "stops": [
+       {
+        "label": "5",
+        "values": [
+         5,
+         5
+        ],
+        "note": "No discount for a small bill, as you asked."
+       },
+       {
+        "label": "10",
+        "values": [
+         10,
+         10
+        ],
+        "note": "Still the same. So far the code looks fine."
+       },
+       {
+        "label": "20",
+        "values": [
+         20,
+         18
+        ],
+        "note": "Found it! You said over 20, and 20 is not over 20. The cafe loses money here."
+       },
+       {
+        "label": "30",
+        "values": [
+         27,
+         27
+        ],
+        "note": "10% off, as you asked. If you had tested only 10 and 30, you would have missed the mistake."
+       },
+       {
+        "label": "40",
+        "values": [
+         36,
+         36
+        ],
+        "note": "Right again. The mistake sits only at the edge of your rule."
+       }
+      ]
+     }
+    },
+    {
+     "id": "read",
+     "heading": "Read it until you can explain it",
+     "text": "You found a wrong result. Now find the reason. You can read this code, except for one new word: if. It runs the lines inside its brackets only when something is true.",
+     "figure": {
+      "kind": "code",
+      "lang": "javascript",
+      "lines": [
+       "function discount(bill) {",
+       "  if (bill >= 20) {",
+       "    return bill * 0.9;",
+       "  }",
+       "  return bill;",
+       "}",
+       "",
+       "console.log(discount(20));"
+      ],
+      "steps": [
+       {
+        "lines": [
+         3
+        ],
+        "note": "Multiplying by 0.9 leaves 90%, which is 10% off. This part is right."
+       },
+       {
+        "lines": [
+         5
+        ],
+        "note": "When the if is not true, the bill comes back unchanged. Also right."
+       },
+       {
+        "lines": [
+         2,
+         8
+        ],
+        "note": "Here it is. The sign >= means \"20 or more\". You asked for \"more than 20\".",
+        "output": "18"
+       },
+       {
+        "lines": [
+         2,
+         8
+        ],
+        "note": "Change >= to > and run it again. One character was the whole bug.",
+        "output": "20"
+       }
+      ]
+     }
+    },
+    {
+     "id": "c1",
+     "check": {
+      "q": "You asked for \"free delivery for orders over 50\". Which test is most likely to reveal a mistake?",
+      "options": [
+       {
+        "text": "An order of 200",
+        "why": "It is far from the limit, so even slightly wrong code gets it right."
+       },
+       {
+        "text": "An order of exactly 50",
+        "why": "Right. Rules most often go wrong exactly at their edge."
+       },
+       {
+        "text": "Another order of 200, to be sure",
+        "why": "The same test again gives the same answer. Try a different kind of value."
+       }
+      ],
+      "answer": 1,
+      "teaches": "hunt"
+     }
+    },
+    {
+     "id": "invent",
+     "heading": "It can make things up",
+     "text": "Next you ask it to add up some prices. An assistant writes what is likely, and that is not always real. This line looks right. Run it.",
+     "figure": {
+      "kind": "code",
+      "lang": "javascript",
+      "lines": [
+       "const prices = [4, 6];",
+       "console.log(prices.sum());"
+      ],
+      "steps": [
+       {
+        "lines": [
+         2
+        ],
+        "note": "It reads well: take the prices, get the sum. You might never doubt it."
+       },
+       {
+        "lines": [
+         2
+        ],
+        "note": "But JavaScript lists have no sum. The assistant used a name that does not exist.",
+        "output": "TypeError: prices.sum is not a function"
+       },
+       {
+        "lines": [
+         2
+        ],
+        "note": "See a name you do not know? Look it up in the official documentation. For JavaScript, many people use MDN."
+       }
+      ]
+     }
+    },
+    {
+     "id": "judge",
+     "heading": "Keep it or send it back?",
+     "text": "Asking again costs almost nothing, but a bad change in your project can cost days. You decide what goes in, and you are responsible for it. Judge these.",
+     "figure": {
+      "kind": "sort",
+      "prompt": "What do you do with each change?",
+      "buckets": [
+       {
+        "id": "k",
+        "label": "Keep it"
+       },
+       {
+        "id": "b",
+        "label": "Send it back"
+       }
+      ],
+      "items": [
+       {
+        "label": "One line changed. You tested the edge too.",
+        "bucket": "k",
+        "why": "It is small, you understand it, and you saw it work."
+       },
+       {
+        "label": "The discount works, but it also rewrote the menu",
+        "bucket": "b",
+        "why": "You did not ask for that. Extra changes can bring extra bugs."
+       },
+       {
+        "label": "It works, but you cannot explain one part",
+        "bucket": "b",
+        "why": "Ask what that part does. If it breaks later, you will have to fix it."
+       },
+       {
+        "label": "\"I am sure this is correct.\" No test was run.",
+        "bucket": "b",
+        "why": "Being sure is not proof. A result you have seen is."
+       },
+       {
+        "label": "You looked up the new name, and your test passes",
+        "bucket": "k",
+        "why": "The name is real and the code works. That is two kinds of proof."
+       }
+      ]
+     }
+    },
+    {
+     "id": "loop",
+     "heading": "Everything you know, together",
+     "text": "This is how your last four lessons fit into one task. Put the steps in order.",
+     "figure": {
+      "kind": "order",
+      "prompt": "You want the assistant to help with a task.",
+      "items": [
+       "Create a Git branch",
+       "Ask for one small change",
+       "Read what it changed",
+       "Run it and test the edges",
+       "Commit it"
+      ],
+      "why": "The branch protects your working version. Reading and testing come before the commit, so only proven code is saved."
+     }
+    },
+    {
+     "id": "c2",
+     "check": {
+      "q": "The assistant says its code is correct. You are not sure. What should you do?",
+      "options": [
+       {
+        "text": "Run it with values whose answers you already know",
+        "why": "Right. A result you can compare is proof."
+       },
+       {
+        "text": "Ask it, \"Are you really sure?\"",
+        "why": "It can say yes and still be wrong. You get more words, not proof."
+       },
+       {
+        "text": "Keep it, because the code looks professional",
+        "why": "The discount code looked professional too, and it was wrong at 20."
+       }
+      ],
+      "answer": 0,
+      "teaches": "judge"
+     }
+    }
+   ],
+   "recap": [
+    "I ask for one small change and say how I will test it.",
+    "Code can look tidy and still be wrong, so I run it.",
+    "I only keep code that I can explain."
+   ]
+  }
+ ]
+}

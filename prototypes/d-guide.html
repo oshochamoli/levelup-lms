@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field guide</title>
+<!-- PROTOTYPE D: one continuous reference book per role. Throwaway. -->
+<style>
+:root{--paper:#fafcfb;--ink:#15211e;--soft:#51605b;--rule:#c9d4cf;--tint:#e8f0ec;--link:#07574f;--bad:#a01f1a;--mark:#ffd21f;
+  --head:"Avenir Next Condensed","Roboto Condensed","Bahnschrift Condensed","Arial Narrow",sans-serif;
+  --text:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;--code:ui-monospace,Menlo,Consolas,monospace;--bar:58px}
+*{box-sizing:border-box}
+html{overflow-anchor:none;scroll-padding-top:calc(var(--bar) + 18px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.58 var(--text);overflow-wrap:break-word}
+h1,h2,h3,h4,p,ol,ul,dl,dd{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2,h3{font-family:var(--head);line-height:1.02;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+a{color:var(--link);text-underline-offset:.16em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+[tabindex="-1"]:focus{outline:0}
+.ui{font-family:var(--head);font-size:18px;line-height:1.3}
+.btn{font:600 19px/1.2 var(--head);background:var(--ink);color:#fff;border:2px solid var(--ink);padding:10px 18px;border-radius:3px}
+.btn:hover{background:var(--link);border-color:var(--link)}.btn:disabled{background:none;color:var(--soft);border-color:var(--rule);cursor:default}
+.btn.line{background:none;color:var(--ink)}.btn.line:hover{background:var(--tint)}
+.plain{background:none;border:0;padding:4px 0;color:var(--link);text-decoration:underline;text-underline-offset:.16em;text-align:left}
+[hidden]{display:none!important}
+
+/* cover: the yellow of a waterproof field notebook */
+#cover{background:var(--mark);min-height:100vh;padding:clamp(28px,6vw,72px) clamp(20px,7vw,110px) 110px}
+#cover h1{font-size:clamp(64px,13vw,168px);font-weight:700;letter-spacing:-.03em;line-height:.84;margin-left:-.04em}
+#cover form{max-width:1020px;margin-top:clamp(30px,5vw,60px)}
+fieldset{border:0;padding:0;margin:0 0 34px;min-width:0}legend{font:italic 21px/1.3 var(--text);padding:0 0 8px}
+.pick{display:block;position:relative;border-top:2px solid var(--ink);cursor:pointer}
+.pick:last-child{border-bottom:2px solid var(--ink)}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.pick span{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 22px;padding:11px 12px}
+.pick b{font:600 30px/1.1 var(--head);flex:0 0 270px}
+.pick:hover span{background:#ffe36b}.pick input:checked+span{background:var(--ink);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--link);outline-offset:3px}
+.levels{display:grid;grid-template-columns:repeat(4,1fr)}
+.levels .pick{border-bottom:2px solid var(--ink)}.levels .pick b{flex-basis:100%;font-size:25px}
+#cover .btn:disabled{border-color:#15211e88;color:var(--ink)}
+
+/* running head */
+#bar{position:sticky;top:0;z-index:5;height:var(--bar);background:var(--paper);border-bottom:2px solid var(--ink);display:grid;grid-template-columns:270px minmax(0,1fr) 300px;align-items:center;gap:32px;padding:0 28px}
+#bar b{font-size:21px}#where{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toc{display:none}
+#find{width:100%;height:38px;border:2px solid var(--ink);border-radius:3px;background:#fff;padding:0 10px;font:17px var(--head)}
+#find::placeholder{color:var(--soft);opacity:1}
+#hits{position:absolute;right:28px;top:calc(100% + 2px);width:min(520px,calc(100vw - 32px));max-height:min(70vh,600px);overflow:auto;background:#fff;border:2px solid var(--ink);border-top:0}
+#hits a{display:block;padding:10px 14px;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.4;border-bottom:1px solid var(--rule)}
+#hits a:hover,#hits a:focus{background:var(--tint)}#hits b{display:block;font:600 19px/1.25 var(--head)}
+#hits p{padding:12px 14px;font-size:17px}mark{background:var(--mark);color:inherit}
+
+/* rail */
+#page{display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;padding:0 28px}
+#rail{scrollbar-width:thin;position:sticky;top:var(--bar);height:calc(100vh - var(--bar));overflow:auto;padding:22px 6px 100px 0;border-right:1px solid var(--rule)}
+#rail h2{font-size:18px;font-weight:600;color:var(--soft);margin:20px 0 4px}
+.mob{display:none}
+#rail li a{display:grid;grid-template-columns:24px 1fr auto;gap:4px;padding:5px 8px 5px 6px;color:var(--ink);text-decoration:none;line-height:1.2}
+#rail li a:hover{background:var(--tint)}#rail li a[aria-current]{background:var(--ink);color:#fff}
+#rail small{font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}#rail [aria-current] small{color:#fff}
+#rail .lv{font-size:15px;color:var(--soft);padding:7px 6px 1px}
+.tag{background:var(--mark);clip-path:polygon(0 0,100% 0,calc(100% - 11px) 50%,100% 100%,0 100%)}
+#rail li.tag{margin-bottom:4px}#rail li.tag a{grid-template-columns:24px 1fr;padding-right:20px}#rail li.tag a:hover{background:#ffe36b}
+#rail li.tag a:focus-visible{outline-offset:-3px}
+
+/* the book */
+#book{max-width:900px;padding:44px 0 150px;min-width:0}
+.wide{display:grid;grid-template-columns:56px minmax(0,620px) 190px;column-gap:16px}
+.wide>*{grid-column:2}
+.front h2{font-size:42px;margin-bottom:10px}.front{margin-bottom:64px}.front .say{margin-bottom:20px}
+.say{color:var(--soft);font-style:italic;font-size:17px;line-height:1.45}
+.today li{margin-bottom:10px;padding:12px 30px 13px 16px}.today a{font:600 25px/1.15 var(--head);color:var(--ink)}
+.today span{display:block;font-size:17px;line-height:1.4}
+.log li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--rule);font-size:17px;line-height:1.45}
+.log .ui{color:var(--soft)}
+.part{border-top:10px solid var(--ink);padding-top:14px;margin:90px 0 0}.part h2{font-size:clamp(34px,5vw,46px);font-weight:600}
+.part .say{margin-top:8px}
+.level{margin:52px 0 34px;padding-top:4px}.level h2{font-size:clamp(66px,11vw,122px);font-weight:700;letter-spacing:-.03em;line-height:.9;margin-left:-.04em}
+.level p{margin-top:12px}
+.entry{padding:26px 0 46px;position:relative}.entry+.entry{border-top:1px solid var(--rule)}
+.entry h3{grid-row:2}.no{grid-column:1;grid-row:2;font:300 46px/.9 var(--head);text-align:right;font-variant-numeric:lining-nums}
+.entry h3{font-size:39px;font-weight:600;letter-spacing:-.008em}
+.entry>.lead{grid-row:3}.entry>div{grid-row:4}
+.entry .lead{font-size:23px;line-height:1.4;margin:10px 0 18px}
+.changed{position:relative}.changed::before{content:"";position:absolute;left:-15px;top:2px;bottom:2px;width:4px;background:var(--link)}
+.entry .rib{grid-column:1/3;grid-row:1}.rib{margin:0 0 14px;padding:7px 28px 7px 72px;font-size:17px;line-height:1.35}
+.side{grid-column:3;grid-row:1/span 9;font-size:17px;padding-top:9px;padding-left:14px}
+.side div{margin-bottom:9px}.side dt{color:var(--soft);font-size:15px}.side dd{line-height:1.25}
+.entry h4{font:600 21px/1.2 var(--head);margin:20px 0 3px}
+pre{font:15px/1.55 var(--code);white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;padding:12px 14px;background:var(--tint)}
+.src{font-size:16px;margin-top:18px}
+.q{border-top:2px solid var(--ink);margin-top:28px;padding-top:10px}
+.q .ask{font-weight:700;margin-bottom:8px}
+.q ol button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule);padding:10px 8px;line-height:1.35;min-height:46px}
+.q ol button:hover:enabled{background:var(--tint)}.q ol button:disabled{color:var(--soft);cursor:default}
+.q ol .ok:disabled{background:var(--link);color:#fff}.q ol .no-ok:disabled{color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad)}
+.q ol em{font:600 17px/1.45 var(--head);white-space:nowrap}
+.fb{padding:12px 0 0}.fb b{font-family:var(--head);font-size:22px}.bad{color:var(--bad)}.good{color:var(--link)}.fb .ui{color:var(--soft);margin-top:4px}
+.fb .ui b{font-size:inherit}
+
+/* lab: a worksheet bound into the page */
+#lab{background:var(--tint);border-top:10px solid var(--ink);margin-top:34px;padding:18px 20px 22px}
+#lab pre{background:#fff}#lab h4{font-size:29px;margin:0}
+#lab>ol{margin-top:16px}#lab>ol>li{border-top:1px solid #9fb0a9;padding:9px 0}
+#lab summary{cursor:pointer}#lab .later{color:var(--soft)}#lab .now{border-top:2px solid var(--ink)!important;padding:14px 0 20px!important}
+#lab .now h5{font:600 25px/1.2 var(--head);margin:0 0 4px}
+.reply{margin:14px 0}.reply pre{border-left:4px solid var(--link)}
+.opts label{display:flex;gap:10px;padding:8px 0;font:15px/1.5 var(--code);overflow-wrap:anywhere;cursor:pointer}.opts input{flex:none;width:18px;height:18px;accent-color:var(--link)}
+.city{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.city label{flex-basis:100%}
+.city input{flex:1 1 180px;min-width:0;border:2px solid var(--ink);background:#fff;border-radius:3px;padding:8px 10px}
+.wx{background:#fff;padding:16px 18px}.wx strong{display:block;font:700 72px/1 var(--head);letter-spacing:-.02em}
+
+@media(max-width:1180px){
+  .wide{grid-template-columns:44px minmax(0,1fr);column-gap:14px}.no{font-size:38px}
+  .rib{padding-left:58px}
+  .entry>div{grid-row:5}.side{grid-column:2;grid-row:4;display:flex;flex-wrap:wrap;gap:2px 20px;padding:0;margin-bottom:14px}
+  .side div{display:flex;gap:6px;margin:0;align-items:baseline}
+}
+@media(max-width:860px){
+  :root{--bar:92px}body{font-size:18px}
+  #bar{grid-template-columns:auto minmax(0,1fr);gap:0 10px;padding:6px 16px;align-content:center}
+  #bar>b{display:none}#toc{display:block;padding:7px 12px;font-size:18px;grid-row:1}#bar form{grid-row:1;grid-column:2}
+  #where{grid-column:1/-1;font-size:17px;margin-top:5px}#hits{right:16px}#find{font-size:16px}
+  #page{display:block;padding:0 16px}
+  #rail{display:none;position:fixed;inset:var(--bar) 0 0;height:auto;background:var(--paper);z-index:4;padding:18px 16px 110px;border:0}
+  .mob{display:inline}.open #rail{display:block}.open{overflow:hidden}#rail li a{padding-top:9px;padding-bottom:9px}
+  #book{padding-top:26px}.wide{display:block}.no{display:inline;font-size:30px;font-weight:400}
+  .entry .no{display:block;text-align:left;margin-bottom:6px}
+  .rib{margin-left:-16px;padding-left:16px}.changed::before{left:-11px}
+  .entry h3{font-size:33px}.entry .lead{font-size:20px}#lab{margin-left:-16px;margin-right:-16px;padding:16px}
+  .levels{grid-template-columns:1fr 1fr}.levels .pick:nth-child(-n+2){border-bottom:0}.log li{grid-template-columns:1fr;gap:0}.pick b{flex-basis:100%;font-size:27px}
+}
+</style>
+
+<div id="cover">
+  <h1>Field guide</h1>
+  <form id="setup"></form>
+</div>
+
+<header id="bar" class="ui" hidden>
+  <b id="bookname"></b>
+  <button id="toc" class="btn line" aria-expanded="false" aria-controls="rail">Contents</button>
+  <span id="where"></span>
+  <form id="search" role="search"><input id="find" type="search" autocomplete="off" aria-label="Search this book" placeholder="Search this book (press /)"></form>
+  <div id="hits" aria-live="polite" hidden></div>
+</header>
+<div id="page" hidden>
+  <nav id="rail" class="ui" aria-label="Contents"></nav>
+  <main id="book"></main>
+</div>
+
+<script src="data.js"></script>
+<script>
+const L = window.LMS, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c]);
+const cap = s => s[0].toUpperCase() + s.slice(1), pct = id => Math.round((S.m[id] ?? 0) * 100);
+const S = { role:null, level:null, m:{ ...L.startMastery }, ans:{}, note:{}, set:[], lab:{ step:0, acted:false, pick:null, wrong:false, live:{ is:'idle', city:'' } } };
+const levelSay = { rookie:'Starting from zero', beginner:'Know the basics', intermediate:'Already doing it', advanced:'Here for the hard parts' };
+// The shared sample has no change history. These are made up to show where it would go.
+const changes = {
+  dev:[['d6','2 days ago','New section on where people slip.'],['d3','4 days ago','Reworded the question about 429 replies.']],
+  pm:[['p6','2 days ago','Added what to do if you must look early.'],['p2','4 days ago','Swapped in a clearer example.']],
+  pe:[['e5','2 days ago','Added the export button example.'],['e6','4 days ago','Reworded the question about rollouts.']] };
+let order = [], no = {};  // concepts in book order, and their printed numbers
+
+/* cover */
+function cover() {
+  $('#setup').innerHTML = `
+    <fieldset><legend>What do you want to become?</legend>${L.roles.map(r => `<label class="pick"><input type="radio" name="role" value="${r.id}" ${S.role === r.id ? 'checked' : ''}><span><b>${r.name}</b>${r.goal}</span></label>`).join('')}</fieldset>
+    <fieldset><legend>Where should reading start?</legend><div class="levels">${L.levels.map(l => `<label class="pick"><input type="radio" name="level" value="${l}" ${S.level === l ? 'checked' : ''}><span><b>${cap(l)}</b>${levelSay[l]}</span></label>`).join('')}</div></fieldset>
+    <button class="btn"></button>`;
+  const check = () => { const f = new FormData($('#setup')), ok = f.get('role') && f.get('level'), b = $('#setup .btn');
+    b.disabled = !ok; b.textContent = ok ? 'Open the guide' : 'Choose a goal and a level'; };
+  $('#setup').onchange = check; check();
+  document.body.classList.remove('open'); $('#toc').setAttribute('aria-expanded', false);
+  $('#cover').hidden = false; $('#bar').hidden = $('#page').hidden = true; scrollTo(0, 0);
+}
+$('#setup').onsubmit = e => {
+  e.preventDefault(); const f = new FormData(e.target);
+  if (f.get('role') !== S.role) { S.role = f.get('role'); drawSet(); }
+  S.level = f.get('level');
+  $('#cover').hidden = true; $('#bar').hidden = $('#page').hidden = false;
+  $('#find').value = ''; $('#hits').hidden = true;
+  $('#find').placeholder = innerWidth > 860 ? 'Search this book (press /)' : 'Search this book';
+  book(); go('start');
+};
+function go(id) { const el = document.getElementById(id); if (!el) return; el.scrollIntoView(); el.focus({ preventScroll:true }); track(); }
+
+/* book */
+function book() {
+  const role = L.roles.find(r => r.id === S.role), all = L.concepts.filter(c => c.role === S.role);
+  const byLevel = list => L.levels.map(l => [l, list.filter(c => c.level === l)]).filter(([, x]) => x.length);
+  const one = byLevel(all.filter(c => c.kind !== 'hard-skill')), two = byLevel(all.filter(c => c.kind === 'hard-skill'));
+  order = [...one, ...two].flatMap(([, x]) => x); no = Object.fromEntries(order.map((c, i) => [c.id, i + 1]));
+  const chapters = (parts, first) => parts.map(([l, list]) => `
+    <div class="level" ${first && l === S.level ? 'id="start"' : ''} tabindex="-1"><h2>${cap(l)}</h2>${l === S.level ? `<p class="say">You start here.${first ? ' Earlier levels are above if you want them. <a href="#today">Today’s bookmarks</a> are at the front.' : ''}</p>` : ''}</div>
+    ${list.map(entry).join('')}`).join('');
+  $('#bookname').textContent = role.name;
+  $('#book').innerHTML = `
+    <section class="front" id="today" tabindex="-1"><h2>Today’s bookmarks</h2><p class="say">Placed where a gap in what you know matters most for your goal. They move as you answer questions. Your starting scores are sample data.</p><ol class="today"></ol></section>
+    <section class="front" id="practice" tabindex="-1"></section>
+    <section class="front" id="changed" tabindex="-1"><h2>What changed</h2><p class="say">Sample entries, not real updates. The guide will refresh every two days, and a green bar in the margin marks changed text.</p>
+      <ul class="log">${changes[S.role].map(([id, when, what]) => `<li><span class="ui">${when}<br>(sample)</span><span><a href="#${id}">${no[id]}. ${esc(L.byId(id).title)}</a><br>${what}</span></li>`).join('')}</ul></section>
+    <div class="part" id="part1" tabindex="-1"><h2>Part one: ideas and methods</h2><p class="say">${role.goal}.</p></div>${chapters(one, true)}
+    <div class="part" id="part2" tabindex="-1"><h2>Part two: hard skills</h2><p class="say">The technical part. You learn these by doing them.${S.role === 'dev' ? ' Includes a <a href="#lab">seven-step lab</a>.' : ` The ${role.name.toLowerCase()} lab isn’t in the sample. The software developer book has one.`}</p></div>${chapters(two)}`;
+  const li = c => `<li><a href="#${c.id}"><span>${no[c.id]}</span><span>${esc(c.title)}</span><small data-pct="${c.id}"></small></a></li>`;
+  const toc = parts => parts.map(([l, list]) => `<li class="lv">${cap(l)}</li>${list.map(li).join('')}`).join('');
+  $('#rail').innerHTML = `<p style="margin-bottom:14px"><span class="mob">${role.name}. </span>Starts at ${S.level}<br><button class="plain" data-act="cover">Change goal or level</button></p><h2>Today</h2><ol id="tags"></ol><ul><li><a href="#practice"><span></span>Daily practice</a></li><li><a href="#changed"><span></span>What changed</a></li></ul>
+    <h2>Part one: ideas and methods</h2><ol>${toc(one)}</ol><h2>Part two: hard skills</h2><ol>${toc(two)}${S.role === 'dev' ? '<li><a href="#lab"><span></span>Lab: weather API</a></li>' : ''}</ol>`;
+  practice(); $$('#book .entry .q').forEach(drawQ); if (S.role === 'dev') drawLab(); marks();
+}
+function entry(c) {
+  const les = L.lessons[c.id], q = L.questions.find(q => q.concept === c.id), ch = changes[S.role].find(x => x[0] === c.id);
+  const body = les ? les.sections.map(s => `<h4>${esc(s.h)}</h4>${s.p ? `<p>${esc(s.p)}</p>` : ''}${s.code ? `<pre>${esc(s.code)}</pre>` : ''}`).join('') + `<p class="src">Source: <cite>${esc(les.source.title)}</cite>, ${esc(les.source.publisher)}</p>`
+    : `<p class="say">The sample has no full lesson for this entry${c.id === L.lab.concept ? ', but the whole lab is here' : ''}.</p>`;
+  return `<article class="entry wide" id="${c.id}" tabindex="-1"><p class="rib tag" data-rib="${c.id}" hidden></p><span class="no" aria-hidden="true">${no[c.id]}</span><h3>${esc(c.title)}</h3>
+    <p class="lead ${ch ? 'changed' : ''}">${esc(c.summary)}</p>
+    <dl class="side ui"><div><dt>Kind</dt><dd>${cap(c.kind.replace('-', ' '))}</dd></div><div><dt>Time</dt><dd>${c.minutes} min</dd></div><div><dt>Matters</dt><dd>${c.weight} of 5</dd></div><div><dt>You know</dt><dd data-pct="${c.id}"></dd></div>
+      ${c.needs.length ? `<div><dt>Read first</dt><dd>${c.needs.map(n => `<a href="#${n}">${no[n]}. ${esc(L.byId(n).title)}</a>`).join('<br>')}</dd></div>` : ''}${ch ? `<div><dt>Changed</dt><dd>${ch[1]} (sample)</dd></div>` : ''}</dl>
+    <div>${body}${c.id === L.lab.concept ? '<section id="lab" tabindex="-1" aria-label="Lab"></section>' : ''}${q ? `<div class="q" data-key="e-${q.id}"></div>` : '<p class="src say">The sample has no question for this entry.</p>'}</div></article>`;
+}
+function marks() {
+  const f = L.focus(S.role, S.m), none = '<li>Nothing to bookmark. You know everything that is open to you.</li>';
+  $('.today').innerHTML = f.map(c => `<li class="tag"><a href="#${c.id}">${no[c.id]}. ${esc(c.title)}</a><span>${c.reason}</span></li>`).join('') || none;
+  $('#tags').innerHTML = f.map(c => `<li class="tag"><a href="#${c.id}"><span>${no[c.id]}</span>${esc(c.title)}</a></li>`).join('') || none;
+  $$('[data-rib]').forEach(el => { const c = f.find(c => c.id === el.dataset.rib); el.hidden = !c; el.textContent = c ? 'Bookmarked today. ' + c.reason : ''; });
+  $$('[data-pct]').forEach(el => el.textContent = pct(el.dataset.pct) + '%');
+}
+
+/* questions */
+function drawSet() {
+  const mine = L.questions.filter(q => L.byId(q.concept).role === S.role), ids = L.focus(S.role, S.m).map(c => c.id);
+  const hit = mine.filter(q => ids.includes(q.concept));
+  S.set = hit.length ? hit : mine; S.fromFocus = !!hit.length;
+  for (const k in S.ans) if (k.startsWith('p-')) delete S.ans[k];
+}
+function practice() {
+  $('#practice').innerHTML = `<h2>Daily practice</h2><p class="say">${S.fromFocus ? 'Questions from the entries bookmarked when this set was drawn.' : 'Today’s bookmarks have no questions in the sample, so these come from the rest of the book.'}</p>
+    ${S.set.map(q => `<div class="q" data-key="p-${q.id}"></div>`).join('')}<div id="tally" aria-live="polite"></div>`;
+  $$('#practice .q').forEach(drawQ); tally();
+}
+function tally() {
+  const done = S.set.filter(q => S.ans['p-' + q.id] != null), right = done.filter(q => S.ans['p-' + q.id] === q.answer).length;
+  $('#tally').innerHTML = done.length < S.set.length ? `<p class="ui" style="margin-top:14px">${done.length} of ${S.set.length} answered</p>`
+    : `<p style="margin:18px 0 10px"><b>Set finished: ${right} of ${S.set.length} right.</b></p><button class="btn" data-act="redraw">Draw a new set</button>`;
+}
+function drawQ(el) {
+  const key = el.dataset.key, q = L.questions.find(q => q.id === key.slice(2)), a = S.ans[key], done = a != null, c = L.byId(q.concept);
+  el.innerHTML = `<p class="ask">${esc(q.q)}</p><ol>${q.options.map((o, i) => `<li><button data-act="answer" data-i="${i}" ${done ? 'disabled' : ''} class="${done && i === q.answer ? 'ok' : done && i === a ? 'no-ok' : ''}"><span>${esc(o)}</span>${done && i === q.answer ? '<em>Right answer</em>' : done && i === a ? '<em>Your answer</em>' : ''}</button></li>`).join('')}</ol>
+    ${done ? `<div class="fb" tabindex="-1" role="status"><b class="${a === q.answer ? 'good' : 'bad'}">${a === q.answer ? 'Right.' : 'Not quite.'}</b> ${esc(q.why)}<p class="ui">${S.note[key]}</p>
+      <p class="ui">${key[0] === 'p' ? `<a href="#${c.id}">Read entry ${no[c.id]}, ${esc(c.title)}</a>` : '<button class="plain" data-act="again">Answer again</button>'}</p></div>` : ''}`;
+}
+function answer(el, i) {
+  const key = el.dataset.key, q = L.questions.find(q => q.id === key.slice(2)), was = pct(q.concept), ids = () => L.focus(S.role, S.m).map(c => c.id), old = ids();
+  S.m = L.answer(S.m, q.concept, i === q.answer); S.ans[key] = i;
+  const now = ids(), added = now.filter(x => !old.includes(x));
+  S.note[key] = `${esc(L.byId(q.concept).title)}: ${was}% before, ${pct(q.concept)}% now. ` + (added.length ? `New bookmark: ${added.map(x => `<a href="#${x}">${no[x]}. ${esc(L.byId(x).title)}</a>`).join(', ')}.`
+    : now.join() !== old.join() ? 'Your bookmarks are in a new order.' : 'Your bookmarks stay where they are.');
+  hold(el, () => { drawQ(el); marks(); tally(); }); el.querySelector('.fb').focus({ preventScroll:true });
+}
+// Keep the thing you clicked still when text above it grows or shrinks.
+function hold(el, fn) { const y = el.getBoundingClientRect().top; fn(); scrollBy(0, el.getBoundingClientRect().top - y); }
+
+/* lab */
+function drawLab() {
+  const B = S.lab, steps = L.lab.steps, end = B.step === steps.length - 1;
+  const reply = s => s.reply ? `<pre>${esc(s.reply)}</pre>` : '';
+  const act = s => s.live ? liveStep() : `${s.code ? `<pre>${esc(s.code)}</pre>` : ''}
+    ${s.choices ? `<div class="opts" role="radiogroup" aria-label="${esc(s.do)}">${s.choices.map((c, i) => `<label><input type="radio" name="guard" value="${i}" ${B.pick === i ? 'checked' : ''} ${B.acted ? 'disabled' : ''}>${esc(c)}</label>`).join('')}</div>` : ''}
+    ${B.wrong ? '<p class="bad" role="status" style="margin-bottom:10px">That one won’t stop the crash. Look at the reply in step 5: what is missing from it?</p>' : ''}
+    ${B.acted ? `<div class="reply" role="status">${reply(s)}</div><button class="btn" data-act="next">Next step</button>` : `<button class="btn" data-act="lab" ${s.choices && B.pick == null ? 'disabled' : ''}>${s.action}</button>`}`;
+  $('#lab').innerHTML = `<h4>Lab: ${esc(L.lab.title.toLowerCase().replace('api', 'API'))}</h4><p class="ui">${L.lab.minutes} min. You end with: ${esc(L.lab.outcome.toLowerCase().replace('api', 'API'))}</p>
+    <ol>${steps.map((s, i) => i < B.step ? `<li><details><summary class="ui">${i + 1}. ${s.t} (done)</summary><p>${esc(s.do)}</p><pre>${esc(s.code || s.choices[s.correct])}</pre>${reply(s)}</details></li>`
+      : i > B.step ? `<li class="later ui">${i + 1}. ${s.t}</li>`
+      : `<li class="now" tabindex="-1" aria-current="step"><p class="ui">Step ${i + 1} of ${steps.length}</p><h5>${s.t}</h5><p>${esc(s.do)}</p>${act(s)}</li>`).join('')}</ol>
+    ${B.step ? '<button class="plain ui" data-act="relab">Start the lab over</button>' : ''}`;
+}
+function liveStep() {
+  const v = S.lab.live, d = v.data;
+  return `<form class="city" id="live"><label class="ui" for="city">City</label><input id="city" value="${esc(v.city)}" required autocomplete="off"><button class="btn" ${v.is === 'load' ? 'disabled' : ''}>${v.is === 'load' ? 'Calling…' : 'Go live'}</button></form>
+    <div role="status" aria-live="polite">${{ idle:'', load:`<p>Asking the live API about ${esc(v.city)}…</p>`,
+      none:`<p><b class="bad">City not found.</b> The API has no match for “${esc(v.city)}”. Check the spelling, or try a bigger city nearby.</p>`,
+      err:`<p><b class="bad">The call failed.</b> ${esc(v.msg || '')} Check your connection, then press Go live again.</p>`,
+      ok:d ? `<div class="wx"><strong>${d.temperature} °C</strong>${esc(d.city)}${d.country ? ', ' + esc(d.country) : ''}. Wind ${d.wind} km/h.</div><p style="margin-top:12px"><b class="good">Integrated.</b> That came from the live API, through the two calls you built. Try another city, or answer the question below.</p>` : '' }[v.is]}</div>`;
+}
+async function goLive(city) {
+  const v = S.lab.live = { is:'load', city }; drawLab();
+  try { const d = await L.liveWeather(city); v.data = d; v.is = d.found ? 'ok' : 'none'; }
+  catch (e) { v.is = 'err'; v.msg = e instanceof TypeError ? 'We could not reach the weather service.' : e.message + '.'; }
+  if (S.lab.live === v && $('#lab')) { drawLab(); $('#city')?.focus({ preventScroll:true }); }
+}
+
+/* search */
+function search() {
+  const words = $('#find').value.toLowerCase().split(/\s+/).filter(Boolean), box = $('#hits');
+  box.hidden = !words.length; if (!words.length) return;
+  const units = [...order.flatMap(c => [[c.id, c, c.summary], ...(L.lessons[c.id]?.sections || []).map(s => [c.id, c, s.h + '. ' + (s.p || s.code)]), ...L.questions.filter(q => q.concept === c.id).map(q => [c.id, c, 'Question: ' + q.q])]),
+    ...(S.role === 'dev' ? L.lab.steps.map((s, i) => ['lab', L.byId('d4'), `Lab step ${i + 1}, ${s.t}. ${s.do}`]) : [])];
+  const inTitle = u => words.some(w => u[1].title.toLowerCase().includes(w));
+  const hits = units.filter(u => words.every(w => (u[1].title + ' ' + u[2]).toLowerCase().includes(w)) && (words.some(w => u[2].toLowerCase().includes(w)) || u[2] === u[1].summary)).sort((a, b) => inTitle(b) - inTitle(a));
+  const re = new RegExp('(' + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi'), hl = t => t.split(re).map((x, i) => i % 2 ? `<mark>${esc(x)}</mark>` : esc(x)).join('');
+  const clip = t => { const at = Math.max(0, t.search(re) - 50); return (at ? '…' : '') + t.slice(at, at + 130) + (t.length > at + 130 ? '…' : ''); };
+  box.innerHTML = hits.slice(0, 12).map(([id, c, t]) => `<a href="#${id}"><b>${no[c.id]}. ${hl(c.title)}</b>${hl(clip(t))}</a>`).join('') || `<p>Nothing in this book matches “${esc($('#find').value)}”. Try one shorter word.</p>`;
+}
+$('#find').oninput = $('#find').onfocus = search;
+$('#search').onsubmit = e => { e.preventDefault(); $('#hits a')?.click(); };
+$('#bar').onkeydown = e => {
+  if (e.key === 'Escape') { $('#find').focus(); $('#hits').hidden = true; }
+  const a = [document.querySelector('#find'), ...$$('#hits a')], d = { ArrowDown:1, ArrowUp:-1 }[e.key], i = a.indexOf(document.activeElement);
+  if (d && i >= 0 && !$('#hits').hidden) { e.preventDefault(); a[Math.min(a.length - 1, Math.max(0, i + d))].focus(); }
+};
+$('#bar').addEventListener('focusout', e => { if (e.relatedTarget && !$('#bar').contains(e.relatedTarget)) $('#hits').hidden = true; });
+
+/* position */
+function nextEntry(el) { while (!el.matches('.entry')) el = el.nextElementSibling; return el.id; }
+function track() {
+  if ($('#page').hidden) return;
+  const line = $('#bar').offsetHeight + 90, marks = $$('#today,#practice,#changed,.part,.level,.entry,#lab'), cur = marks.filter(e => e.getBoundingClientRect().top < line && (e.id !== 'lab' || e.getBoundingClientRect().bottom > line)).pop() || marks[0];
+  const id = cur.matches('.level,.part') ? nextEntry(cur) : cur.id, c = L.byId(id === 'lab' ? 'd4' : id);
+  $('#where').textContent = c ? `${c.kind === 'hard-skill' ? 'Hard skills, ' : ''}${c.level}: ${no[c.id]}. ${c.title}${id === 'lab' ? ', lab' : ''}`.replace(/^./, x => x.toUpperCase()) : { today:'Today’s bookmarks', practice:'Daily practice', changed:'What changed' }[id];
+  $$('#rail ul a, #rail ol:not(#tags) a').forEach(a => {
+    const on = a.hash === '#' + id; if (on === a.hasAttribute('aria-current')) return;
+    a.toggleAttribute('aria-current', on); if (!on) return; a.setAttribute('aria-current', 'location');
+    const r = $('#rail'), y = a.getBoundingClientRect().top - r.getBoundingClientRect().top; if (y < 60 || y > r.clientHeight - 130) r.scrollTop += y - r.clientHeight / 2;
+  });
+}
+addEventListener('scroll', () => requestAnimationFrame(track), { passive:true }); addEventListener('resize', track);
+
+/* clicks */
+const contents = on => { document.body.classList.toggle('open', on); $('#toc').setAttribute('aria-expanded', on); $('#toc').textContent = on ? 'Close' : 'Contents'; };
+$('#toc').onclick = () => contents(!document.body.classList.contains('open'));
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="#"]');
+  if (link) { e.preventDefault(); contents(false); $('#hits').hidden = true; return go(link.hash.slice(1)); }
+  if (!e.target.closest('#bar')) $('#hits').hidden = true;
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const q = b.closest('.q'), B = S.lab, step = L.lab.steps[B.step];
+  const relab = () => { hold($('#lab'), drawLab); };
+  ({ cover() { contents(false); cover(); }, answer() { answer(q, +b.dataset.i); }, again() { delete S.ans[q.dataset.key]; drawQ(q); q.querySelector('button').focus({ preventScroll:true }); },
+    redraw() { drawSet(); practice(); go('practice'); },
+    lab() { if (step.choices && B.pick !== step.correct) B.wrong = true; else { B.acted = true; B.wrong = false; } relab(); ($('#lab [data-act=next]') || $('#lab input:checked')).focus({ preventScroll:true }); },
+    next() { B.step++; B.acted = false; relab(); $('#lab .now').focus({ preventScroll:true }); $('#lab .now').scrollIntoView({ block:'nearest' }); },
+    relab() { S.lab = { step:0, acted:false, pick:null, wrong:false, live:{ is:'idle', city:'' } }; drawLab(); go('lab'); } })[b.dataset.act]();
+});
+document.addEventListener('change', e => { if (e.target.name === 'guard') { S.lab.pick = +e.target.value; S.lab.wrong = false; drawLab(); $('#lab input:checked').focus({ preventScroll:true }); } });
+document.addEventListener('submit', e => { if (e.target.id === 'live') { e.preventDefault(); const c = $('#city').value.trim(); if (c) goLive(c); } });
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !$('#page').hidden && !/INPUT/.test(document.activeElement.tagName)) { e.preventDefault(); $('#find').focus(); }
+  if (e.key === 'Escape' && document.body.classList.contains('open')) { contents(false); $('#toc').focus(); }
+});
+cover();
+</script>
+</html>
