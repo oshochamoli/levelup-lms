@@ -2,7 +2,7 @@
 
 A learning app for developers, product managers and product engineers. You learn each idea by playing with it, then answer questions about it.
 
-**Live site:** https://levelup-lms-gules.vercel.app/
+**Live site:** https://levelup-oc.vercel.app/
 
 ```bash
 pnpm install
