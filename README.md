@@ -4,6 +4,14 @@ A learning app for developers, product managers and product engineers. You learn
 
 **Live site:** https://levelup-oc.vercel.app/
 
+## Watch the intro
+
+
+
+https://github.com/user-attachments/assets/9b0da7f9-4306-45d3-a7fe-06549fcd60e9
+
+
+
 ```bash
 pnpm install
 pnpm dev   # http://localhost:3200
